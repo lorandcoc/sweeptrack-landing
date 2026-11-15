@@ -12,15 +12,16 @@ This page explains exactly how to request that your SweepTrack Pro data is delet
 
 ## 1. How to delete on-device data
 
-Almost all of your data — sessions, finds, vault entries, presets, and media — lives **on your device only** (the one exception is the optional Live Group feature; see §2.6). You can delete on-device data at any time, without contacting us:
+Almost all of your data — sessions, finds, vault entries, presets, and media — lives **on your device only**; what leaves it is listed in §2. You can delete on-device data at any time, without contacting us:
 
-- **Delete a single find or session** — open the item inside the App and tap the trash icon. Deletion removes the database row and the associated photos, audio, and video files.
-- **Delete a detector preset** — open Arsenal → choose preset → tap the trash icon.
-- **Delete a permission vault entry** — open Permission Vault → tap the entry → tap the trash icon.
-- **Clear cached files** — Settings → Data → Clear Cache. This removes temporary exports and share-card files. (It does **not** delete your sessions, finds, or vault entries.)
+- **Delete a find** — open it and tap the trash icon at the top. **Delete a session** — open it and tap **Delete** under its summary; its finds are deleted with it. Either way the App also deletes the photos, audio, and video files that belong to them.
+- **Delete a detector preset** — More → **Detector Presets** → tap the trash icon on the preset.
+- **Delete a permission vault entry** — open Permission Vault → tap the trash icon on the entry.
+- **Clear cached files** — Settings → Data → Clear Cache. This removes temporary exports and share-card files, cached weather, tide and place-name responses, and cached image thumbnails. (It does **not** delete your sessions, finds, or vault entries.)
 - **Factory reset inside the App** — Settings → Data → **Factory Reset**. This wipes the entire local database, every saved preference (including your permission vault and detector presets), and all stored photo, audio, and video files, then restarts the App fresh — a complete data wipe without leaving SweepTrack.
 - **Wipe all App data at once from Android** — Android Settings → Apps → SweepTrack Pro → Storage and cache → **Clear storage**. This deletes every byte the App has stored on your device, including the Room database and all media files.
 - **Uninstall the App** — long-press the App icon → Uninstall. Equivalent to "Clear storage" plus removing the App itself.
+- **Files you saved outside the App** — an export, a backup ZIP, or a preset or vault file you saved to your phone — stay where you saved them after Clear storage, Factory Reset, or uninstalling. Delete them in your phone's Files app.
 
 ## 2. How to delete off-device data
 
@@ -43,9 +44,9 @@ Both SDKs are off by default. They only collect data after you explicitly opt in
 
 ### 2.3 RevenueCat purchase data (only if you purchased)
 
-If you purchased Pro, RevenueCat holds an anonymous app user ID (a random identifier like `$RCAnonymousID:...`) tied to your purchase. Google Play also holds purchase receipts under its own retention policy.
+If you purchased Pro, RevenueCat holds the ID your device's purchase is recorded under — your device's Android ID for this app, prefixed with `device:` (a random `$RCAnonymousID:...` only if the phone provides no Android ID). Google Play also holds purchase receipts under its own retention policy.
 
-- Email us at the address below to request deletion of the RevenueCat record. Because that ID is anonymous and is **not** displayed anywhere in the App, include your **Google Play order number** (e.g. `GPA.XXXX-XXXX-XXXX-XXXXX`, found in your Play Store purchase-confirmation email) so we can locate the right record. **Note:** purchase receipts held by Google Play cannot be deleted by us — Google's standard retention applies to those for tax, refund-eligibility, and fraud-prevention reasons.
+- Email us at the address below to request deletion of the RevenueCat record. Include the **Support ID** shown on the App's SweepTrack Pro screen (tap it to copy) or your **Google Play order number** (e.g. `GPA.XXXX-XXXX-XXXX-XXXXX`, found in your Play Store purchase-confirmation email) so we can locate the right record. **Note:** purchase receipts held by Google Play cannot be deleted by us — Google's standard retention applies to those for tax, refund-eligibility, and fraud-prevention reasons.
 
 ### 2.4 Email support requests you have sent us
 
@@ -59,21 +60,27 @@ If you used the App's **Feedback / Report a bug** form, your message is sent to 
 
 ### 2.6 Live Group shared location (only if you hosted or joined a Radar group)
 
-If you used SweepTrack Pro's optional **Live Group** feature (the Radar button), your live GPS position, chosen display name, coarse battery/status, marker color, and any shared waypoints, base point, or pings were written to a Firebase Realtime Database we operate and shared with the other members of that group — but only while you were actively in the group.
+If you used SweepTrack Pro's optional **Live Group** feature (the Radar button), your live GPS position, chosen display name, battery level, marker color and icon, and any pins, quick messages, or base point you shared were written to a Firebase Realtime Database we operate and shared with the other members of that group — but only while you were actively in the group.
 
 - **Leave the group** to delete your own member entry (position and status) immediately.
-- A group is fully removed once its **last member leaves**. If a group is abandoned without anyone leaving, it stops accepting new positions after it expires (typically about 12 hours), but the last positions shared before expiry remain stored in the expired group until it is deleted.
+- A group is fully removed once its **last member leaves**. If a group is abandoned without anyone leaving, it stops accepting new positions after it expires (12 hours after it is created), but the last positions shared before expiry remain stored in the expired group until it is deleted.
 - Email us at the address below to request deletion of any residual Live Group data tied to your install.
+
+### 2.7 Free monthly session count (only on the free version)
+
+While you use the free version, each session you start adds one to a counter for that month, kept in our Firebase Realtime Database under the same device ID as in §2.3. It is one number per month and nothing else. Factory Reset and Clear storage do **not** remove it: it is kept off the device so that the free monthly session limit stays in place.
+
+- Email us at the address below with the **Support ID** from the App's SweepTrack Pro screen to have it deleted.
 
 ## 3. How to request server-side deletion by email
 
-For anything in §2.1–2.6 above, email:
+For anything in §2.1–2.7 above, email:
 
 **[support@sweeptrack.pro](mailto:support@sweeptrack.pro)**
 
 Subject: **Data deletion request — SweepTrack Pro**
 
-Body: tell us which data you want deleted (Drive backups, Crashlytics reports, RevenueCat record, Live Group data, support emails, in-app feedback, or any combination). We will respond within **30 days** as required by GDPR Article 12.
+Body: tell us which data you want deleted (Drive backups, Crashlytics reports, RevenueCat record, Live Group data, the free session count, support emails, in-app feedback, or any combination). We will respond within **30 days** as required by GDPR Article 12.
 
 ## 4. What we do NOT keep
 
@@ -91,7 +98,7 @@ If you signed up for the SweepTrack Pro waitlist on this website by entering you
 
 ## 6. Verification
 
-If a deletion request is ambiguous (e.g. multiple installs, multiple Google accounts), we may ask you to confirm by replying from the email address tied to the data. For a purchase deletion, the Google Play order number from your Play Store purchase-confirmation email lets us locate the matching RevenueCat record. We will not require any document or credential beyond what is necessary to confirm the request.
+If a deletion request is ambiguous (e.g. multiple installs, multiple Google accounts), we may ask you to confirm by replying from the email address tied to the data. For a purchase deletion, the Support ID on the App's SweepTrack Pro screen, or the Google Play order number from your Play Store purchase-confirmation email, lets us locate the matching RevenueCat record. We will not require any document or credential beyond what is necessary to confirm the request.
 
 ## 7. Related documents
 

@@ -121,8 +121,8 @@ The App makes network requests to the following third-party services for functio
 - **Open-Meteo** — Weather data (your position rounded to about 100 m) and, when you open a session's elevation profile, that track's points
 - **NOAA** — Tide predictions, U.S. coastal stations (station ID sent, no personal info)
 - **Map tile services** — USGS The National Map (offline map downloads in the United States), Esri/ArcGIS (the U.S. historical topographic map and the satellite image on a permission letter), and a proxy we operate on Cloudflare for Romanian historical maps from geo-spatial.org (eHarta); each tile request reveals the approximate area of the map
-- **Firebase Realtime Database** (Google) — the Live Group backend, only while you create or join a Radar group (see §6.2 and Privacy Policy §3.5)
-- **RevenueCat** — Pro purchase verification (anonymous app user ID, no personal info)
+- **Firebase Realtime Database** (Google) — the Live Group backend, while you create or join a Radar group (see §6.2 and Privacy Policy §3.5), and, on the free version, a monthly count of the sessions you start, under the same device ID as RevenueCat (Privacy Policy §3.3)
+- **RevenueCat** — Pro purchase verification (your device's Android ID for this app, shown as Support ID on the SweepTrack Pro screen; no name or email)
 
 ### 6.4 Diagnostic Telemetry — Opt-In Only (App)
 
