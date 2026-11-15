@@ -5,7 +5,7 @@ const SLUG = "marking-sites-with-waypoints";
 const TITLE = "Marking Sites with Waypoints You Can Navigate Back To";
 const DESCRIPTION =
   "Drop, categorize, and navigate back to named map pins for promising sites in SweepTrack Pro, separate from any recorded session, with GPX, KML, and CSV export.";
-const IMAGE = "/screenshots/waypoints.jpg";
+const IMAGE = "/screenshots/waypoints.webp";
 const PUBLISHED = "2026-06-24";
 
 export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });

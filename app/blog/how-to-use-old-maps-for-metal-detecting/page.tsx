@@ -6,7 +6,7 @@ import { MapCompareStage } from "@/components/MapCompareSlider";
 const SLUG = "how-to-use-old-maps-for-metal-detecting";
 const TITLE = "Old Maps for Metal Detecting: Where to Find Them Free";
 const DESCRIPTION = "Where to find old topographic maps, fire insurance maps and aerial photos for free, what to look for on them, and how to turn a vanished farmhouse into a detecting plan.";
-const IMAGE = "/maps/old_map.jpg";
+const IMAGE = "/screenshots/historical-map.webp";
 const PUBLISHED = "2026-02-28";
 const UPDATED = "2026-09-29";
 

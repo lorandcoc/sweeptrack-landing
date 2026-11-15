@@ -2,7 +2,7 @@
 
 **SweepTrack Pro** — Metal Arama için GPS Takip Uygulaması
 
-Yürürlük Tarihi: 12 Mayıs 2026 · Son Güncelleme: 3 Temmuz 2026
+Yürürlük Tarihi: 12 Mayıs 2026 · Son Güncelleme: 15 Kasım 2026
 
 İşleten: "Loriba" ticari adıyla faaliyet gösteren Coc Lorand-Adrian P.F.A.
 
@@ -58,17 +58,18 @@ Aşağıdaki veriler sizin tarafınızdan oluşturulur ve **yalnızca cihazını
 
 **Ara noktalar:** Kullanıcı tarafından yerleştirilen harita işaretçileri — koordinatlar, ad, kategori ve isteğe bağlı notlar.
 
-**Diğer yerel veriler:** Dedektör ön ayar yapılandırmaları, uygulama tercihleri (tema, birimler, dil, harita ayarları) ve oturumlarla ilişkili hava durumu anlık görüntüleri.
+**Diğer yerel veriler:** Dedektör ön ayarları (seçtiğiniz dedektör, bir ad ve kendi notlarınız), harita katmanları (içe aktardığınız harita görüntüleri ve bunları nasıl hizaladığınız), çevrimdışı harita paketleri (indirdiğiniz harita döşemeleri), uygulama tercihleri (tema, birimler, dil, harita ayarları) ve oturumlarla ilişkili hava durumu anlık görüntüleri.
 
 ### 3.2 Geçici olarak işlenen veriler (saklanmaz)
 
 Aşağıdaki veriler gerçek zamanlı işlevsellik için üçüncü taraf API'lerine gönderilir ve **anlık istek dışında bizim veya bu hizmetler tarafından saklanmaz**:
 
-- Hava durumu tahminleri ve irtifa verileri için Open-Meteo'ya gönderilen yaklaşık GPS koordinatları
-- Ters geocoding için Android'in platform geocoder'ı (çoğu cihazda Google Play Services tarafından sağlanır) aracılığıyla yer adlarına çözümlenen koordinatlar — oturumları ve buluntuları bir yer adıyla etiketlemek için kullanılır
-- Gelgit tahminleri için NOAA'ya gönderilen gelgit istasyonu tanımlayıcıları (ABD kıyı istasyonları)
-- Open-Meteo Geocoding'e gönderilen konum arama sorguları
-- Harita döşemesi (tile) istekleri (görüntülediğiniz haritanın yaklaşık alanını açığa çıkarır) etkin harita türünün döşeme sağlayıcısına gönderilir: Esri/ArcGIS (uydu görüntüleri ve USGS topografik haritaları), OpenStreetMap ve OpenTopoMap (çevrimdışı/indirilebilir harita paketleri) ve — Romanya tarihi "Eski Harita" katmanı için — geo-spatial.org'dan (eHarta) döşemeler getiren, Cloudflare üzerinde işlettiğimiz bir önbellekleme proxy'si. Varsayılan Google harita tabanı, Bölüm 3.3'teki Google Maps SDK kapsamındadır
+- Hava durumu tahmini ve koşul endeksi için Open-Meteo'ya gönderilen, üç ondalık basamağa yuvarlanmış (yaklaşık 100 m) konumunuz
+- Bir oturumun izlediği yolun noktaları (hassas koordinatlar); yalnızca o oturumun irtifa profilini açtığınızda Open-Meteo'nun irtifa hizmetine gönderilir
+- Ters geocoding için Android'in platform geocoder'ı (çoğu cihazda Google Play Services tarafından sağlanır) aracılığıyla yer adlarına çözümlenen koordinatlar — bir oturumun yolunun ortası veya bir ölçümün merkezi; bunu bir yer adıyla etiketlemek için kullanılır
+- Haritada bulmak için aynı platform geocoder'ına (Google) gönderilen, aramaya yazdığınız yer adları
+- Gelgit tahminleri için NOAA'ya gönderilen gelgit istasyonu tanımlayıcıları (ABD kıyı istasyonları); istasyon listesi herhangi bir konum bilgisi olmadan indirilir
+- Harita döşemesi (tile) istekleri (görüntülediğiniz veya indirdiğiniz haritanın yaklaşık alanını açığa çıkarır) şunlara gönderilir: Amerika Birleşik Devletleri'nde indirdiğiniz çevrimdışı harita paketleri için USGS The National Map; ABD tarihi topografik harita katmanı ve oluşturduğunuz bir izin mektubundaki uydu görüntüsü için Esri/ArcGIS; ve — Romanya tarihi "Eski Harita" katmanı için — geo-spatial.org'dan (eHarta) döşemeler getiren, Cloudflare üzerinde işlettiğimiz bir önbellekleme proxy'si. İndirilen çevrimdışı harita paketleri cihazınızda saklanır. Varsayılan Google harita tabanı, Bölüm 3.3'teki Google Maps SDK kapsamındadır
 
 ### 3.3 Üçüncü taraf hizmetleri tarafından işlenen veriler
 
@@ -76,13 +77,13 @@ Aşağıdaki veriler gerçek zamanlı işlevsellik için üçüncü taraf API'le
 
 **Google Sign-In ve Google Drive (isteğe bağlı):** Google Drive yedeklemesini etkinleştirirseniz, kimliği doğrulanmış hesabı tanımlamak için Google hesabınızın e-posta adresi yerel olarak saklanır. Yedekleme verileri kendi Google Drive hesabınıza yüklenir. Google Drive'ınıza erişimimiz yoktur.
 
-**RevenueCat (Abonelik Yönetimi):** Abonelik doğrulaması için anonim, rastgele oluşturulmuş bir uygulama kullanıcı tanımlayıcısı kullanılır. Hiçbir kişisel bilgi paylaşılmaz. [RevenueCat Gizlilik Politikası'na](https://www.revenuecat.com/privacy) tabidir.
+**RevenueCat (Pro Satın Alımı):** Google Play üzerinden yaptığınız tek seferlik Pro satın alımını doğrulamak ve geri yüklemek için anonim, rastgele oluşturulmuş bir uygulama kullanıcı tanımlayıcısı kullanılır. Hiçbir kişisel bilgi paylaşılmaz. [RevenueCat Gizlilik Politikası'na](https://www.revenuecat.com/privacy) tabidir.
 
-**Firebase Analytics ve Crashlytics (İsteğe Bağlı — varsayılan olarak devre dışı):** İki Google Firebase SDK'sı Uygulamaya entegre edilmiştir, ancak **ikisi de siz açıkça onay verene kadar pasif kalır** — ilk açılıştaki onay isteği veya **Ayarlar → Gizlilik → Tanılama** menüsü aracılığıyla. Onay verene kadar hiçbir olay gönderilmez ve hiçbir çökme raporu yüklenmez. Onayınızı istediğiniz zaman geri çekebilirsiniz; geri çekme bir sonraki olaydan itibaren geçerli olur. Hata ayıklama derlemeleri Crashlytics'i asla etkinleştirmez.
+**Firebase Analytics ve Crashlytics (İsteğe Bağlı — varsayılan olarak devre dışı):** İki Google Firebase SDK'sı Uygulamaya entegre edilmiştir, ancak **ikisi de siz açıkça onay verene kadar pasif kalır** — ilk açılıştaki onay isteği veya **Ayarlar → Tanılama** menüsü aracılığıyla. Onay verene kadar hiçbir olay gönderilmez ve hiçbir çökme raporu yüklenmez. Onayınızı istediğiniz zaman geri çekebilirsiniz; geri çekme bir sonraki olaydan itibaren geçerli olur. Hata ayıklama derlemeleri Crashlytics'i asla etkinleştirmez.
 
 Etkinleştirildiğinde:
 
-- **Firebase Analytics**, kimlik bilgisi içermeyen parametrelerle sekiz toplu olay adını kaydeder: `session_started`, `session_ended`, `find_logged`, `paywall_shown`, `premium_purchased`, `feature_gated`, `share_card_generated`, `preset_added`. Olay içerikleri **asla** GPS koordinatları, adresler, buluntu adları, fotoğraflar, ses kayıtları, kasa verileri veya kişiyi tanımlamaya yarayan başka herhangi bir bilgi içermez — yalnızca sayaçlar, süreler, mesafeler, buluntu türü (yalnızca kategori) ve özellik tanımlayıcıları. `find_logged` olayı türü, belirli buluntu türü yerine kaba bir kategori olarak bildirir (`valuable`, `find`, `trash`, `unsorted` veya tanınmayan herhangi bir tür için `other`), böylece toplu gösterge paneli, bireysel bir kullanıcının kaydettiği değerli eşyaların dağılımını çıkaramaz.
+- **Firebase Analytics**, kimlik bilgisi içermeyen parametrelerle dokuz toplu olay adını kaydeder: `session_started`, `session_ended`, `find_logged`, `paywall_shown`, `premium_purchased`, `feature_gated`, `share_card_generated`, `preset_added`, `overlay_saved`. Olay içerikleri **asla** GPS koordinatları, adresler, buluntu adları, fotoğraflar, ses kayıtları, kasa verileri veya kişiyi tanımlamaya yarayan başka herhangi bir bilgi içermez — yalnızca sayaçlar, süreler, mesafeler, buluntu türü (yalnızca kategori) ve özellik tanımlayıcıları. `find_logged` olayı türü, belirli buluntu türü yerine kaba bir kategori olarak bildirir (`valuable`, `find`, `trash`, `unsorted` veya tanınmayan herhangi bir tür için `other`), böylece toplu gösterge paneli, bireysel bir kullanıcının kaydettiği değerli eşyaların dağılımını çıkaramaz.
 - **Firebase Crashlytics**, hataları teşhis etmemize yardımcı olmak için cihaz modeli, işletim sistemi sürümü ve uygulama sürümü ile birlikte çökme yığın izlerini yükler. Herhangi bir çökme veya kritik olmayan hata Crashlytics'e iletilmeden önce, Uygulama **istisna mesajından koordinat şeklindeki alt dizeleri temizler** (örneğin `lat=`/`lon=` desenleri, üç veya daha fazla ondalık basamağa sahip işaretli ondalık sayılar), böylece yerel değişkenlerde tutulan GPS konumları hata raporlama yoluyla sızamaz. Yığın çerçeveleri (sınıf, yöntem, satır) gruplama için korunur; çalışma zamanı değerleri korunmaz. Süreç çapında bir yakalanmamış istisna işleyicisi, SDK tarafından otomatik olarak yakalanan kritik çökmelere de aynı temizliği uygular.
 
 Her iki hizmet de [Google Gizlilik Politikası'na](https://policies.google.com/privacy) ve [Firebase gizlilik ve güvenlik açıklamalarına](https://firebase.google.com/support/privacy) tabidir.
@@ -92,7 +93,7 @@ Her iki hizmet de [Google Gizlilik Politikası'na](https://policies.google.com/p
 ### 3.4 Uygulamanın TOPLAMADIĞI Veriler
 
 - **Uygulama** adınızı, telefon numaranızı veya herhangi bir kişisel tanımlayıcıyı toplamaz — uygulama içi geri bildirim gönderirken isteğe bağlı olarak girdiğiniz bir e-posta adresi hariç (Bölüm 3.3'e bakın)
-- **Uygulama**, siz açıkça onay vermediğiniz sürece analitik veya çökme raporlaması kullanmaz (yukarıdaki Firebase bölümüne bakın; varsayılan olarak devre dışıdır ve istediğiniz zaman Ayarlar → Gizlilik → Tanılama menüsünden geri alınabilir)
+- **Uygulama**, siz açıkça onay vermediğiniz sürece analitik veya çökme raporlaması kullanmaz (yukarıdaki Firebase bölümüne bakın; varsayılan olarak devre dışıdır ve istediğiniz zaman Ayarlar → Tanılama menüsünden geri alınabilir)
 - **Uygulama** reklam çerçeveleri veya reklam tanımlayıcıları kullanmaz
 - **Uygulama** kullanım modellerini, oturum sıklığını veya özellik kullanımını izlemez
 - **Uygulama** kullanıcı profilleri veya davranışsal parmak izleri oluşturmaz
@@ -106,15 +107,15 @@ Web Sitesi veri uygulamaları ayrı olarak Bölüm 4'te ele alınır.
 SweepTrack Pro, ana haritadaki RADAR düğmesinden erişilen canlı bir grup konumlandırma özelliği olan **Radar**'ı içerir. Bir **grup oluşturmadığınız veya bir gruba katılmadığınız** sürece kapalı kalır. Bir grup oluşturmak (barındırmak) bir Pro özelliğidir; bir gruba katılmak ücretsizdir. Bir grupta bulunduğunuz sürece, aşağıdakiler Google'ın **Firebase Realtime Database**'ine iletilir ve gerçek zamanlı olarak aynı grubun diğer üyelerine görünür kılınır:
 
 - **Görünen adınız** — seçtiğiniz bir ad; gerçek adınız olması gerekmez.
-- **Kesin konumunuz** — doğruluk ve yön ile GPS enlemi ve boylamı, grupta bulunduğunuz süre boyunca güncellenir (ücretsiz katmanda yaklaşık her 30 saniyede bir, abonelikle daha sık ve bir SOS sırasında her birkaç saniyede bir).
+- **Kesin konumunuz** — doğruluk ve yön ile GPS enlemi ve boylamı, grupta bulunduğunuz süre boyunca güncellenir (yaklaşık her 30 saniyede bir ve bir SOS sırasında her birkaç saniyede bir).
 - **Durumunuz** — çevrimiçi, duraklatılmış veya sabit ve bir **SOS** tetikleyip tetiklemediğiniz (o andaki konumunuz dahil).
-- **Cihaz pil seviyeniz, harita işaretçi renginiz ve simgeniz** ve oluşturduğunuz herhangi bir **paylaşılan ara nokta, ping veya üs/toplanma noktası**; her biri görünen adınız ve koordinatlarınızla etiketlenir.
+- **Cihaz pil seviyeniz, harita işaretçi renginiz ve simgeniz** ve paylaştığınız tüm **pinler** (türleri — kazı, buluntu, buluşma noktası veya tehlike — ve isteğe bağlı bir ad), gönderdiğiniz **hızlı mesajlar** ("Yoldayım" gibi hazır ifadeler) ya da belirlediğiniz **üs noktası**; her biri görünen adınızla ve pinler ile üs için kendi koordinatlarıyla etiketlenir.
 
 **Bunu kimler görebilir:** yalnızca grubun üyeleri. Grubun katılım kodu veya QR'ına sahip olan herkes katılabilir ve canlı haritayı görebilir, bu nedenle bir kodu yalnızca konumunuzu paylaşmayı düşündüğünüz kişilerle paylaşın. Erişim, sunucu tarafı güvenlik kurallarıyla uygulanır; bir kişinin konumları okuyabilmesi için önce gruba katılması (kendisinin de görünür hale gelmesi) gerekir.
 
 **Kimlik doğrulama:** grup arka ucu **Firebase Anonymous Authentication** kullanır — adınıza, e-postanıza, telefon numaranıza veya Google hesabınıza bağlı olmayan, uygulama kurulumunuz için rastgele bir tanımlayıcı.
 
-**Ne kadar süreyle saklanır:** grup konum verileri geçicidir. Bir grup **sona erer** (genellikle yaklaşık 12 saat sonra; deneme grupları daha erken), ardından yeni konumları kabul etmeyi bırakır ve artık katılınamaz. Bir gruptan ayrılmak, üye kaydınızı hemen siler ve son üye ayrıldığında grup silinir. Bir grup, kimse ayrılmadan terk edilirse, sona ermeden önce paylaşılan son konumlar, silinene kadar sona ermiş grupta saklı kalır. Sunucularımızda hareketlerinizin uzun vadeli bir geçmişini tutmayız ve istediğiniz zaman silme talep edebilirsiniz (Bölüm 18).
+**Ne kadar süreyle saklanır:** grup konum verileri geçicidir. Bir grup, oluşturulduktan 12 saat sonra **sona erer**, ardından yeni konumları kabul etmeyi bırakır ve artık katılınamaz. Bir gruptan ayrılmak, üye kaydınızı hemen siler ve son üye ayrıldığında grup silinir. Bir grup, kimse ayrılmadan terk edilirse, sona ermeden önce paylaşılan son konumlar, silinene kadar sona ermiş grupta saklı kalır. Sunucularımızda hareketlerinizin uzun vadeli bir geçmişini tutmayız ve istediğiniz zaman silme talep edebilirsiniz (Bölüm 18).
 
 Bağımsız ücretsiz yardımcı uygulamanın kendi, daha ayrıntılı açıklaması [SweepTrack Radar Gizlilik Politikası'nda](https://sweeptrack.pro/privacy-radar) bulunur.
 
@@ -130,7 +131,7 @@ Web Sitesi'ndeki bir kayıt formu aracılığıyla e-postanızı gönderdiğiniz
 - Kayıt **zaman damgası**
 - **IP adresi** (geçici) — hız sınırlaması için kullanılır; isteğin süresi dışında saklanmaz
 
-**Amaç:** SweepTrack Pro'nun Google Play'de yayınlandığında size bildirmek ve ürün ile Founder's Lifetime teklifi hakkında lansman öncesi güncellemeler göndermek. E-postanızı başka herhangi bir amaç için kullanmayacağız, paylaşmayacağız ve satmayacağız.
+**Amaç:** SweepTrack Pro'nun Google Play'de yayınlandığında size bildirmek ve ürün hakkında ara sıra güncellemeler göndermek. E-postanızı başka herhangi bir amaç için kullanmayacağız, paylaşmayacağız ve satmayacağız.
 
 **Yasal dayanak (GDPR):** Onay (Madde 6(1)(a)) — formu gönderdiğinizde verilir.
 
@@ -170,7 +171,7 @@ Bölüm 10'da açıklanan aynı GDPR, UK GDPR, Avustralya, Kanada, CCPA, LGPD ve
 - **GPS/oturum verileri, buluntu kayıtları, kasa girişleri:** Onay (Madde 6(1)(a)) — bu işlemleri aktif olarak başlatırsınız
 - **API çağrıları (hava durumu, geocoding, harita döşemeleri):** Meşru menfaat (Madde 6(1)(f)) — temel işlevsellik için gereklidir
 - **Google Drive yedeklemesi:** Onay (Madde 6(1)(a)) — açıkça etkinleştirir ve kimlik doğrularsınız
-- **Abonelik doğrulaması:** Sözleşmenin ifası (Madde 6(1)(b)) — ücretli özellikler sağlamak için gereklidir
+- **Pro satın alımının doğrulanması:** Sözleşmenin ifası (Madde 6(1)(b)) — ödemesini yaptığınız özellikleri sağlamak için gereklidir
 - **Firebase Analytics ve Crashlytics (isteğe bağlı):** Onay (Madde 6(1)(a)) — ilk açılıştaki istem veya Ayarlar üzerinden etkinleştirilir, istediğiniz zaman geri alınabilir
 - **Canlı Grup konum paylaşımı (isteğe bağlı):** Onay (Madde 6(1)(a)) — bir grubu aktif olarak oluşturur veya bir gruba katılırsınız; paylaşım etkinken bir ön plan bildirimi gösterilir; gruptan ayrılarak veya özelliği kapatarak geri çekilir
 - **Uygulama içi geri bildirim (isteğe bağlı):** Onay (Madde 6(1)(a)) — yalnızca geri bildirim formunu gönderdiğinizde gönderilir
@@ -180,7 +181,7 @@ Bölüm 10'da açıklanan aynı GDPR, UK GDPR, Avustralya, Kanada, CCPA, LGPD ve
 
 ## 6. Verilerinizi nasıl kullanırız
 
-Neredeyse tüm Uygulama veri işleme **cihazınızda yerel olarak** gerçekleşir. Uygulama verilerini yalnızca Uygulamanın özelliklerini sağlamak için kullanırız: harita gösterimi, oturum takibi, buluntu kaydı, izin yönetimi, hava durumu/gelgit verileri, dışa aktarımlar, yedekleme ve abonelik doğrulaması. Veriler cihazınızdan yalnızca Bölüm 3.2 ve 3.3'teki, kullanıcı tarafından başlatılan işlevler için ayrılır (gerçek zamanlı API'ler, isteğe bağlı yedekleme, isteğe bağlı tanılama, isteğe bağlı geri bildirim).
+Neredeyse tüm Uygulama veri işleme **cihazınızda yerel olarak** gerçekleşir. Uygulama verilerini yalnızca Uygulamanın özelliklerini sağlamak için kullanırız: harita gösterimi, oturum takibi, buluntu kaydı, izin yönetimi, hava durumu/gelgit verileri, dışa aktarımlar, yedekleme ve Pro satın alımının doğrulanması. Veriler cihazınızdan yalnızca Bölüm 3.2 ve 3.3'teki, kullanıcı tarafından başlatılan işlevler için ayrılır (gerçek zamanlı API'ler, isteğe bağlı yedekleme, isteğe bağlı tanılama, isteğe bağlı geri bildirim).
 
 Web Sitesi verileri (bekleme listesi e-postanız) yalnızca Bölüm 4'te açıklanan lansman ve lansman öncesi iletişimleri göndermek için kullanılır.
 
@@ -251,21 +252,26 @@ Konumunuzdan bağımsız olarak, verileriniz üzerinde tam kontrole sahipsiniz. 
 
 ## 11. Çocukların gizliliği
 
-Ne Uygulama ne de Web Sitesi 18 yaşın altındaki çocuklara yöneliktir. Uygulamanın hedef kullanıcısı yetişkin bir define arayıcısıdır; birçok özellik (izin kasası, arazi sahibi sözleşmeleri, dijital imzalar, ücretli abonelikler) çoğu yetki alanında yetişkin yasal statüsü gerektirir. 18 yaşın altındaki çocuklardan bilerek kişisel bilgi toplamayız. Bir çocuğun Uygulamayı veya Web Sitesini kullandığını düşünüyorsanız, Uygulama verilerini temizleyerek, kaldırarak veya bekleme listesi aboneliğini iptal ederek verilerini silebilirsiniz.
+Ne Uygulama ne de Web Sitesi 18 yaşın altındaki çocuklara yöneliktir. Uygulamanın hedef kullanıcısı yetişkin bir define arayıcısıdır; birçok özellik (izin kasası, arazi sahibi sözleşmeleri, dijital imzalar, satın alımlar) çoğu yetki alanında yetişkin yasal statüsü gerektirir. 18 yaşın altındaki çocuklardan bilerek kişisel bilgi toplamayız. Bir çocuğun Uygulamayı veya Web Sitesini kullandığını düşünüyorsanız, Uygulama verilerini temizleyerek, kaldırarak veya bekleme listesi aboneliğini iptal ederek verilerini silebilirsiniz.
 
 ## 12. İzinler açıklaması (Uygulama)
 
-- **ACCESS_FINE_LOCATION** — oturumlar sırasında yol takibi için GPS
+- **ACCESS_FINE_LOCATION** — oturumlar sırasında yol takibi için ve bir Radar grubundayken konumunuzu o grupla paylaşmak için GPS
 - **ACCESS_COARSE_LOCATION** — hassas GPS kullanılamadığında yaklaşık konum yedeği
-- **FOREGROUND_SERVICE / FOREGROUND_SERVICE_LOCATION** — GPS izleyicinin bir ön plan hizmeti olarak çalışmasını sağlar, böylece aktif oturumlar sırasında ekran kapalıyken takip devam eder
-- **CAMERA** — buluntu kaydı için fotoğraf çekme
+- **FOREGROUND_SERVICE / FOREGROUND_SERVICE_LOCATION** — GPS izleyicinin bir ön plan hizmeti olarak çalışmasını sağlar, böylece ekran kapalıyken takip (ve bir gruptayken Radar paylaşımı) devam eder
+- **CAMERA** — buluntu kaydı için fotoğraf ve video çekme ve bir Radar grubunun QR kodunu tarama
 - **RECORD_AUDIO** — buluntular için ses notları kaydetme
 - **READ/WRITE_CALENDAR** — kasa izinlerinin son kullanma tarihi hatırlatıcılarını cihazınızın yerel takvimine yazar. Android'de bir bulut takvimiyle senkronizasyonu etkinleştirdiyseniz (örneğin Google Calendar senkronizasyonu), bu hatırlatıcılar takviminizin geri kalanıyla birlikte hesabınıza senkronize edilir — bu senkronizasyonu Uygulama değil, Android ayarlarınız kontrol eder
-- **INTERNET** — hava durumu, geocoding, gelgitler, haritalar, abonelikler, isteğe bağlı geri bildirim
+- **INTERNET** — hava durumu, geocoding, gelgitler, haritalar ve çevrimdışı harita indirmeleri, Pro satın alımı, Radar, Google Drive yedeklemesi ve isteğe bağlı tanılama ile geri bildirim
 - **ACCESS_NETWORK_STATE** — ağ çağrıları yapmadan önce çevrimdışı durumu algılama
-- **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS** — sistemin uzun oturumlar sırasında GPS izleyiciyi sonlandırmasını önleme
-- **POST_NOTIFICATIONS** — GPS takip bildirimi
-- **VIBRATE** — çevre koruyucu sınır uyarıları
+- **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS** — Android'den, uzun oturumlar sırasında GPS izleyiciyi veya ekran kapalıyken Radar paylaşımını durdurmamasını isteme. Android kendi onay istemini gösterir ve bunu reddedebilirsiniz
+- **POST_NOTIFICATIONS** — GPS takip bildirimi ve çevre koruyucu uyarıları
+- **VIBRATE** — çevre koruyucu sınır uyarıları ve Uygulamanın dokunma geri bildirimi
+- **com.android.vending.BILLING** — Google Play üzerinden tek seferlik Pro satın alımı
+- **WAKE_LOCK** — kısa arka plan görevlerini tamamlamak için Uygulamanın kullandığı kütüphaneler (Google Play Services, Firebase, Android'in arka plan iş zamanlayıcısı) tarafından bildirilir
+- **USE_BIOMETRIC / USE_FINGERPRINT** — Uygulamanın içerdiği bir kütüphane tarafından bildirilir; Uygulamanın kendisi parmak izinizi veya yüzünüzü asla istemez
+- **ACCESS_ADSERVICES_ATTRIBUTION** — Google'ın Firebase Analytics kütüphanesi tarafından bildirilir; Uygulama reklam göstermez ve reklam kimliği izni (AD_ID) Uygulamadan kaldırılmıştır
+- **Install referrer (BIND_GET_INSTALL_REFERRER_SERVICE)** ve **READ_GSERVICES** — Uygulamanın kullandığı Google kütüphaneleri (Firebase, Google Play Services) tarafından bildirilir
 
 Android Ayarları aracılığıyla herhangi bir izni istediğiniz zaman iptal edebilirsiniz.
 
@@ -295,8 +301,7 @@ Bu Gizlilik Politikasını işlevsellik veya geçerli yasalardaki değişiklikle
 - [Firebase (Analytics ve Crashlytics — yalnızca opt-in)](https://firebase.google.com/support/privacy)
 - [RevenueCat](https://www.revenuecat.com/privacy)
 - [Open-Meteo](https://open-meteo.com/en/terms)
-- [OpenStreetMap](https://wiki.osmfoundation.org/wiki/Privacy_Policy)
-- [OpenTopoMap](https://opentopomap.org/about)
+- [USGS The National Map](https://www.usgs.gov/privacy-policies) (Amerika Birleşik Devletleri'nde çevrimdışı harita indirmeleri)
 - [Esri/ArcGIS](https://www.esri.com/en-us/privacy/overview)
 - [eHarta / geo-spatial.org](https://www.geo-spatial.org)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/) (tarihi harita döşeme proxy'si)

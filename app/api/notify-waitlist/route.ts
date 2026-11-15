@@ -40,7 +40,7 @@ SweepTrack Pro is live on Google Play. I'll email you the moment what you signed
 Lorand
 sweeptrack.pro
 
-P.S. There are 1,000 Founder's Lifetime spots. One payment, never renews. A small thank-you for showing up early. After those are gone, just the regular trial + subscription.
+P.S. Pro is a one-time purchase for lifetime access to every Pro feature, with a Founder badge in the app. The price in your local currency is shown in Google Play.
 `;
 
 // HTML version — dark, tactical, matches the app's color system from globals.css.
@@ -100,7 +100,7 @@ const WELCOME_BODY_HTML = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transiti
 </tr>
 </table>
 
-<p style="margin:0;color:#B0B0CC;font-size:14px;line-height:1.65;"><span style="color:#00FF6A;font-weight:700;">P.S.</span> There are 1,000 Founder's Lifetime spots. One payment, never renews. A small thank-you for showing up early. After those are gone, just the regular trial + subscription.</p>
+<p style="margin:0;color:#B0B0CC;font-size:14px;line-height:1.65;"><span style="color:#00FF6A;font-weight:700;">P.S.</span> Pro is a one-time purchase for lifetime access to every Pro feature, with a Founder badge in the app. The price in your local currency is shown in Google Play.</p>
 
 </td>
 </tr>

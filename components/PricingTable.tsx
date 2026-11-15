@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Check, Crown } from "lucide-react";
 import { useSitePlayUrl } from "./GooglePlayButton";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
@@ -162,16 +162,9 @@ function Cell({ value }: { value: boolean | string }) {
   return <span className="text-xs text-muted">{value}</span>;
 }
 
-/* ── Plan cards ───────────────────────────────────────────────
- * The three offers the app's paywall shows: a plain free card, the Pro
- * subscription in green with an annual / monthly switch, and the Founder's
- * Lifetime card with a turning gold border. The Free and Pro lists reuse the
- * comparison rows below (label, plus the tier's value where the row has one),
- * so a card can't drift from the table. Prices come from the dictionaries
- * (pricing.pro_price, pricing.price_monthly, pricing.founder_price) and must
- * match Google Play; the Founder price was confirmed by the owner on
- * 2026-09-30. The annual plan is labelled "Recommended", never "Most
- * popular", which the site cannot back up.
+/* Free and lifetime Pro share their feature labels and limits with the
+ * comparison table. The Pro purchase also includes the in-app Founder badge.
+ * Keep pricing.pro_price in every dictionary and the homepage offer in sync.
  */
 type PlanItem = { label: TranslationKey; value?: TranslationKey };
 
@@ -194,11 +187,6 @@ const PRO_ITEMS: PlanItem[] = [
   { label: "pricing.feat_cloudbackup" },
   { label: "pricing.feat_livegroup_host" },
 ];
-const FOUNDER_ITEMS: PlanItem[] = [
-  { label: "pricing.plan_founder_1" },
-  { label: "pricing.plan_founder_2" },
-  { label: "pricing.plan_founder_3" },
-];
 
 function PlanList({ items, color }: { items: PlanItem[]; color: string }) {
   const { t } = useI18n();
@@ -217,25 +205,14 @@ function PlanList({ items, color }: { items: PlanItem[]; color: string }) {
   );
 }
 
-function Pill({ children, tone }: { children: ReactNode; tone: "green" | "gold" | "goldSolid" }) {
-  const cls = {
-    green: "bg-accent text-[#050510]",
-    gold: "border border-[var(--st-gold-edge)] bg-[var(--st-gold-faint)] text-[var(--st-gold)]",
-    goldSolid: "bg-[var(--st-gold)] text-[#1a1405]",
-  }[tone];
-  return <span className={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${cls}`}>{children}</span>;
-}
-
 function PlanCards() {
   const { t } = useI18n();
   const playUrl = useSitePlayUrl();
-  const [annual, setAnnual] = useState(true);
   const btn = "inline-flex w-full items-center justify-center rounded-xl px-6 py-3.5 font-semibold transition-colors";
 
   return (
-    <div className="grid gap-6 lg:grid-cols-3 lg:items-stretch">
-      {/* Free */}
-      <div className="flex flex-col rounded-2xl border border-white/10 bg-[#0a0a18] p-7 lg:mt-8">
+    <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2 md:items-stretch">
+      <div className="flex flex-col rounded-2xl border border-white/10 bg-[#0a0a18] p-7 md:mt-8">
         <div className="text-sm font-semibold uppercase tracking-wider text-muted">{t("pricing.free_label")}</div>
         <div className="mt-5 font-mono text-5xl font-semibold tracking-tight">{t("pricing.free_price")}</div>
         <div className="mt-1.5 text-sm text-muted">{t("pricing.free_sublabel")}</div>
@@ -245,53 +222,21 @@ function PlanCards() {
         </a>
       </div>
 
-      {/* Pro */}
-      <div className="premium-card relative flex flex-col rounded-2xl bg-gradient-to-b from-[#0b2016] to-[#08120d] p-7">
-        <div className="flex flex-wrap items-center gap-2">
-          <Pill tone="green">{t("pricing.badge_recommended")}</Pill>
-          {annual && <Pill tone="gold">{t("pricing.badge_save")}</Pill>}
-        </div>
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <div className="text-sm font-semibold uppercase tracking-wider text-accent">{t("pricing.pro_label")}</div>
-          <div className="inline-flex rounded-full border border-white/15 bg-black/30 p-1 text-xs font-semibold" role="group" aria-label={t("pricing.period_aria")}>
-            {[true, false].map((isAnnual) => (
-              <button
-                key={String(isAnnual)}
-                type="button"
-                onClick={() => setAnnual(isAnnual)}
-                aria-pressed={annual === isAnnual}
-                className={`rounded-full px-3 py-1.5 transition-colors ${annual === isAnnual ? "bg-accent text-[#050510]" : "text-muted hover:text-foreground"}`}
-              >
-                {t(isAnnual ? "pricing.period_annual" : "pricing.period_monthly")}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="mt-4 flex items-baseline gap-2">
-          <span className="font-mono text-5xl font-semibold tracking-tight">{t(annual ? "pricing.pro_price" : "pricing.price_monthly")}</span>
-          <span className="text-lg text-muted">{t(annual ? "pricing.pro_frequency" : "pricing.per_month")}</span>
-        </div>
-        <div className="mt-1.5 text-sm text-muted">{t(annual ? "pricing.pro_sublabel" : "pricing.note_monthly")}</div>
-        <PlanList items={PRO_ITEMS} color="var(--accent)" />
-        <a href={playUrl} target="_blank" rel="noopener noreferrer" className={`${btn} mt-auto bg-accent text-[#050510] hover:bg-accent-dim`}>
-          {t("pricing.cta_pro")}
-        </a>
-      </div>
-
-      {/* Founder's Lifetime */}
-      <div className="founder-card flex flex-col rounded-2xl bg-gradient-to-b from-[#1c1608] to-[#0f0c06] p-7 lg:mt-8">
+      <div className="founder-card flex flex-col rounded-2xl bg-gradient-to-b from-[#1c1608] to-[#0f0c06] p-7">
         <div>
-          <Pill tone="goldSolid">{t("pricing.badge_limited")}</Pill>
+          <span className="inline-flex rounded-full bg-[var(--st-gold)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1a1405]">
+            {t("pricing.pro_frequency")}
+          </span>
         </div>
         <div className="mt-5 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-[var(--st-gold)]">
           <Crown size={16} aria-hidden="true" />
-          {t("pricing.founder_title")}
+          {t("pricing.pro_label")}
         </div>
-        <div className="mt-4 font-mono text-5xl font-semibold tracking-tight">{t("pricing.founder_price")}</div>
-        <div className="mt-1.5 text-sm text-muted">{t("pricing.note_founder")}</div>
-        <PlanList items={FOUNDER_ITEMS} color="var(--st-gold)" />
+        <div className="mt-4 font-mono text-5xl font-semibold tracking-tight">{t("pricing.pro_price")}</div>
+        <div className="mt-1.5 text-sm text-muted">{t("pricing.pro_sublabel")}</div>
+        <PlanList items={PRO_ITEMS} color="var(--st-gold)" />
         <a href={playUrl} target="_blank" rel="noopener noreferrer" className={`${btn} mt-auto bg-[var(--st-gold)] text-[#1a1405] hover:brightness-110`}>
-          {t("pricing.cta_founder")}
+          {t("pricing.cta_pro")}
         </a>
       </div>
     </div>

@@ -6,7 +6,7 @@ import BlogPostFrame from "@/components/BlogPostFrame";
 const SLUG = "metal-detecting-permission-letter-template";
 const TITLE = "Metal Detecting Permission Letter: Free Printable Template (PDF)";
 const DESCRIPTION = "A free printable metal detecting permission form, what it should cover, how to ask a landowner, and what to do after the visit, with notes for the US and UK.";
-const IMAGE = "/screenshots/permission_vault.jpg";
+const IMAGE = "/screenshots/permission-vault.webp";
 const PUBLISHED = "2026-03-18";
 const UPDATED = "2026-09-29";
 const PDF = "/downloads/metal-detecting-permission-letter.pdf";
@@ -127,15 +127,15 @@ export default function Post() {
           <figure className="post-shot">
             <div className="phone-frame phone-frame--small">
               <Image
-                src="/screenshots/permission_vault.jpg"
-                alt="The Permission Vault in SweepTrack Pro: an approved permission that expires in 6 days, with its boundary and buttons for Perimeter Guard and Add to Calendar"
-                width={720}
-                height={1560}
+                src="/screenshots/permission-vault.webp"
+                alt="The Permission Vault in SweepTrack Pro: an approved permission that expires in 13 days, with its boundary and buttons for Perimeter Guard and Add to Calendar"
+                width={1080}
+                height={2340}
                 sizes="256px"
                 className="block w-full h-auto"
               />
             </div>
-            <figcaption>An approved permission six days from expiry, with Perimeter Guard and the calendar reminder one tap away. <Link href="/blog/using-the-permission-vault">How the Permission Vault works.</Link></figcaption>
+            <figcaption>An approved permission thirteen days from expiry, with Perimeter Guard and the calendar reminder one tap away. <Link href="/blog/using-the-permission-vault">How the Permission Vault works.</Link></figcaption>
           </figure>
 
           <h2>Common questions</h2>

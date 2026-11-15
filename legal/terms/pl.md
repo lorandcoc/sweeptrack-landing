@@ -2,7 +2,7 @@
 
 **SweepTrack Pro** — aplikacja do śledzenia GPS dla pasjonatów poszukiwania metali
 
-Data wejścia w życie: 12 maja 2026 r. · Ostatnia aktualizacja: 3 lipca 2026 r.
+Data wejścia w życie: 12 maja 2026 r. · Ostatnia aktualizacja: 15 listopada 2026 r.
 
 Operator: Coc Lorand-Adrian P.F.A., działający pod nazwą handlową „Loriba"
 
@@ -25,22 +25,23 @@ SweepTrack Pro to oparta na systemie GPS aplikacja do śledzenia i rejestrowania
 - Śledzenie GPS w czasie rzeczywistym i rejestrowanie trasy
 - Logowanie sesji z metrykami dystansu, prędkości, wysokości i czasu trwania
 - Rejestrowanie znalezisk/odkryć z załącznikami fotograficznymi, dźwiękowymi i wideo
-- Prognozowanie pogody i ocenę warunków do poszukiwań
+- Prognozy pogody i orientacyjny wskaźnik warunków
 - Przewidywanie tabel przypływów (stacje przybrzeżne USA via NOAA)
 - Pozycjonowanie grupy na żywo (Radar): wspólna mapa na żywo z grupą poszukiwawczą, którą tworzysz lub do której dołączasz
-- Zarządzanie ustawieniami detektora dla ponad 60 modeli detektorów metali
+- Ustawienia wstępne detektora: wybierz swój detektor spośród 60 modeli (lub własny), nadaj mu nazwę i prowadź własne notatki
 - Sejf pozwoleń do zarządzania pozwoleniami właścicieli gruntów i dostępem do miejsc
 - Strażnik perymetru z alertami granicznymi
-- Pobieranie map offline
+- Nakładki map: Twoje własne obrazy map, dopasowane do mapy na żywo, oraz warstwy map historycznych
+- Pobieranie map offline (w Stanach Zjednoczonych, Pro)
 - Kopia zapasowa i przywracanie Google Drive
 - Eksport sesji (GPX, KML, CSV, JSON) i narzędzia porównawcze
-- Mapa cieplna kalendarza, statystyki i śledzenie osiągnięć
+- Statystyki sesji i mapa cieplna gęstości znalezisk
 
 Strona Internetowa sweeptrack.pro dostarcza informacji o SweepTrack Pro, listę oczekujących przed premierą oraz treści wspierające.
 
 ## 3. Uprawnienia
 
-Musisz mieć co najmniej 18 lat, aby korzystać z Aplikacji lub Strony Internetowej. Aplikacja jest przeznaczona dla dorosłych poszukiwaczy z wykrywaczem metali; wiele funkcji (sejf na pozwolenia, umowy z właścicielami gruntów, podpisy cyfrowe, płatne subskrypcje) wymaga w większości jurysdykcji statusu prawnego osoby dorosłej.
+Musisz mieć co najmniej 18 lat, aby korzystać z Aplikacji lub Strony Internetowej. Aplikacja jest przeznaczona dla dorosłych poszukiwaczy z wykrywaczem metali; wiele funkcji (sejf na pozwolenia, umowy z właścicielami gruntów, podpisy cyfrowe, zakupy) wymaga w większości jurysdykcji, w tym w Rumunii (OG 43/2000 — prawo dotyczące pozwoleń na wykrywacze), statusu prawnego osoby dorosłej.
 
 Korzystając z Aplikacji lub Strony Internetowej, oświadczasz i gwarantujesz, że posiadasz zdolność prawną do zawierania wiążącej umowy w swojej jurysdykcji.
 
@@ -56,7 +57,7 @@ Jesteś odpowiedzialny za:
 
 Nie przechowujemy hasła Twojego konta Google. Uwierzytelnianie jest obsługiwane w całości przez system OAuth Google.
 
-## 5. Subskrypcja i płatności
+## 5. Zakupy i płatności
 
 ### 5.1 Poziom Bezpłatny
 
@@ -64,27 +65,24 @@ Aplikacja oferuje ograniczoną funkcjonalność bez kosztów, w tym:
 
 - Do 10 sesji śledzenia miesięcznie
 - Nieograniczona liczba znalezisk, każde z jednym zdjęciem (Pro odblokowuje notatki o głębokości, wartości, wadze, sygnale i glebie, a także rejestrowanie audio, wideo i wielu zdjęć)
+- Do 5 punktów trasy i 1 wpisu w sejfie pozwoleń
 - 1 slot ustawień wstępnych detektora
 - Bezpłatne dołączanie do grupy Radar na żywo
 - Dostęp do podstawowych funkcji śledzenia i mapowania
 
-### 5.2 Subskrypcja Premium
+### 5.2 Jednorazowy zakup Pro
 
-Subskrypcja premium, zarządzana przez Google Play Store i przetwarzana przez RevenueCat, Inc., odblokowuje pełny zapis znaleziska (głębokość, wartość, waga, sygnał i notatki o glebie, a także audio, wideo i rejestrowanie wielu zdjęć), nieograniczoną liczbę sesji oraz nieograniczoną liczbę ustawień wstępnych detektora, a także zaawansowane funkcje, w tym nakładki historycznych map, mapy offline, strażnik perymetru, kopię zapasową w chmurze, hostowanie własnych grup Radar i dodatkowe narzędzia.
+Jednorazowy zakup Pro przez Google Play, obsługiwany przez RevenueCat, Inc., zapewnia dożywotni dostęp do wszystkich funkcji Pro.
 
-### 5.3 Founder's Lifetime
+### 5.3 Odznaka Founder
 
-Ograniczona oferta Founder's Lifetime jest dostępna dla pierwszych 1.000 nabywców za pośrednictwem mechanizmu zakupu w aplikacji Google Play, po tym jak Aplikacja stanie się publicznie dostępna w Google Play. Founder's Lifetime to jednorazowa płatność, która daje dożywotni dostęp do wszystkich funkcji Pro. Po zakończeniu 1.000 zakupów Founder's Lifetime oferta zostaje na stałe zamknięta, a kolejni użytkownicy uzyskują dostęp do funkcji Pro za pośrednictwem standardowej subskrypcji opisanej w §5.2.
-
-Dołączenie do listy oczekujących przed premierą nie rezerwuje miejsca Founder's Lifetime. Limit jest egzekwowany w momencie zakupu, na zasadzie „kto pierwszy, ten lepszy" wśród użytkowników, którzy zainstalowali Aplikację.
+Wszyscy kupujący Pro otrzymują odznakę Founder w aplikacji.
 
 ### 5.4 Rozliczenia
 
-- Wszystkie płatności są przetwarzane za pośrednictwem Google Play Store
-- Ceny subskrypcji są wyświetlane w momencie zakupu
-- Subskrypcje są odnawiane automatycznie, chyba że zostaną anulowane co najmniej 24 godziny przed końcem bieżącego okresu
-- Founder's Lifetime to jednorazowy, nieodnawialny zakup
-- Możesz zarządzać lub anulować subskrypcję za pośrednictwem ustawień Google Play Store
+- Wszystkie płatności są przetwarzane przez Google Play Store.
+- Cena w lokalnej walucie jest wyświetlana przed zakupem.
+- Pro kupuje się za jednorazową opłatę zapewniającą dożywotni dostęp.
 
 ### 5.5 Zwroty
 
@@ -116,21 +114,21 @@ Praktyki dotyczące danych Strony Internetowej (gromadzenie e-maili dla listy oc
 
 ### 6.3 Wywołania API stron trzecich (Aplikacja)
 
-Aplikacja wysyła żądania sieciowe do następujących usług stron trzecich wyłącznie w celu zapewnienia funkcjonalności. Żadne dane osobowe ani identyfikujące nie są wysyłane, chyba że wyraźnie zaznaczono:
+Aplikacja wysyła żądania sieciowe do następujących usług stron trzecich wyłącznie w celu zapewnienia funkcjonalności. To, co otrzymuje każda z nich, podano obok:
 
 - **Google Maps SDK** — Wyświetlanie mapy
-- **Open-Meteo** — Dane pogodowe i wyszukiwanie miejsc (wysyłane przybliżone współrzędne, brak informacji osobistych)
+- **Platformowy geokoder Androida** (na większości urządzeń dostarczany przez Google Play Services) — nazwy miejsc: współrzędne sesji lub pomiaru, którym nadaje nazwę, oraz nazwy miejsc, których szukasz
+- **Open-Meteo** — Dane pogodowe (Twoja pozycja zaokrąglona do około 100 m) oraz, gdy otworzysz profil wysokości sesji, punkty jej trasy
 - **NOAA** — Prognozy pływów, stacje przybrzeżne USA (wysyłane ID stacji, brak informacji osobistych)
+- **Usługi kafelków map** — USGS The National Map (pobieranie map offline w Stanach Zjednoczonych), Esri/ArcGIS (historyczna mapa topograficzna USA i zdjęcie satelitarne w liście z prośbą o pozwolenie) oraz serwer proxy obsługiwany przez nas w Cloudflare dla rumuńskich map historycznych z geo-spatial.org (eHarta); każde żądanie kafelka ujawnia przybliżony obszar mapy
 - **Firebase Realtime Database** (Google) — zaplecze funkcji Grupy na żywo, wyłącznie gdy tworzysz grupę Radar lub do niej dołączasz (zobacz §6.2 i Politykę Prywatności §3.5)
-- **RevenueCat** — Weryfikacja subskrypcji (anonimowe ID użytkownika aplikacji, brak informacji osobistych)
-
-Geokodowanie odwrotne (zamiana współrzędnych na nazwę miejsca) odbywa się na urządzeniu za pomocą platformowego geokodera Androida i nie stanowi wywołania sieciowego strony trzeciej.
+- **RevenueCat** — Weryfikacja zakupu Pro (anonimowe ID użytkownika aplikacji, brak informacji osobistych)
 
 ### 6.4 Telemetria diagnostyczna — tylko za zgodą (Aplikacja)
 
 Aplikacja **nie** zawiera frameworków reklamowych ani mechanizmów śledzenia zachowań i nie zbiera ani nie sprzedaje danych użytkowania Aplikacji.
 
-SDK Firebase Analytics i Firebase Crashlytics są obecne w Aplikacji, ale **domyślnie wyłączone**. Oba pozostają nieaktywne, dopóki nie wyrazisz wyraźnej zgody poprzez prośbę o zgodę przy pierwszym uruchomieniu lub w **Ustawieniach → Prywatność → Diagnostyka**. Dopiero wtedy: Analytics raportuje niewielki zestaw zagregowanych nazw zdarzeń (`session_started`, `session_ended`, `find_logged` itp.) z nieidentyfikującymi parametrami; Crashlytics przesyła ślady stosu wraz z modelem urządzenia, wersją systemu operacyjnego i wersją aplikacji. Komunikaty awarii są oczyszczane z podciągów w kształcie współrzędnych przed wysłaniem, tak aby pozycje GPS nie mogły przeciec przez raporty awarii. Możesz wycofać zgodę w dowolnym momencie. Wersje deweloperskie nigdy nie aktywują Crashlytics. Pełne szczegóły w Polityce Prywatności, §3.3.
+SDK Firebase Analytics i Firebase Crashlytics są obecne w Aplikacji, ale **domyślnie wyłączone**. Oba pozostają nieaktywne, dopóki nie wyrazisz wyraźnej zgody poprzez prośbę o zgodę przy pierwszym uruchomieniu lub w menu **Ustawienia → Diagnostyka**. Dopiero wtedy: Analytics raportuje niewielki zestaw zagregowanych nazw zdarzeń (`session_started`, `session_ended`, `find_logged` itp.) z nieidentyfikującymi parametrami; Crashlytics przesyła ślady stosu wraz z modelem urządzenia, wersją systemu operacyjnego i wersją aplikacji. Komunikaty awarii są oczyszczane z podciągów w kształcie współrzędnych przed wysłaniem, tak aby pozycje GPS nie mogły przeciec przez raporty awarii. Możesz wycofać zgodę w dowolnym momencie. Wersje deweloperskie nigdy nie aktywują Crashlytics. Pełne szczegóły w Polityce Prywatności, §3.3.
 
 Analityka Strony Internetowej (Vercel Analytics, Vercel Speed Insights) jest opisana w §6.7.
 
@@ -148,7 +146,7 @@ Strona Internetowa sweeptrack.pro jest obsługiwana jako kanał marketingowy i i
 
 - E-maila powitalnego potwierdzającego rejestrację
 - E-maila, gdy SweepTrack Pro zostanie uruchomione w Google Play
-- Okazjonalnych aktualizacji przedpremierowych o produkcie i ofercie Founder's Lifetime
+- Okazjonalnych aktualizacji o produkcie
 
 E-maile są przechowywane w bazie danych Supabase Postgres hostowanej w UE (region Irlandia) i dostarczane przez Resend, Inc. (UE, Irlandia). Możesz wypisać się w dowolnym momencie, odpowiadając „remove" na dowolny e-mail lub korzystając z linku List-Unsubscribe wyświetlanego przez Twojego klienta pocztowego. Adresy e-mail są przechowywane do momentu wypisania się lub 12 miesięcy po publicznym uruchomieniu, w zależności od tego, co nastąpi wcześniej.
 
@@ -163,7 +161,7 @@ Zgadzasz się korzystać z Aplikacji wyłącznie w celach zgodnych z prawem i zg
 - Używać Aplikacji do jakiejkolwiek nielegalnej działalności, w tym wkraczania bez pozwolenia, nieautoryzowanych wykopalisk lub naruszania przepisów o ochronie dziedzictwa kulturowego
 - Dokonywać inżynierii wstecznej, dekompilować ani dezasemblować Aplikacji
 - Rozpowszechniać, sublicencjonować ani komercyjnie wykorzystywać Aplikacji ani jej treści
-- Próbować obejść weryfikacji subskrypcji, ograniczeń funkcji premium ani jakichkolwiek środków bezpieczeństwa
+- Próbować obejść weryfikacji zakupów, ograniczeń funkcji Pro ani jakichkolwiek środków bezpieczeństwa
 - Używać zautomatyzowanych systemów (botów, scraperów) do interakcji z Aplikacją
 - Zakłócać ani przerywać funkcjonalności Aplikacji ani powiązanych usług
 
@@ -211,9 +209,9 @@ Wizualizacje nakładki tras i mapy cieplnej są przybliżone. Dryft GPS i utrata
 
 ## 10. Usługi i treści stron trzecich
 
-Aplikacja korzysta z danych z Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, Open-Meteo i NOAA. Dane mapy **nigdy** nie powinny być używane do określania prawnych granic własności ani praw dostępu.
+Aplikacja korzysta z danych z Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, geo-spatial.org (eHarta), Open-Meteo i NOAA. Dane mapy **nigdy** nie powinny być używane do określania prawnych granic własności ani praw dostępu.
 
-**Nakładka historycznych map USGS:** Historyczne mapy przedstawiają warunki sprzed dekad lub stuleci. Pokazane cechy mogą już nie istnieć lub mogą znajdować się na innej własności. Historyczne mapy nie odzwierciedlają obecnych granic, własności ani praw dostępu. Obecność historycznej cechy nie upoważnia do poszukiwań.
+**Warstwy map historycznych (Stara mapa):** Historyczne mapy przedstawiają warunki sprzed dekad lub stuleci. Pokazane cechy mogą już nie istnieć lub mogą znajdować się na innej własności. Historyczne mapy nie odzwierciedlają obecnych granic, własności ani praw dostępu. Obecność historycznej cechy nie upoważnia do poszukiwań.
 
 **Prognozy pływów** mogą nie uwzględniać sztormów, wiatru ani lokalnych anomalii. **Mapy offline** mogą stać się przestarzałe. **Ustawienia wstępne detektora** to narzędzia organizacyjne, nie zatwierdzone przez producentów.
 

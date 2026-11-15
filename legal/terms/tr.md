@@ -2,7 +2,7 @@
 
 **SweepTrack Pro** — Metal Arama için GPS Takip Uygulaması
 
-Yürürlük Tarihi: 12 Mayıs 2026 · Son Güncelleme: 3 Temmuz 2026
+Yürürlük Tarihi: 12 Mayıs 2026 · Son Güncelleme: 15 Kasım 2026
 
 İşleten: "Loriba" ticari adıyla faaliyet gösteren Coc Lorand-Adrian P.F.A.
 
@@ -25,22 +25,23 @@ SweepTrack Pro, metal arama meraklıları için tasarlanmış GPS tabanlı bir t
 - Gerçek zamanlı GPS takibi ve yol kaydı
 - Mesafe, hız, rakım ve süre metrikleriyle oturum günlüğü
 - Fotoğraf, ses ve video ekleriyle buluntu/keşif kaydı
-- Hava durumu tahmini ve arama koşulu puanlaması
+- Hava durumu tahminleri ve pratik kurala dayalı bir koşul endeksi
 - Gelgit tablosu tahminleri (NOAA aracılığıyla ABD kıyı istasyonları)
 - Canlı grup konumlandırma (Radar): oluşturduğunuz veya katıldığınız bir arama grubuyla paylaşılan canlı harita
-- 60'tan fazla metal dedektör modeli için dedektör ön ayar yönetimi
+- Dedektör ön ayarları: dedektörünüzü 60 model (veya özel bir dedektör) arasından seçin, ona bir ad verin ve kendi notlarınızı tutun
 - Arazi sahibi izinlerini ve saha erişimini yönetmek için izin kasası
 - Sınır uyarıları ile çevre koruyucu
-- Çevrimdışı harita indirmeleri
+- Harita kaplamaları: canlı harita üzerinde hizalanan kendi harita görselleriniz ve tarihi harita katmanları
+- Çevrimdışı harita indirmeleri (ABD'de, Pro)
 - Google Drive yedekleme ve geri yükleme
 - Oturum dışa aktarımı (GPX, KML, CSV, JSON) ve karşılaştırma araçları
-- Takvim ısı haritası, istatistikler ve başarı takibi
+- Oturum istatistikleri ve bir buluntu yoğunluğu ısı haritası
 
 sweeptrack.pro Web Sitesi, SweepTrack Pro hakkında bilgi, lansman öncesi bir bekleme listesi ve destek içeriği sağlar.
 
 ## 3. Uygunluk
 
-Uygulamayı veya Web Sitesini kullanmak için en az 18 yaşında olmalısınız. Uygulama, yetişkin define arayıcıları için tasarlanmıştır; birçok özellik (izin kasası, arazi sahibi sözleşmeleri, dijital imzalar, ücretli abonelikler) çoğu yetki alanında yetişkin yasal statüsü gerektirir.
+Uygulamayı veya Web Sitesini kullanmak için en az 18 yaşında olmalısınız. Uygulama, yetişkin define arayıcıları için tasarlanmıştır; birçok özellik (izin kasası, arazi sahibi sözleşmeleri, dijital imzalar, satın almalar) Romanya (OG 43/2000 — dedektör izni yasası) dahil olmak üzere çoğu yetki alanında yetişkin yasal statüsü gerektirir.
 
 Uygulamayı veya Web Sitesini kullanarak, yargı bölgenizde bağlayıcı bir sözleşmeye girme yasal kapasitesine sahip olduğunuzu beyan eder ve garanti edersiniz.
 
@@ -56,7 +57,7 @@ Uygulama hesap oluşturulmasını gerektirmez. Sadece Google Drive yedekleme ve 
 
 Google hesap parolanızı saklamıyoruz. Kimlik doğrulama tamamen Google'ın OAuth sistemi tarafından yönetilir.
 
-## 5. Abonelik ve Ödemeler
+## 5. Satın almalar ve ödemeler
 
 ### 5.1 Ücretsiz Katman
 
@@ -64,27 +65,24 @@ Uygulama ücretsiz olarak sınırlı işlevsellik sunar, dahil olmak üzere:
 
 - Ayda 10'a kadar takip oturumu
 - Sınırsız buluntu, her biri tek fotoğrafla (Pro; derinlik, değer, ağırlık, sinyal ve toprak notlarının yanı sıra ses, video ve çoklu fotoğraf yakalamanın kilidini açar)
+- 5'e kadar yol noktası ve 1 izin kasası girişi
 - 1 dedektör ön ayar yuvası
 - Bir Radar canlı grubuna ücretsiz katılım
 - Temel takip ve haritalama özelliklerine erişim
 
-### 5.2 Premium Abonelik
+### 5.2 Tek seferlik Pro satın alımı
 
-Google Play Store aracılığıyla yönetilen ve RevenueCat, Inc. tarafından işlenen premium abonelik, tam buluntu kaydının (derinlik, değer, ağırlık, sinyal ve toprak notlarının yanı sıra ses, video ve çoklu fotoğraf yakalama), sınırsız oturumların ve sınırsız dedektör ön ayarlarının kilidini açar; ayrıca tarihi harita kaplamaları, çevrimdışı haritalar, çevre koruyucu, bulut yedekleme, kendi Radar gruplarınızı barındırma ve ek araçlar dahil olmak üzere gelişmiş özellikleri sunar.
+Google Play üzerinden yapılan ve RevenueCat, Inc. tarafından yönetilen tek seferlik Pro satın alımı, tüm Pro özelliklerine ömür boyu erişim sağlar.
 
-### 5.3 Founder's Lifetime
+### 5.3 Founder rozeti
 
-Sınırlı bir Founder's Lifetime teklifi, Uygulamanın Google Play'de herkese açık olarak kullanılabilir olmasından sonra Google Play uygulama içi satın alma mekanizması aracılığıyla ilk 1.000 alıcı için kullanılabilir. Founder's Lifetime, tüm Pro özelliklerine ömür boyu erişim sağlayan tek seferlik bir ödemedir. 1.000 Founder's Lifetime satın alma işlemi tamamlandıktan sonra teklif kalıcı olarak kapanır ve sonraki kullanıcılar §5.2'de açıklanan standart abonelik aracılığıyla Pro özelliklerine erişir.
-
-Lansman öncesi bekleme listesine katılmak Founder's Lifetime yeri ayırmaz. Sınır, Uygulamayı yüklemiş kullanıcılar arasında ilk gelen ilk hizmet alır esasına göre satın alma sırasında uygulanır.
+Pro satın alan herkes uygulamada Founder rozetini alır.
 
 ### 5.4 Faturalama
 
-- Tüm ödemeler Google Play Store aracılığıyla işlenir
-- Abonelik fiyatları satın alma sırasında görüntülenir
-- Mevcut dönemin bitiminden en az 24 saat önce iptal edilmedikçe abonelikler otomatik olarak yenilenir
-- Founder's Lifetime, tek seferlik, yenilenmeyen bir satın alımdır
-- Aboneliğinizi Google Play Store ayarları aracılığıyla yönetebilir veya iptal edebilirsiniz
+- Tüm ödemeler Google Play Store üzerinden işlenir.
+- Yerel para biriminizdeki fiyat satın almadan önce gösterilir.
+- Pro, ömür boyu erişim için tek seferlik bir ödemeyle satın alınır.
 
 ### 5.5 İadeler
 
@@ -116,21 +114,21 @@ Web Sitesi veri uygulamaları (bekleme listesi için e-posta toplama, analitik, 
 
 ### 6.3 Üçüncü Taraf API Çağrıları (Uygulama)
 
-Uygulama, yalnızca işlevsellik amaçları için aşağıdaki üçüncü taraf hizmetlerine ağ istekleri gönderir. Aksi açıkça belirtilmedikçe, kişisel veya tanımlayıcı veriler gönderilmez:
+Uygulama, yalnızca işlevsellik amaçları için aşağıdaki üçüncü taraf hizmetlerine ağ istekleri gönderir. Her birinin ne aldığı yanında belirtilmiştir:
 
 - **Google Maps SDK** — Harita gösterimi
-- **Open-Meteo** — Hava durumu verileri ve yer araması (yaklaşık koordinatlar gönderilir, kişisel bilgi yok)
+- **Android'in platform geocoder'ı** (çoğu cihazda Google Play Services tarafından sağlanır) — yer adları: adlandırdığı oturum veya ölçümün koordinatları ve aradığınız yer adları
+- **Open-Meteo** — Hava durumu verileri (yaklaşık 100 m'ye yuvarlanmış konumunuz) ve bir oturumun yükseklik profilini açtığınızda o oturumun yolunun noktaları
 - **NOAA** — Gelgit tahminleri, ABD kıyı istasyonları (istasyon kimliği gönderilir, kişisel bilgi yok)
+- **Harita parçası hizmetleri** — USGS The National Map (ABD'de çevrimdışı harita indirmeleri), Esri/ArcGIS (ABD'nin tarihi topografik haritası ve izin mektubundaki uydu görüntüsü) ve geo-spatial.org (eHarta) kaynaklı Romanya tarihi haritaları için Cloudflare üzerinde işlettiğimiz bir proxy; her parça isteği haritanın yaklaşık alanını ortaya çıkarır
 - **Firebase Realtime Database** (Google) — Canlı Grup arka ucu, yalnızca bir Radar grubu oluşturduğunuzda veya katıldığınızda (bkz. §6.2 ve Gizlilik Politikası §3.5)
-- **RevenueCat** — Abonelik doğrulaması (anonim uygulama kullanıcı kimliği, kişisel bilgi yok)
-
-Ters geocoding (koordinatları bir yer adına dönüştürme) cihazda Android'in platform geocoder'ı aracılığıyla çalışır ve bir üçüncü taraf ağ çağrısı değildir.
+- **RevenueCat** — Pro satın alım doğrulaması (anonim uygulama kullanıcı kimliği, kişisel bilgi yok)
 
 ### 6.4 Tanılama Telemetrisi — yalnızca opt-in (Uygulama)
 
 Uygulama, reklam çerçevelerini veya davranış izleme mekanizmalarını **içermez** ve Uygulama kullanım verisi toplamaz veya satmaz.
 
-Firebase Analytics ve Firebase Crashlytics SDK'ları Uygulamada bulunur ancak **varsayılan olarak devre dışıdır**. İlk açılıştaki onay istemi veya **Ayarlar → Gizlilik → Tanılama** menüsü aracılığıyla açıkça onay verene kadar ikisi de pasif kalır. Yalnızca o zaman: Analytics, kimlik bilgisi içermeyen parametrelerle küçük bir toplu olay adı kümesi (`session_started`, `session_ended`, `find_logged` vb.) raporlar; Crashlytics ise çökme yığın izlerini cihaz modeli, işletim sistemi sürümü ve uygulama sürümü ile birlikte yükler. Hata mesajları yüklenmeden önce koordinat şeklindeki alt dizelerden temizlenir, böylece GPS konumları hata raporları yoluyla sızamaz. Onayınızı istediğiniz zaman geri çekebilirsiniz. Hata ayıklama derlemeleri Crashlytics'i asla etkinleştirmez. Tüm ayrıntılar Gizlilik Politikası §3.3'tedir.
+Firebase Analytics ve Firebase Crashlytics SDK'ları Uygulamada bulunur ancak **varsayılan olarak devre dışıdır**. İlk açılıştaki onay istemi veya **Ayarlar → Tanılama** menüsü aracılığıyla açıkça onay verene kadar ikisi de pasif kalır. Yalnızca o zaman: Analytics, kimlik bilgisi içermeyen parametrelerle küçük bir toplu olay adı kümesi (`session_started`, `session_ended`, `find_logged` vb.) raporlar; Crashlytics ise çökme yığın izlerini cihaz modeli, işletim sistemi sürümü ve uygulama sürümü ile birlikte yükler. Hata mesajları yüklenmeden önce koordinat şeklindeki alt dizelerden temizlenir, böylece GPS konumları hata raporları yoluyla sızamaz. Onayınızı istediğiniz zaman geri çekebilirsiniz. Hata ayıklama derlemeleri Crashlytics'i asla etkinleştirmez. Tüm ayrıntılar Gizlilik Politikası §3.3'tedir.
 
 Web Sitesi analitiği (Vercel Analytics, Vercel Speed Insights) §6.7'de açıklanmıştır.
 
@@ -148,7 +146,7 @@ sweeptrack.pro Web Sitesi, SweepTrack Pro için bir pazarlama ve bilgi kanalı o
 
 - Kaydınızı onaylayan bir karşılama e-postası
 - SweepTrack Pro Google Play'de yayınlandığında bir e-posta
-- Ürün ve Founder's Lifetime teklifi hakkında ara sıra lansman öncesi güncellemeler
+- Ürün hakkında ara sıra güncellemeler
 
 E-postalar AB'de (İrlanda bölgesi) barındırılan bir Supabase Postgres veritabanında saklanır ve Resend, Inc. (AB, İrlanda) aracılığıyla teslim edilir. Herhangi bir e-postaya "remove" yanıtı vererek veya e-posta istemcinizin gösterdiği List-Unsubscribe bağlantısını kullanarak istediğiniz zaman aboneliği iptal edebilirsiniz. E-posta adresleri, aboneliği iptal edene kadar veya genel lansmandan 12 ay sonrasına kadar, hangisi önce olursa, saklanır.
 
@@ -163,7 +161,7 @@ Uygulamayı yalnızca yasal amaçlarla ve bu Şartlara uygun olarak kullanmayı 
 - Uygulamayı izinsiz giriş, izinsiz kazı veya kültürel miras koruma yasalarının ihlali dahil herhangi bir yasadışı faaliyet için kullanmamak
 - Uygulamayı tersine mühendislik yapmamak, derlememek veya parçalamamak
 - Uygulamayı veya içeriğini dağıtmamak, alt lisans vermemek veya ticari olarak kullanmamak
-- Abonelik doğrulamasını, premium özellik kısıtlamalarını veya herhangi bir güvenlik önlemini atlatmaya çalışmamak
+- Satın alma doğrulamasını, Pro özellik kısıtlamalarını veya herhangi bir güvenlik önlemini atlatmaya çalışmamak
 - Uygulama ile etkileşim için otomatik sistemler (botlar, kazıyıcılar) kullanmamak
 - Uygulamanın işlevselliğini veya ilgili hizmetleri engellememek veya bozmamak
 
@@ -211,9 +209,9 @@ Yol kaplama ve ısı haritası görselleştirmeleri yaklaşıktır. GPS sapması
 
 ## 10. Üçüncü Taraf Hizmetleri ve İçeriği
 
-Uygulama Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, Open-Meteo ve NOAA'dan veri kullanır. Harita verileri yasal mülkiyet sınırlarını veya erişim haklarını belirlemek için **asla** kullanılmamalıdır.
+Uygulama Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, geo-spatial.org (eHarta), Open-Meteo ve NOAA'dan veri kullanır. Harita verileri yasal mülkiyet sınırlarını veya erişim haklarını belirlemek için **asla** kullanılmamalıdır.
 
-**USGS Tarihi Harita Kaplaması:** Tarihi haritalar onlarca veya yüzlerce yıl önceki koşulları gösterir. Gösterilen özellikler artık var olmayabilir veya farklı mülklerde olabilir. Tarihi haritalar mevcut sınırları, mülkiyeti veya erişim haklarını yansıtmaz. Tarihi bir özelliğin varlığı arama yetkisi vermez.
+**Tarihi harita katmanları (Eski Harita):** Tarihi haritalar onlarca veya yüzlerce yıl önceki koşulları gösterir. Gösterilen özellikler artık var olmayabilir veya farklı mülklerde olabilir. Tarihi haritalar mevcut sınırları, mülkiyeti veya erişim haklarını yansıtmaz. Tarihi bir özelliğin varlığı arama yetkisi vermez.
 
 **Gelgit tahminleri** fırtına dalgalanmasını, rüzgarı veya yerel anormallikleri hesaba katmayabilir. **Çevrimdışı haritalar** güncelliğini yitirebilir. **Dedektör ön ayarları** üreticiler tarafından onaylanmamış organizasyon araçlarıdır.
 

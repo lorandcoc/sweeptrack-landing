@@ -2,7 +2,7 @@
 
 **SweepTrack Pro** — GPS Tracking Application for Metal Detecting
 
-Effective Date: May 12, 2026 · Last Updated: July 3, 2026
+Effective Date: May 12, 2026 · Last Updated: November 15, 2026
 
 Operated by: Coc Lorand-Adrian P.F.A., trading as "Loriba"
 
@@ -25,22 +25,23 @@ SweepTrack Pro is a GPS-based tracking and session logging application designed 
 - Real-time GPS tracking and path recording
 - Session logging with distance, speed, altitude, and duration metrics
 - Find/discovery logging with photo, audio, and video attachments
-- Weather forecasting and detecting condition scoring
+- Weather forecasts and a rule-of-thumb conditions index
 - Tide table predictions (U.S. coastal stations via NOAA)
 - Live group positioning (Radar): a shared live map with a detecting group you create or join
-- Detector preset management for 60+ metal detector models
+- Detector presets: pick your machine from 60 models (or a custom one), name it, and keep your own notes
 - Permission vault for managing landowner permissions and site access
 - Perimeter guard with boundary alerts
-- Offline map downloads
+- Map overlays: your own map images, aligned on the live map, and historical map layers
+- Offline map downloads (in the United States, Pro)
 - Google Drive backup and restore
 - Session export (GPX, KML, CSV, JSON) and comparison tools
-- Calendar heatmap, statistics, and achievement tracking
+- Session statistics and a find density heatmap
 
 The Website at sweeptrack.pro provides information about SweepTrack Pro, a pre-launch waitlist, and supporting content.
 
 ## 3. Eligibility
 
-You must be at least 18 years of age to use the App or the Website. The App is designed for adult metal detectorists; many features (permission-vault permits, landowner agreements, digital signatures, paid subscriptions) require legal adult status in most jurisdictions, including Romania (OG 43/2000 detector-permit law).
+You must be at least 18 years of age to use the App or the Website. The App is designed for adult metal detectorists; many features (permission-vault permits, landowner agreements, digital signatures, purchases) require legal adult status in most jurisdictions, including Romania (OG 43/2000 detector-permit law).
 
 By using the App or Website, you represent and warrant that you have the legal capacity to enter into a binding agreement in your jurisdiction.
 
@@ -56,7 +57,7 @@ You are responsible for:
 
 We do not store your Google account password. Authentication is handled entirely by Google's OAuth system.
 
-## 5. Subscription and Payments
+## 5. Purchases and Payments
 
 ### 5.1 Free Tier
 
@@ -64,27 +65,24 @@ The App offers limited functionality at no cost, including:
 
 - Up to 10 tracking sessions per month
 - Unlimited finds, each with one photo (Pro unlocks depth, value, weight, signal, and soil notes, plus audio, video, and multi-photo capture)
+- Up to 5 waypoints and 1 permission vault entry
 - 1 detector preset slot
 - Free to join a Radar live group
 - Access to core tracking and mapping features
 
-### 5.2 Premium Subscription
+### 5.2 One-time Pro Purchase
 
-A premium subscription, managed through the Google Play Store and processed by RevenueCat, Inc., unlocks the full find record (depth, value, weight, signal, and soil notes, plus audio, video, and multi-photo capture), unlimited sessions, and unlimited detector presets, plus advanced features including historical map overlays, offline maps, perimeter guard, cloud backup, hosting your own Radar groups, and additional tools.
+A one-time Pro purchase through Google Play, managed by RevenueCat, Inc., grants lifetime access to all Pro features.
 
-### 5.3 Founder's Lifetime
+### 5.3 Founder Badge
 
-A limited Founder's Lifetime offer is available to the first 1,000 purchasers through the Google Play in-app purchase mechanism after the App is publicly available on Google Play. The Founder's Lifetime is a one-time payment that grants lifetime access to all Pro features. After 1,000 Founder's Lifetime purchases have been completed, the offer closes permanently and subsequent users access Pro features via the standard subscription described in §5.2.
-
-Joining the pre-launch waitlist does not reserve a Founder's Lifetime slot. The cap is enforced at purchase time on a first-come-first-served basis among installed users.
+Everyone who purchases Pro receives the Founder badge in the app.
 
 ### 5.4 Billing
 
-- All payments are processed through Google Play Store
-- Subscription pricing is displayed at the time of purchase
-- Subscriptions automatically renew unless cancelled at least 24 hours before the end of the current period
-- The Founder's Lifetime is a one-time, non-renewing purchase
-- You may manage or cancel your subscription through Google Play Store settings
+- All payments are processed through Google Play Store.
+- The price in your local currency is displayed before purchase.
+- Pro is purchased with a single payment for lifetime access.
 
 ### 5.5 Refunds
 
@@ -116,21 +114,21 @@ Website data practices (waitlist email collection, analytics, hosting) are descr
 
 ### 6.3 Third-Party API Calls (App)
 
-The App makes network requests to the following third-party services for functionality purposes only. No personal or identifying data is sent unless explicitly noted:
+The App makes network requests to the following third-party services for functionality purposes only. What each one receives is noted beside it:
 
 - **Google Maps SDK** — Map display
-- **Open-Meteo** — Weather data and place search (approximate coordinates sent, no personal info)
+- **Android's platform geocoder** (provided by Google Play Services on most devices) — place names: the coordinates of a session or measurement it names, and the place names you search for
+- **Open-Meteo** — Weather data (your position rounded to about 100 m) and, when you open a session's elevation profile, that track's points
 - **NOAA** — Tide predictions, U.S. coastal stations (station ID sent, no personal info)
+- **Map tile services** — USGS The National Map (offline map downloads in the United States), Esri/ArcGIS (the U.S. historical topographic map and the satellite image on a permission letter), and a proxy we operate on Cloudflare for Romanian historical maps from geo-spatial.org (eHarta); each tile request reveals the approximate area of the map
 - **Firebase Realtime Database** (Google) — the Live Group backend, only while you create or join a Radar group (see §6.2 and Privacy Policy §3.5)
-- **RevenueCat** — Subscription verification (anonymous app user ID, no personal info)
-
-Reverse geocoding (turning coordinates into a place name) runs on-device via Android's platform geocoder and is not a third-party network call.
+- **RevenueCat** — Pro purchase verification (anonymous app user ID, no personal info)
 
 ### 6.4 Diagnostic Telemetry — Opt-In Only (App)
 
 The App does **not** include advertising frameworks or behavioral tracking mechanisms, and does not collect or sell App usage data.
 
-Firebase Analytics and Firebase Crashlytics SDKs are present in the App but are **off by default**. Both stay dark until you explicitly opt in via the first-run consent prompt or **Settings → Privacy → Diagnostics**. When (and only when) you opt in: Analytics reports a small set of aggregate event names (`session_started`, `session_ended`, `find_logged`, etc.) with non-identifying parameters; Crashlytics uploads crash stack traces with device model, OS version, and app version. Crash messages are scrubbed of coordinate-shaped substrings before upload so GPS positions cannot leak through error reports. You can revoke consent at any time. Debug builds never enable Crashlytics. Full details in the Privacy Policy, §3.3.
+Firebase Analytics and Firebase Crashlytics SDKs are present in the App but are **off by default**. Both stay dark until you explicitly opt in via the first-run consent prompt or **Settings → Diagnostics**. When (and only when) you opt in: Analytics reports a small set of aggregate event names (`session_started`, `session_ended`, `find_logged`, etc.) with non-identifying parameters; Crashlytics uploads crash stack traces with device model, OS version, and app version. Crash messages are scrubbed of coordinate-shaped substrings before upload so GPS positions cannot leak through error reports. You can revoke consent at any time. Debug builds never enable Crashlytics. Full details in the Privacy Policy, §3.3.
 
 Website analytics (Vercel Analytics, Vercel Speed Insights) are described in §6.7.
 
@@ -148,7 +146,7 @@ The Website at sweeptrack.pro is operated as a marketing and information channel
 
 - A welcome email confirming your signup
 - An email when SweepTrack Pro launches on Google Play
-- Occasional pre-launch updates about the product and the Founder's Lifetime offer
+- Occasional updates about the product
 
 Emails are stored in a Supabase Postgres database hosted in the EU (Ireland region) and delivered via Resend, Inc. (EU, Ireland). You may unsubscribe at any time by replying "remove" to any email, or by using the List-Unsubscribe link your mail client displays. Email addresses are retained until you unsubscribe or 12 months after public launch, whichever comes first.
 
@@ -163,7 +161,7 @@ You agree to use the App only for lawful purposes and in accordance with these T
 - Use the App for any illegal activity, including trespassing, unauthorized excavation, or violation of cultural heritage protection laws
 - Reverse engineer, decompile, or disassemble the App
 - Distribute, sublicense, or commercially exploit the App or its content
-- Attempt to circumvent subscription verification, premium feature restrictions, or any security measures
+- Attempt to circumvent purchase verification, Pro feature restrictions, or any security measures
 - Use automated systems (bots, scrapers) to interact with the App
 - Interfere with or disrupt the App's functionality or associated services
 
@@ -211,9 +209,9 @@ Track overlay and heatmap visualizations are approximate. GPS drift and signal l
 
 ## 10. Third-Party Services and Content
 
-The App uses data from Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, Open-Meteo, and NOAA. Map data should **never** be used to determine legal property boundaries or access rights.
+The App uses data from Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, geo-spatial.org (eHarta), Open-Meteo, and NOAA. Map data should **never** be used to determine legal property boundaries or access rights.
 
-**USGS Historical Map Overlay:** Historical maps depict conditions from decades or centuries ago. Features shown may no longer exist or may be on different property. Historical maps do not reflect current boundaries, ownership, or access rights. The presence of a historical feature does not authorize detecting.
+**Historical map layers (Old Map):** Historical maps depict conditions from decades or centuries ago. Features shown may no longer exist or may be on different property. Historical maps do not reflect current boundaries, ownership, or access rights. The presence of a historical feature does not authorize detecting.
 
 **Tide predictions** may not account for storm surge, wind, or local anomalies. **Offline maps** may become outdated. **Detector presets** are organizational tools, not endorsed by manufacturers.
 

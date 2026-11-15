@@ -149,7 +149,7 @@ export default function ClubsPage() {
                 "Encrypted backup of the club's records you keep",
               ],
             }}
-            note="Pricing is set in Google Play and shown in the app, with a free trial when Google Play offers one. Talk to us about getting your club organizers set up."
+            note="Pro is a one-time purchase for lifetime access. The price in your local currency is shown in Google Play and in the app. Talk to us about getting your club organizers set up."
           />
         </PageSection>
 

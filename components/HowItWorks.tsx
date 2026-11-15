@@ -1,9 +1,9 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import forecastShot from "@/public/screenshots/forecast.jpg";
-import measureShot from "@/public/screenshots/measure2.jpg";
-import historyShot from "@/public/screenshots/history.jpg";
+import forecastShot from "@/public/screenshots/forecast.webp";
+import measureShot from "@/public/screenshots/measure.webp";
+import historyShot from "@/public/screenshots/history.webp";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 
 /*

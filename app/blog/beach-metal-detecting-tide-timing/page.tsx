@@ -6,7 +6,7 @@ import BlogPostFrame from "@/components/BlogPostFrame";
 const SLUG = "beach-metal-detecting-tide-timing";
 const TITLE = "Beach Metal Detecting: The Best Tide Times and Where to Search";
 const DESCRIPTION = "When to go (low tide, minus tides, after storms), how to read a tide table, and where to swing on the beach, plus the settings that keep a detector quiet on wet salt sand.";
-const IMAGE = "/screenshots/forecast.jpg";
+const IMAGE = "/screenshots/tides.webp";
 const PUBLISHED = "2026-01-14";
 const UPDATED = "2026-09-29";
 
@@ -58,7 +58,7 @@ export default function Post() {
           <figure className="post-shot">
             <div className="phone-frame phone-frame--small">
               <Image
-                src="/screenshots/tide.jpg"
+                src="/screenshots/tides.webp"
                 alt="The Tide Table in SweepTrack Pro for the Wilmington, North Carolina NOAA station, showing two low tides of minus 0.08 meters on the same day"
                 width={1440}
                 height={3120}

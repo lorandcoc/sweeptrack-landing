@@ -4,8 +4,8 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, BarChart3, Map as MapIcon, Radio, Route, ShieldCheck } from "lucide-react";
-import oldMapImg from "@/public/maps/old_map.jpg";
-import trackImg from "@/public/screenshots/home.jpg";
+import overlayImg from "@/public/screenshots/custom-overlay.webp";
+import trackImg from "@/public/screenshots/tracking.webp";
 import Reveal from "./Reveal";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 
@@ -52,7 +52,7 @@ const BIG: Card[] = [
     icon: <MapIcon size={20} />,
     badge: ["pricing.pro_label"],
     premium: true,
-    image: { src: oldMapImg, alt: "mapcompare.alt_historical", position: "center 34%" },
+    image: { src: overlayImg, alt: "featuresall.sec_mapoverlay_title", position: "center 47%" },
   },
 ];
 

@@ -46,7 +46,7 @@ const LAYERS = [
   { tier: "Pro" as const, title: "Coverage heatmap", body: "A density map of where you have swept in the current session." },
   { tier: "Pro" as const, title: "Track overlay", body: "Load past sessions as colored paths, or import a GPX or KML file. Up to 7 at once." },
   { tier: "Pro" as const, title: "Session compare", body: "Put two or more past sessions side by side, or overlaid with a blend slider." },
-  { tier: "Pro" as const, title: "Offline packs", body: "Download tiles for the whole area from four sources, so the map works with no signal." },
+  { tier: "Pro" as const, title: "Offline packs", body: "Download USGS Imagery and USGS Topo maps for offline use in the United States." },
 ];
 
 export default function OverlaysPage() {
@@ -66,10 +66,10 @@ export default function OverlaysPage() {
               <div className="phone-glow w-[220px] sm:w-[250px] md:w-full">
                 <div className="phone-frame">
                   <Image
-                    src="/maps/old_map.jpg"
-                    alt="The USGS historical topo layer in SweepTrack Pro, with its opacity slider"
-                    width={1280}
-                    height={2773}
+                    src="/screenshots/custom-overlay.webp"
+                    alt="A sample farm plat aligned over the satellite map in SweepTrack Pro"
+                    width={1080}
+                    height={2340}
                     priority
                     sizes="(max-width: 640px) 220px, 290px"
                     className="block w-full h-auto"
@@ -160,10 +160,10 @@ export default function OverlaysPage() {
                 "The USGS historical (Old Map) layer",
                 "Coverage heatmap and track overlay",
                 "Session comparison, overlay and split view",
-                "Offline packs from four tile sources",
+                "Offline USGS Imagery and USGS Topo packs (US only)",
               ],
             }}
-            note="Pricing is set in Google Play and shown in the app, with a free trial when Google Play offers one."
+            note="Pro is a one-time purchase for lifetime access. The price in your local currency is shown in Google Play and in the app."
           />
         </PageSection>
 

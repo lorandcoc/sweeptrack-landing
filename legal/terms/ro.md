@@ -2,7 +2,7 @@
 
 **SweepTrack Pro** — Aplicație de monitorizare GPS pentru detecția de metale
 
-Data intrării în vigoare: 12 mai 2026 · Ultima actualizare: 3 iulie 2026
+Data intrării în vigoare: 12 mai 2026 · Ultima actualizare: 15 noiembrie 2026
 
 Operat de: Coc Lorand-Adrian P.F.A., activând sub denumirea comercială "Loriba"
 
@@ -25,22 +25,23 @@ SweepTrack Pro este o aplicație de monitorizare GPS și înregistrare a sesiuni
 - Monitorizare GPS în timp real și înregistrarea traseului
 - Jurnal de sesiune cu metrici de distanță, viteză, altitudine și durată
 - Înregistrarea descoperirilor cu atașamente foto, audio și video
-- Prognoza meteo și scorul condițiilor de detecție
+- Prognoze meteo și un indice de condiții orientativ
 - Predicții pentru tabelele de maree (stații de coastă din S.U.A. via NOAA)
 - Poziționare live de grup (Radar): o hartă live partajată cu un grup de detecție pe care îl creați sau la care vă alăturați
-- Gestionarea setărilor pentru peste 60 de modele de detectoare de metale
+- Presetări de detector: alegeți-vă aparatul dintre 60 de modele (sau unul personalizat), dați-i un nume și păstrați-vă propriile note
 - Seif de permisiuni pentru gestionarea acordurilor cu proprietarii de terenuri și accesul la situri
 - Gardă de perimetru cu alerte de limită
-- Descărcări de hărți offline
+- Suprapuneri de hărți: propriile dumneavoastră imagini de hartă, aliniate pe harta live, și straturi de hărți istorice
+- Descărcări de hărți offline (în Statele Unite, Pro)
 - Backup și restaurare prin Google Drive
 - Export de sesiuni (GPX, KML, CSV, JSON) și instrumente de comparare
-- Heatmap calendaristic, statistici și urmărirea realizărilor
+- Statistici ale sesiunilor și un heatmap al densității descoperirilor
 
 Website-ul sweeptrack.pro oferă informații despre SweepTrack Pro, o listă de așteptare pre-lansare și conținut suport.
 
 ## 3. Eligibilitate
 
-Trebuie să aveți cel puțin 18 ani pentru a utiliza Aplicația sau Website-ul. Aplicația este destinată detectoriștilor adulți; multe funcții (permise în seif, acorduri cu proprietarii de teren, semnături digitale, abonamente plătite) necesită statutul legal de adult în majoritatea jurisdicțiilor, inclusiv România (OG 43/2000 — legea privind permisele pentru detectoare).
+Trebuie să aveți cel puțin 18 ani pentru a utiliza Aplicația sau Website-ul. Aplicația este destinată detectoriștilor adulți; multe funcții (permise în seif, acorduri cu proprietarii de teren, semnături digitale, achiziții) necesită statutul legal de adult în majoritatea jurisdicțiilor, inclusiv România (OG 43/2000 — legea privind permisele pentru detectoare).
 
 Prin utilizarea Aplicației sau Website-ului, declarați și garantați că aveți capacitatea juridică de a încheia un acord obligatoriu în jurisdicția dumneavoastră.
 
@@ -56,7 +57,7 @@ Sunteți responsabil pentru:
 
 Nu stocăm parola contului dumneavoastră Google. Autentificarea este gestionată în întregime de sistemul OAuth al Google.
 
-## 5. Abonament și Plăți
+## 5. Achiziții și plăți
 
 ### 5.1 Nivelul Gratuit
 
@@ -64,27 +65,24 @@ Aplicația oferă funcționalitate limitată fără costuri, incluzând:
 
 - Până la 10 sesiuni de monitorizare pe lună
 - Descoperiri nelimitate, fiecare cu o singură fotografie (Pro deblochează notele de adâncime, valoare, greutate, semnal și sol, plus capturarea audio, video și multi-foto)
+- Până la 5 repere și 1 intrare în seiful de permisiuni
 - 1 slot pentru presetări de detector
 - Gratuit pentru a vă alătura unui grup live Radar
 - Acces la funcțiile de bază de monitorizare și cartografiere
 
-### 5.2 Abonament Premium
+### 5.2 Achiziție unică Pro
 
-Un abonament premium, gestionat prin Google Play Store și procesat de RevenueCat, Inc., deblochează înregistrarea completă a descoperirii (note de adâncime, valoare, greutate, semnal și sol, plus capturare audio, video și multi-foto), sesiuni nelimitate și presetări de detector nelimitate, plus funcții avansate, inclusiv suprapuneri de hărți istorice, hărți offline, gardă de perimetru, backup în cloud, găzduirea propriilor grupuri Radar și instrumente suplimentare.
+O achiziție unică Pro prin Google Play, gestionată de RevenueCat, Inc., acordă acces pe viață la toate funcțiile Pro.
 
-### 5.3 Founder's Lifetime
+### 5.3 Insigna Founder
 
-O ofertă limitată Founder's Lifetime este disponibilă pentru primii 1.000 de cumpărători prin mecanismul de cumpărare in-app Google Play, după ce Aplicația este disponibilă public pe Google Play. Founder's Lifetime este o plată unică care acordă acces pe viață la toate funcțiile Pro. După ce s-au efectuat 1.000 de achiziții Founder's Lifetime, oferta se închide permanent, iar utilizatorii ulteriori accesează funcțiile Pro prin abonamentul standard descris în §5.2.
-
-Înscrierea pe lista de așteptare pre-lansare nu rezervă un loc Founder's Lifetime. Limita este aplicată în momentul achiziției, pe baza primului venit-primul servit, dintre utilizatorii care au instalat Aplicația.
+Toți cei care cumpără Pro primesc insigna Founder în aplicație.
 
 ### 5.4 Facturare
 
-- Toate plățile sunt procesate prin Google Play Store
-- Prețul abonamentului este afișat în momentul achiziției
-- Abonamentele se reînnoiesc automat, cu excepția cazului în care sunt anulate cu cel puțin 24 de ore înainte de sfârșitul perioadei curente
-- Founder's Lifetime este o achiziție unică, fără reînnoire
-- Puteți gestiona sau anula abonamentul prin setările Google Play Store
+- Toate plățile sunt procesate prin Google Play Store.
+- Prețul în moneda locală este afișat înainte de achiziție.
+- Pro se achiziționează printr-o singură plată pentru acces pe viață.
 
 ### 5.5 Rambursări
 
@@ -116,21 +114,21 @@ Practicile de date ale Website-ului (colectarea adresei de email pentru lista de
 
 ### 6.3 Apeluri API către Terți (Aplicație)
 
-Aplicația efectuează cereri de rețea către următoarele servicii terțe numai în scopuri de funcționalitate. Nu sunt trimise date personale sau de identificare, cu excepția cazului în care se specifică altfel:
+Aplicația efectuează cereri de rețea către următoarele servicii terțe numai în scopuri de funcționalitate. Ce primește fiecare este menționat alături:
 
 - **Google Maps SDK** — Afișarea hărții
-- **Open-Meteo** — Date meteo și căutare de locuri (coordonate aproximative trimise, nicio informație personală)
+- **Geocoderul platformei Android** (furnizat de Google Play Services pe majoritatea dispozitivelor) — nume de locuri: coordonatele unei sesiuni sau măsurători pe care o denumește și numele de locuri pe care le căutați
+- **Open-Meteo** — Date meteo (poziția dumneavoastră, rotunjită la aproximativ 100 m) și, când deschideți profilul de altitudine al unei sesiuni, punctele traseului acelei sesiuni
 - **NOAA** — Predicții ale mareelor, stații de coastă din S.U.A. (ID-ul stației trimis, nicio informație personală)
+- **Servicii de dale de hartă** — USGS The National Map (descărcări de hărți offline în Statele Unite), Esri/ArcGIS (harta topografică istorică a S.U.A. și imaginea din satelit de pe o scrisoare de permisiune) și un proxy pe care îl operăm pe Cloudflare pentru hărțile istorice românești de la geo-spatial.org (eHarta); fiecare cerere de dală dezvăluie zona aproximativă a hărții
 - **Firebase Realtime Database** (Google) — backend-ul pentru Grupul Live, doar cât timp creați sau vă alăturați unui grup Radar (consultați §6.2 și Politica de Confidențialitate §3.5)
-- **RevenueCat** — Verificarea abonamentului (ID utilizator anonim al aplicației, nicio informație personală)
-
-Geocodarea inversă (transformarea coordonatelor într-un nume de loc) se execută pe dispozitiv prin geocoderul platformei Android și nu este un apel de rețea către terți.
+- **RevenueCat** — Verificarea achiziției Pro (ID utilizator anonim al aplicației, nicio informație personală)
 
 ### 6.4 Telemetrie de diagnostic — doar opt-in (Aplicație)
 
 Aplicația **nu** include cadre publicitare sau mecanisme de monitorizare a comportamentului și nu colectează sau vinde date de utilizare ale Aplicației.
 
-SDK-urile Firebase Analytics și Firebase Crashlytics sunt prezente în Aplicație, dar sunt **dezactivate implicit**. Ambele rămân inactive până când optați explicit prin solicitarea de consimțământ de la prima rulare sau din **Setări → Confidențialitate → Diagnostice**. Doar atunci când optați: Analytics raportează un set restrâns de nume de evenimente agregate (`session_started`, `session_ended`, `find_logged` etc.) cu parametri neidentificatori; Crashlytics încarcă urme de stivă ale erorilor împreună cu modelul dispozitivului, versiunea sistemului de operare și versiunea aplicației. Mesajele erorilor sunt curățate de șirurile cu forma de coordonate înainte de încărcare, astfel încât pozițiile GPS să nu poată scăpa prin raportarea erorilor. Vă puteți retrage consimțământul oricând. Versiunile de dezvoltare nu activează niciodată Crashlytics. Detalii complete în Politica de Confidențialitate, §3.3.
+SDK-urile Firebase Analytics și Firebase Crashlytics sunt prezente în Aplicație, dar sunt **dezactivate implicit**. Ambele rămân inactive până când optați explicit prin solicitarea de consimțământ de la prima rulare sau din **Setări → Diagnostic**. Doar atunci când optați: Analytics raportează un set restrâns de nume de evenimente agregate (`session_started`, `session_ended`, `find_logged` etc.) cu parametri neidentificatori; Crashlytics încarcă urme de stivă ale erorilor împreună cu modelul dispozitivului, versiunea sistemului de operare și versiunea aplicației. Mesajele erorilor sunt curățate de șirurile cu forma de coordonate înainte de încărcare, astfel încât pozițiile GPS să nu poată scăpa prin raportarea erorilor. Vă puteți retrage consimțământul oricând. Versiunile de dezvoltare nu activează niciodată Crashlytics. Detalii complete în Politica de Confidențialitate, §3.3.
 
 Analizele Website-ului (Vercel Analytics, Vercel Speed Insights) sunt descrise în §6.7.
 
@@ -148,7 +146,7 @@ Website-ul sweeptrack.pro este operat ca un canal de marketing și informare pen
 
 - Un email de bun-venit care confirmă înregistrarea
 - Un email atunci când SweepTrack Pro este lansat pe Google Play
-- Actualizări ocazionale pre-lansare despre produs și oferta Founder's Lifetime
+- Actualizări ocazionale despre produs
 
 Emailurile sunt stocate într-o bază de date Supabase Postgres găzduită în UE (regiunea Irlanda) și livrate prin Resend, Inc. (UE, Irlanda). Vă puteți dezabona în orice moment răspunzând cu "remove" la orice email, sau utilizând linkul List-Unsubscribe pe care clientul dumneavoastră de email îl afișează. Adresele de email sunt reținute până când vă dezabonați sau 12 luni după lansarea publică, oricare survine prima.
 
@@ -163,7 +161,7 @@ Sunteți de acord să utilizați Aplicația numai în scopuri legale și în con
 - Utilizați Aplicația pentru orice activitate ilegală, inclusiv încălcarea proprietății, excavări neautorizate sau încălcarea legilor de protecție a patrimoniului cultural
 - Inversați ingineria, decompilați sau dezasamblați Aplicația
 - Distribuiți, sublicențiați sau exploatați comercial Aplicația sau conținutul acesteia
-- Încercați să ocoliți verificarea abonamentului, restricțiile funcțiilor premium sau orice măsuri de securitate
+- Încercați să ocoliți verificarea achiziției, restricțiile funcțiilor Pro sau orice măsuri de securitate
 - Utilizați sisteme automate (roboți, scrapere) pentru a interacționa cu Aplicația
 - Interferați cu sau întrerupeți funcționalitatea Aplicației sau serviciile asociate
 
@@ -211,9 +209,9 @@ Vizualizările de suprapunere a traseului și heatmap-ul sunt aproximative. Devi
 
 ## 10. Servicii și Conținut de la Terți
 
-Aplicația folosește date de la Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, Open-Meteo și NOAA. Datele hărților nu trebuie utilizate **niciodată** pentru a determina limitele legale de proprietate sau drepturile de acces.
+Aplicația folosește date de la Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, geo-spatial.org (eHarta), Open-Meteo și NOAA. Datele hărților nu trebuie utilizate **niciodată** pentru a determina limitele legale de proprietate sau drepturile de acces.
 
-**Suprapunerea hărților istorice USGS:** Hărțile istorice descriu condiții de acum zeci sau sute de ani. Caracteristicile prezentate pot să nu mai existe sau pot fi pe o altă proprietate. Hărțile istorice nu reflectă limitele actuale, proprietatea sau drepturile de acces. Prezența unei caracteristici istorice nu autorizează detecția.
+**Straturi de hărți istorice (Hartă veche):** Hărțile istorice descriu condiții de acum zeci sau sute de ani. Caracteristicile prezentate pot să nu mai existe sau pot fi pe o altă proprietate. Hărțile istorice nu reflectă limitele actuale, proprietatea sau drepturile de acces. Prezența unei caracteristici istorice nu autorizează detecția.
 
 **Predicțiile de maree** pot să nu ia în considerare valurile de furtună, vântul sau anomaliile locale. **Hărțile offline** pot deveni învechite. **Presetările detectoarelor** sunt instrumente organizaționale, nefiind aprobate de producători.
 

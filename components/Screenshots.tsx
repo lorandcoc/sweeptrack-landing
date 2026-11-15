@@ -3,16 +3,16 @@
 import Image from "next/image";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 
-/* Real screens from the Android app, each with its name and what it's for.
- * radar.jpg and waypoints.jpg are left out on purpose: they are still
- * "screenshot coming soon" placeholders. */
+/* Native Android captures from the November 15, 2026 screenshot set. */
 const SHOTS = [
-  { src: "/screenshots/home.jpg", altKey: "screenshots.alt_livemap", labelKey: "screenshots.shot_livemap", capKey: "screenshots.cap_livemap" },
-  { src: "/screenshots/forecast.jpg", altKey: "screenshots.alt_forecast", labelKey: "screenshots.shot_forecast", capKey: "screenshots.cap_forecast" },
-  { src: "/screenshots/measure2.jpg", altKey: "screenshots.alt_measure", labelKey: "screenshots.shot_measure", capKey: "screenshots.cap_measure" },
-  { src: "/screenshots/permission_vault.jpg", altKey: "screenshots.alt_permission", labelKey: "screenshots.shot_permission", capKey: "screenshots.cap_permission" },
-  { src: "/screenshots/night_vision.jpg", altKey: "screenshots.alt_nightvision", labelKey: "screenshots.shot_nightvision", capKey: "screenshots.cap_nightvision" },
-  { src: "/screenshots/stats.jpg", altKey: "screenshots.alt_stats", labelKey: "screenshots.shot_stats", capKey: "screenshots.cap_stats" },
+  { src: "/screenshots/tracking.webp", altKey: "screenshots.alt_livemap", labelKey: "screenshots.shot_livemap", capKey: "screenshots.cap_livemap" },
+  { src: "/screenshots/radar.webp", altKey: "screenshots.alt_livegroup", labelKey: "screenshots.shot_livegroup", capKey: "screenshots.cap_livegroup" },
+  { src: "/screenshots/forecast.webp", altKey: "screenshots.alt_forecast", labelKey: "screenshots.shot_forecast", capKey: "screenshots.cap_forecast" },
+  { src: "/screenshots/measure.webp", altKey: "screenshots.alt_measure", labelKey: "screenshots.shot_measure", capKey: "screenshots.cap_measure" },
+  { src: "/screenshots/permission-vault.webp", altKey: "screenshots.alt_permission", labelKey: "screenshots.shot_permission", capKey: "screenshots.cap_permission" },
+  { src: "/screenshots/waypoints.webp", altKey: "screenshots.alt_waypoints", labelKey: "screenshots.shot_waypoints", capKey: "screenshots.cap_waypoints" },
+  { src: "/screenshots/night-vision.webp", altKey: "screenshots.alt_nightvision", labelKey: "screenshots.shot_nightvision", capKey: "screenshots.cap_nightvision" },
+  { src: "/screenshots/stats.webp", altKey: "screenshots.alt_stats", labelKey: "screenshots.shot_stats", capKey: "screenshots.cap_stats" },
 ] as const satisfies ReadonlyArray<{
   src: string;
   altKey: TranslationKey;
@@ -37,8 +37,8 @@ export default function Screenshots() {
                 <Image
                   src={shot.src}
                   alt={t(shot.altKey)}
-                  width={720}
-                  height={1560}
+                  width={1080}
+                  height={2340}
                   sizes="(max-width: 768px) 45vw, 240px"
                   className="block w-full h-auto"
                 />

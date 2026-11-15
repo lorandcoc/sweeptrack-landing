@@ -5,7 +5,7 @@ const SLUG = "finds-intelligence-dashboard";
 const TITLE = "Finds Intelligence: See What Your Data Is Telling You";
 const DESCRIPTION =
   "Finds Intelligence is a SweepTrack Pro dashboard that reads your logged finds and sessions to show where, when, and with which detector you do your best work.";
-const IMAGE = "/screenshots/stats.jpg";
+const IMAGE = "/screenshots/finds-intelligence.webp";
 const PUBLISHED = "2026-06-24";
 
 export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });

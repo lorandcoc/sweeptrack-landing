@@ -2,7 +2,7 @@
 
 **SweepTrack Pro** — GPS Tracking Application for Metal Detecting
 
-Effective Date: May 12, 2026 · Last Updated: July 3, 2026
+Effective Date: May 12, 2026 · Last Updated: November 15, 2026
 
 Operated by: Coc Lorand-Adrian P.F.A., trading as "Loriba"
 
@@ -58,17 +58,18 @@ The following data is created by you and stored **exclusively on your device**. 
 
 **Waypoints:** User-placed map markers — coordinates, name, category, and optional notes.
 
-**Other Local Data:** Detector preset configurations, app preferences (theme, units, language, map settings), and weather snapshots associated with sessions.
+**Other Local Data:** Detector presets (the machine you picked, a name, and your own notes), map overlays (map images you import and how you aligned them), offline map packs (map tiles you downloaded), app preferences (theme, units, language, map settings), and weather snapshots associated with sessions.
 
 ### 3.2 Data Processed Temporarily (Not Stored)
 
 The following data is sent to third-party APIs for real-time functionality and is **not stored by us, and not stored by these services beyond the immediate request**:
 
-- Approximate GPS coordinates sent to Open-Meteo for weather forecasts and elevation data
-- Coordinates resolved to place names via Android's platform geocoder (provided by Google Play Services on most devices) for reverse geocoding — used to label sessions and finds with a place name
-- Tide station identifiers sent to NOAA for tide predictions (U.S. coastal stations)
-- Location search queries sent to Open-Meteo Geocoding for place name search
-- Map tile requests (which reveal the approximate area of the map you are viewing) sent to the active map type's tile provider: Esri/ArcGIS (satellite imagery and USGS topographic maps), OpenStreetMap and OpenTopoMap (offline/downloadable map packs), and — for the Romanian historical "Old Map" overlay — a caching proxy we operate on Cloudflare that fetches tiles from geo-spatial.org (eHarta). The default Google map base is covered under Google Maps SDK in Section 3.3
+- Your position, rounded to three decimal places (about 100 m), sent to Open-Meteo for the weather forecast and the conditions index
+- The points of a session's track (precise coordinates) sent to Open-Meteo's elevation service, only when you open that session's elevation profile
+- Coordinates resolved to place names via Android's platform geocoder (provided by Google Play Services on most devices) for reverse geocoding — the middle of a session's track or the centre of a measurement, used to label it with a place name
+- Place names you type into a search, sent to the same platform geocoder (Google) to find them on the map
+- Tide station identifiers sent to NOAA for tide predictions (U.S. coastal stations); the list of stations is downloaded without any location
+- Map tile requests (which reveal the approximate area of the map you are viewing or downloading) sent to: USGS The National Map, for the offline map packs you download in the United States; Esri/ArcGIS, for the U.S. historical topographic map layer and for the satellite image on a permission letter you generate; and — for the Romanian historical "Old Map" overlay — a caching proxy we operate on Cloudflare that fetches tiles from geo-spatial.org (eHarta). Downloaded offline map packs are stored on your device. The default Google map base is covered under Google Maps SDK in Section 3.3
 
 ### 3.3 Data Processed by Third-Party Services
 
@@ -76,13 +77,13 @@ The following data is sent to third-party APIs for real-time functionality and i
 
 **Google Sign-In and Google Drive (Optional):** If you enable Google Drive backup, your Google account email is stored locally to identify the authenticated account. Backup data is uploaded to your own Google Drive account. We do not have access to your Google Drive.
 
-**RevenueCat (Subscription Management):** An anonymous, randomly generated app user identifier is used for subscription verification. No personal information is shared. Subject to [RevenueCat's Privacy Policy](https://www.revenuecat.com/privacy).
+**RevenueCat (Pro Purchase):** An anonymous, randomly generated app user identifier is used to verify and restore your one-time Pro purchase made through Google Play. No personal information is shared. Subject to [RevenueCat's Privacy Policy](https://www.revenuecat.com/privacy).
 
-**Firebase Analytics and Crashlytics (Optional — Disabled by Default):** Two Google Firebase SDKs are integrated in the App, but **both remain dark until you explicitly opt in** via the first-run consent prompt or **Settings → Privacy → Diagnostics**. Until you opt in, no events are sent and no crash reports are uploaded. You can revoke consent at any time; revocation takes effect on the next event. Debug builds never enable Crashlytics.
+**Firebase Analytics and Crashlytics (Optional — Disabled by Default):** Two Google Firebase SDKs are integrated in the App, but **both remain dark until you explicitly opt in** via the first-run consent prompt or **Settings → Diagnostics**. Until you opt in, no events are sent and no crash reports are uploaded. You can revoke consent at any time; revocation takes effect on the next event. Debug builds never enable Crashlytics.
 
 When enabled:
 
-- **Firebase Analytics** logs eight aggregate event names with non-identifying parameters: `session_started`, `session_ended`, `find_logged`, `paywall_shown`, `premium_purchased`, `feature_gated`, `share_card_generated`, `preset_added`. Event payloads **never** include GPS coordinates, addresses, find names, photographs, audio recordings, vault data, or any personally identifying information — only counts, durations, distances, find types (category only), and feature identifiers. The `find_logged` event reports type as a coarse category (`valuable`, `find`, `trash`, `unsorted`, or `other` for any unrecognized type) rather than the specific find type, so the aggregate dashboard cannot infer the distribution of valuables an individual user logs.
+- **Firebase Analytics** logs nine aggregate event names with non-identifying parameters: `session_started`, `session_ended`, `find_logged`, `paywall_shown`, `premium_purchased`, `feature_gated`, `share_card_generated`, `preset_added`, `overlay_saved`. Event payloads **never** include GPS coordinates, addresses, find names, photographs, audio recordings, vault data, or any personally identifying information — only counts, durations, distances, find types (category only), and feature identifiers. The `find_logged` event reports type as a coarse category (`valuable`, `find`, `trash`, `unsorted`, or `other` for any unrecognized type) rather than the specific find type, so the aggregate dashboard cannot infer the distribution of valuables an individual user logs.
 - **Firebase Crashlytics** uploads crash stack traces with device model, OS version, and app version to help us diagnose bugs. Before any crash or non-fatal error is forwarded to Crashlytics, the App **scrubs coordinate-shaped substrings from the exception message** (e.g. `lat=`/`lon=` patterns, signed decimals with three or more fractional digits) so GPS positions cached in local variables cannot leak through error reporting. Stack frames (class, method, line) are preserved for grouping; runtime values are not. A process-wide uncaught-exception handler applies the same scrubbing to fatal crashes captured automatically by the SDK.
 
 Both services are subject to [Google's Privacy Policy](https://policies.google.com/privacy) and [Firebase Privacy and Security disclosures](https://firebase.google.com/support/privacy).
@@ -92,7 +93,7 @@ Both services are subject to [Google's Privacy Policy](https://policies.google.c
 ### 3.4 Data the App Does NOT Collect
 
 - **The App** does not collect your name, phone number, or any personal identifiers — except an email address you optionally enter when submitting in-app feedback (see Section 3.3)
-- **The App** does not use analytics or crash reporting unless you explicitly opt in (see the Firebase section above; opt-in is off by default and revocable at any time in Settings → Privacy → Diagnostics)
+- **The App** does not use analytics or crash reporting unless you explicitly opt in (see the Firebase section above; opt-in is off by default and revocable at any time in Settings → Diagnostics)
 - **The App** does not use advertising frameworks or ad identifiers
 - **The App** does not track usage patterns, session frequency, or feature usage
 - **The App** does not create user profiles or behavioral fingerprints
@@ -106,15 +107,15 @@ Website data practices are covered separately in Section 4.
 SweepTrack Pro includes **Radar**, a live group-positioning feature reached from the RADAR button on the home map. It stays off unless you **create or join a group**. Creating (hosting) a group is a Pro feature; joining a group is free. While you are in a group, the following is transmitted to Google's **Firebase Realtime Database** and made visible, in real time, to the other members of that same group:
 
 - **Your display name** — a name you choose; it need not be your real name.
-- **Your precise location** — GPS latitude and longitude with accuracy and heading, updated while you are in the group (about every 30 seconds on the free tier, more frequently with a subscription, and every few seconds during an SOS).
+- **Your precise location** — GPS latitude and longitude with accuracy and heading, updated while you are in the group (about every 30 seconds, and every few seconds during an SOS).
 - **Your status** — online, paused, or stationary, and whether you have triggered an **SOS** (including your location at that moment).
-- **Your device battery level, map marker color and icon**, and any **shared waypoints, pings, or base/rally point** you create, each tagged with your display name and coordinates.
+- **Your device battery level, map marker color and icon**, and any **pins** you share (their type — dig, find, rally point or hazard — and an optional name), **quick messages** you send (preset phrases such as "On my way"), or **base point** you set, each tagged with your display name and, for pins and the base, their coordinates.
 
 **Who can see it:** only members of the group. Anyone with the group's join code or QR can join and see the live map, so share a code only with people you intend to share your location with. Access is enforced by server-side security rules; a person must join the group (becoming visible themselves) before they can read positions.
 
 **Authentication:** the group backend uses **Firebase Anonymous Authentication** — a random identifier for your app installation, not linked to your name, email, phone number, or Google account.
 
-**How long it is kept:** group location data is transient. A group **expires** (typically after about 12 hours; trial groups sooner), after which it stops accepting new positions and can no longer be joined. Leaving a group deletes your member entry immediately, and the group is deleted when its last member leaves. If a group is abandoned without anyone leaving, the last positions shared before expiry remain stored in the expired group until it is deleted. We do not keep a long-term history of your movements on our servers, and you can request deletion at any time (Section 18).
+**How long it is kept:** group location data is transient. A group **expires** 12 hours after it is created, after which it stops accepting new positions and can no longer be joined. Leaving a group deletes your member entry immediately, and the group is deleted when its last member leaves. If a group is abandoned without anyone leaving, the last positions shared before expiry remain stored in the expired group until it is deleted. We do not keep a long-term history of your movements on our servers, and you can request deletion at any time (Section 18).
 
 The standalone free companion app has its own, fuller disclosure in the [SweepTrack Radar Privacy Policy](https://sweeptrack.pro/privacy-radar).
 
@@ -130,7 +131,7 @@ When you submit your email through any waitlist form on the Website, we collect:
 - **Timestamp** of signup
 - **IP address** (transient) — used for rate-limiting; not stored beyond the duration of the request
 
-**Purpose:** To notify you when SweepTrack Pro launches on Google Play and send pre-launch updates about the product and the Founder's Lifetime offer. We will not use your email for any other purpose, will not share it, and will not sell it.
+**Purpose:** To notify you when SweepTrack Pro launches on Google Play and send occasional updates about the product. We will not use your email for any other purpose, will not share it, and will not sell it.
 
 **Legal basis (GDPR):** Consent (Art. 6(1)(a)) — provided when you submit the form.
 
@@ -170,7 +171,7 @@ The same GDPR, UK GDPR, Australian, Canadian, CCPA, LGPD, and NZ Privacy Act rig
 - **GPS/session data, find records, vault entries:** Consent (Art. 6(1)(a)) — you actively initiate these actions
 - **API calls (weather, geocoding, map tiles):** Legitimate interest (Art. 6(1)(f)) — necessary for core functionality
 - **Google Drive backup:** Consent (Art. 6(1)(a)) — you explicitly enable and authenticate
-- **Subscription verification:** Contract performance (Art. 6(1)(b)) — necessary to provide paid features
+- **Pro purchase verification:** Contract performance (Art. 6(1)(b)) — necessary to provide the features you paid for
 - **Firebase Analytics and Crashlytics (optional):** Consent (Art. 6(1)(a)) — opted in via the first-run prompt or Settings, revocable at any time
 - **Live Group location sharing (optional):** Consent (Art. 6(1)(a)) — you actively create or join a group, with a foreground notification shown while sharing is active; withdraw by leaving the group or closing the feature
 - **In-app feedback (optional):** Consent (Art. 6(1)(a)) — sent only when you submit the feedback form
@@ -180,7 +181,7 @@ You may withdraw consent at any time by stopping the relevant activity, by unins
 
 ## 6. How We Use Your Data
 
-Almost all App data processing occurs **locally on your device**. We use App data to provide the App's features: map display, session tracking, find logging, permission management, weather/tide data, exports, backup, and subscription verification. Data leaves your device only for the user-initiated functions in Sections 3.2 and 3.3 (real-time APIs, optional backup, optional diagnostics, optional feedback).
+Almost all App data processing occurs **locally on your device**. We use App data to provide the App's features: map display, session tracking, find logging, permission management, weather/tide data, exports, backup, and Pro purchase verification. Data leaves your device only for the user-initiated functions in Sections 3.2 and 3.3 (real-time APIs, optional backup, optional diagnostics, optional feedback).
 
 Website data (your waitlist email) is used only to send launch and pre-launch communications as described in Section 4.
 
@@ -251,21 +252,26 @@ Regardless of your location, you have full control over your data. Where local l
 
 ## 11. Children's Privacy
 
-Neither the App nor the Website is directed at children under 18. The App's intended user is an adult metal detectorist; many features (permission-vault permits, landowner agreements, digital signatures, paid subscriptions) require legal adult status in most jurisdictions. We do not knowingly collect personal information from children under 18. If you believe a child has used the App or Website, you can delete their data by clearing App data, uninstalling, or unsubscribing from the waitlist.
+Neither the App nor the Website is directed at children under 18. The App's intended user is an adult metal detectorist; many features (permission-vault permits, landowner agreements, digital signatures, purchases) require legal adult status in most jurisdictions. We do not knowingly collect personal information from children under 18. If you believe a child has used the App or Website, you can delete their data by clearing App data, uninstalling, or unsubscribing from the waitlist.
 
 ## 12. Permissions Explained (App)
 
-- **ACCESS_FINE_LOCATION** — GPS for path tracking during sessions
+- **ACCESS_FINE_LOCATION** — GPS for path tracking during sessions and, while you are in a Radar group, for sharing your position with that group
 - **ACCESS_COARSE_LOCATION** — approximate location fallback when precise GPS is unavailable
-- **FOREGROUND_SERVICE / FOREGROUND_SERVICE_LOCATION** — keep the GPS tracker running as a foreground service so tracking continues with the screen off during active sessions
-- **CAMERA** — capture photos for find logging
+- **FOREGROUND_SERVICE / FOREGROUND_SERVICE_LOCATION** — keep the GPS tracker running as a foreground service so tracking (and Radar sharing, while you are in a group) continues with the screen off
+- **CAMERA** — capture photos and videos for find logging, and scan a Radar group's QR code
 - **RECORD_AUDIO** — record audio notes for finds
 - **READ/WRITE_CALENDAR** — write permission vault expiry reminders to your device's local calendar. If you have cloud calendar sync enabled in Android (e.g., Google Calendar sync), those reminder events will sync to your account along with the rest of your calendar — that sync is controlled by your Android settings, not the App
-- **INTERNET** — weather, geocoding, tides, maps, subscriptions, optional feedback
+- **INTERNET** — weather, geocoding, tides, maps and offline map downloads, the Pro purchase, Radar, Google Drive backup, and optional diagnostics and feedback
 - **ACCESS_NETWORK_STATE** — detect offline state before making network calls
-- **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS** — prevent the system from killing the GPS tracker during long sessions
-- **POST_NOTIFICATIONS** — GPS tracking notification
-- **VIBRATE** — perimeter guard boundary alerts
+- **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS** — ask Android not to stop the GPS tracker during long sessions, or Radar sharing while the screen is off. Android shows its own prompt, and you can refuse
+- **POST_NOTIFICATIONS** — the GPS tracking notification and perimeter guard alerts
+- **VIBRATE** — perimeter guard boundary alerts and the App's touch feedback
+- **com.android.vending.BILLING** — the one-time Pro purchase through Google Play
+- **WAKE_LOCK** — declared by libraries the App uses (Google Play services, Firebase, Android's background work scheduler) to finish short background tasks
+- **USE_BIOMETRIC / USE_FINGERPRINT** — declared by a library the App includes; the App itself never asks for your fingerprint or face
+- **ACCESS_ADSERVICES_ATTRIBUTION** — declared by Google's Firebase Analytics library; the App shows no ads, and the advertising ID permission (AD_ID) is removed from the App
+- **Install referrer (BIND_GET_INSTALL_REFERRER_SERVICE)** and **READ_GSERVICES** — declared by Google libraries the App uses (Firebase, Google Play services)
 
 You may revoke any permission at any time through Android Settings.
 
@@ -295,8 +301,7 @@ We may update this Privacy Policy to reflect changes in functionality or applica
 - [Firebase (Analytics and Crashlytics — opt-in only)](https://firebase.google.com/support/privacy)
 - [RevenueCat](https://www.revenuecat.com/privacy)
 - [Open-Meteo](https://open-meteo.com/en/terms)
-- [OpenStreetMap](https://wiki.osmfoundation.org/wiki/Privacy_Policy)
-- [OpenTopoMap](https://opentopomap.org/about)
+- [USGS The National Map](https://www.usgs.gov/privacy-policies) (offline map downloads in the United States)
 - [Esri/ArcGIS](https://www.esri.com/en-us/privacy/overview)
 - [eHarta / geo-spatial.org](https://www.geo-spatial.org)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/) (historical-map tile proxy)

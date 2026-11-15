@@ -6,7 +6,7 @@ const BASE = "https://sweeptrack.pro";
 
 // Date the landing and feature pages were last meaningfully refreshed. Bump
 // when their copy or sections change. Blog post dates come from POSTS.
-const SITE_LAST_MODIFIED = "2026-09-24";
+const SITE_LAST_MODIFIED = "2026-11-15";
 // Legal pages move on their own schedule. Bump when their text changes.
 const LEGAL_LAST_MODIFIED = "2026-07-09";
 

@@ -2,7 +2,7 @@
 
 **SweepTrack Pro** — GPS-tracking-applicatie voor metaaldetectie
 
-Ingangsdatum: 12 mei 2026 · Laatst bijgewerkt: 3 juli 2026
+Ingangsdatum: 12 mei 2026 · Laatst bijgewerkt: 15 november 2026
 
 Geëxploiteerd door: Coc Lorand-Adrian P.F.A., handelend onder de naam "Loriba"
 
@@ -25,22 +25,23 @@ SweepTrack Pro is een op GPS gebaseerde tracking- en sessielogboek-applicatie on
 - Real-time GPS-tracking en route-opname
 - Sessielogboek met statistieken voor afstand, snelheid, hoogte en duur
 - Logboek voor vondsten/ontdekkingen met foto-, audio- en videobijlagen
-- Weersverwachting en score voor detectie-omstandigheden
+- Weersverwachtingen en een omstandighedenindex als vuistregel
 - Getijdevoorspellingen (Amerikaanse kuststations via NOAA)
 - Live groepspositionering (Radar): een gedeelde live kaart met een detectiegroep die u aanmaakt of waaraan u deelneemt
-- Beheer van detector-presets voor meer dan 60 modellen metaaldetectoren
+- Detector-presets: kies uw detector uit 60 modellen (of een eigen detector), geef hem een naam en houd uw eigen notities bij
 - Toestemmingenkluis voor het beheren van toestemmingen van landeigenaren en sitetoegang
 - Perimeterbewaking met grenswaarschuwingen
-- Offline kaartdownloads
+- Kaartoverlays: uw eigen kaartafbeeldingen, uitgelijnd op de live kaart, en historische kaartlagen
+- Offline kaartdownloads (in de Verenigde Staten, Pro)
 - Google Drive-back-up en -herstel
 - Sessie-export (GPX, KML, CSV, JSON) en vergelijkingshulpmiddelen
-- Kalender-heatmap, statistieken en prestatietracking
+- Sessiestatistieken en een heatmap van de vondstdichtheid
 
 De Website sweeptrack.pro biedt informatie over SweepTrack Pro, een pre-launch wachtlijst en ondersteunende inhoud.
 
 ## 3. Geschiktheid
 
-U moet minstens 18 jaar oud zijn om de App of de Website te gebruiken. De App is ontworpen voor volwassen detectoristen; veel functies (vergunningen-kluis, overeenkomsten met grondeigenaren, digitale handtekeningen, betaalde abonnementen) vereisen in de meeste rechtsgebieden de wettelijke volwassen status.
+U moet minstens 18 jaar oud zijn om de App of de Website te gebruiken. De App is ontworpen voor volwassen detectoristen; veel functies (vergunningen-kluis, overeenkomsten met grondeigenaren, digitale handtekeningen, aankopen) vereisen in de meeste rechtsgebieden, waaronder Roemenië (OG 43/2000 — wet op detectorvergunningen), de wettelijke volwassen status.
 
 Door de App of Website te gebruiken, verklaart en garandeert u dat u de juridische bevoegdheid heeft om een bindende overeenkomst in uw rechtsgebied aan te gaan.
 
@@ -56,7 +57,7 @@ U bent verantwoordelijk voor:
 
 Wij slaan uw Google-accountwachtwoord niet op. Authenticatie wordt volledig afgehandeld door het OAuth-systeem van Google.
 
-## 5. Abonnement en betalingen
+## 5. Aankopen en betalingen
 
 ### 5.1 Gratis niveau
 
@@ -64,27 +65,24 @@ De App biedt beperkte functionaliteit kosteloos, waaronder:
 
 - Tot 10 trackingsessies per maand
 - Onbeperkte vondsten, elk met één foto (Pro ontgrendelt notities voor diepte, waarde, gewicht, signaal en bodem, plus audio-, video- en meervoudige foto-opname)
+- Tot 5 waypoints en 1 item in de toestemmingenkluis
 - 1 detector-presetslot
 - Gratis deelnemen aan een Radar live groep
 - Toegang tot basis tracking- en kaartfuncties
 
-### 5.2 Premium-abonnement
+### 5.2 Eenmalige Pro-aankoop
 
-Een premium-abonnement, beheerd via Google Play Store en verwerkt door RevenueCat, Inc., ontgrendelt de volledige vondstregistratie (notities voor diepte, waarde, gewicht, signaal en bodem, plus audio-, video- en meervoudige foto-opname), onbeperkte sessies en onbeperkte detector-presets, plus geavanceerde functies waaronder historische kaartoverlays, offline kaarten, perimeterbewaking, cloudback-up, het hosten van uw eigen Radar-groepen en aanvullende hulpmiddelen.
+Een eenmalige Pro-aankoop via Google Play, beheerd door RevenueCat, Inc., geeft levenslange toegang tot alle Pro-functies.
 
-### 5.3 Founder's Lifetime
+### 5.3 Founder-badge
 
-Een beperkte Founder's Lifetime-aanbieding is beschikbaar voor de eerste 1.000 kopers via het in-app aankoopmechanisme van Google Play, nadat de App publiekelijk beschikbaar is op Google Play. Founder's Lifetime is een eenmalige betaling die levenslange toegang verleent tot alle Pro-functies. Nadat 1.000 Founder's Lifetime-aankopen zijn voltooid, sluit de aanbieding permanent en volgende gebruikers krijgen toegang tot Pro-functies via het standaardabonnement beschreven in §5.2.
-
-Inschrijven op de pre-launch wachtlijst reserveert geen Founder's Lifetime-plek. De limiet wordt afgedwongen op het moment van aankoop, op basis van wie het eerst komt, het eerst maalt, onder gebruikers die de App hebben geïnstalleerd.
+Iedereen die Pro koopt, krijgt de Founder-badge in de app.
 
 ### 5.4 Facturering
 
-- Alle betalingen worden verwerkt via Google Play Store
-- Abonnementsprijzen worden getoond op het moment van aankoop
-- Abonnementen worden automatisch verlengd, tenzij geannuleerd ten minste 24 uur voor het einde van de huidige periode
-- Founder's Lifetime is een eenmalige, niet-verlengende aankoop
-- U kunt uw abonnement beheren of annuleren via de Google Play Store-instellingen
+- Alle betalingen worden verwerkt via Google Play Store.
+- De prijs in uw lokale valuta wordt vóór de aankoop weergegeven.
+- Pro wordt gekocht met één betaling voor levenslange toegang.
 
 ### 5.5 Terugbetalingen
 
@@ -116,21 +114,21 @@ Gegevenspraktijken van de Website (e-mailadres-verzameling voor de wachtlijst, a
 
 ### 6.3 API-oproepen aan derden (App)
 
-De App doet netwerkverzoeken aan de volgende diensten van derden, uitsluitend voor functionaliteitsdoeleinden. Er worden geen persoonlijke of identificerende gegevens verzonden, tenzij anders aangegeven:
+De App doet netwerkverzoeken aan de volgende diensten van derden, uitsluitend voor functionaliteitsdoeleinden. Wat elke dienst ontvangt, staat erbij vermeld:
 
 - **Google Maps SDK** — Kaartweergave
-- **Open-Meteo** — Weersgegevens en plaatszoekopdracht (geschatte coördinaten verzonden, geen persoonlijke informatie)
+- **Platform-geocoder van Android** (op de meeste apparaten geleverd door Google Play Services) — plaatsnamen: de coördinaten van een sessie of meting die hij een naam geeft, en de plaatsnamen waarnaar u zoekt
+- **Open-Meteo** — Weersgegevens (uw positie, afgerond op ongeveer 100 m) en, wanneer u het hoogteprofiel van een sessie opent, de punten van de route van die sessie
 - **NOAA** — Getijvoorspellingen, Amerikaanse kuststations (station-ID verzonden, geen persoonlijke informatie)
+- **Kaarttegeldiensten** — USGS The National Map (offline kaartdownloads in de Verenigde Staten), Esri/ArcGIS (de historische topografische kaart van de VS en het satellietbeeld op een toestemmingsbrief) en een proxy die wij op Cloudflare beheren voor Roemeense historische kaarten van geo-spatial.org (eHarta); elk tegelverzoek onthult het geschatte gebied van de kaart
 - **Firebase Realtime Database** (Google) — de Live Groep-backend, alleen terwijl u een Radar-groep aanmaakt of eraan deelneemt (zie §6.2 en Privacybeleid §3.5)
-- **RevenueCat** — Abonnementsverificatie (anonieme app-gebruikers-ID, geen persoonlijke informatie)
-
-Omgekeerde geocodering (het omzetten van coördinaten in een plaatsnaam) wordt op het apparaat uitgevoerd via de platform-geocoder van Android en is geen netwerkoproep aan derden.
+- **RevenueCat** — Verificatie van de Pro-aankoop (anonieme app-gebruikers-ID, geen persoonlijke informatie)
 
 ### 6.4 Diagnostische telemetrie — alleen opt-in (App)
 
 De App bevat **geen** advertentieframeworks of mechanismen voor gedragstracking, en verzamelt of verkoopt geen App-gebruiksgegevens.
 
-De Firebase Analytics- en Firebase Crashlytics-SDK's zijn aanwezig in de App maar **standaard uitgeschakeld**. Beide blijven inactief tot u uitdrukkelijk toestemming geeft via het verzoek bij de eerste start of in **Instellingen → Privacy → Diagnostiek**. Alleen dan: Analytics rapporteert een kleine set geaggregeerde gebeurtenisnamen (`session_started`, `session_ended`, `find_logged`, enz.) met niet-identificerende parameters; Crashlytics uploadt stack traces samen met het apparaatmodel, de besturingssysteemversie en de app-versie. Foutmeldingen worden vóór het uploaden ontdaan van subtekenreeksen met coördinaatvorm, zodat GPS-posities niet via foutrapporten kunnen weglekken. U kunt uw toestemming op elk moment intrekken. Debug-builds activeren Crashlytics nooit. Volledige details in het Privacybeleid, §3.3.
+De Firebase Analytics- en Firebase Crashlytics-SDK's zijn aanwezig in de App maar **standaard uitgeschakeld**. Beide blijven inactief tot u uitdrukkelijk toestemming geeft via het verzoek bij de eerste start of in **Instellingen → Diagnose**. Alleen dan: Analytics rapporteert een kleine set geaggregeerde gebeurtenisnamen (`session_started`, `session_ended`, `find_logged`, enz.) met niet-identificerende parameters; Crashlytics uploadt stack traces samen met het apparaatmodel, de besturingssysteemversie en de app-versie. Foutmeldingen worden vóór het uploaden ontdaan van subtekenreeksen met coördinaatvorm, zodat GPS-posities niet via foutrapporten kunnen weglekken. U kunt uw toestemming op elk moment intrekken. Debug-builds activeren Crashlytics nooit. Volledige details in het Privacybeleid, §3.3.
 
 Website-analytics (Vercel Analytics, Vercel Speed Insights) worden beschreven in §6.7.
 
@@ -148,7 +146,7 @@ De Website sweeptrack.pro wordt geëxploiteerd als marketing- en informatiekanaa
 
 - Een welkomstmail die uw aanmelding bevestigt
 - Een e-mail wanneer SweepTrack Pro op Google Play wordt gelanceerd
-- Incidentele pre-launch-updates over het product en de Founder's Lifetime-aanbieding
+- Incidentele updates over het product
 
 E-mails worden opgeslagen in een Supabase Postgres-database gehost in de EU (regio Ierland) en bezorgd via Resend, Inc. (EU, Ierland). U kunt zich op elk gewenst moment uitschrijven door "remove" te beantwoorden op een e-mail, of door de List-Unsubscribe-link te gebruiken die uw e-mailclient weergeeft. E-mailadressen worden bewaard tot u zich uitschrijft of 12 maanden na de openbare lancering, afhankelijk van wat eerst plaatsvindt.
 
@@ -163,7 +161,7 @@ U gaat ermee akkoord de App alleen voor wettige doeleinden en in overeenstemming
 - De App te gebruiken voor enige illegale activiteit, waaronder betreden, ongeoorloofde opgraving of schending van wetten voor de bescherming van cultureel erfgoed
 - De App te reverse-engineeren, decompileren of demonteren
 - De App of de inhoud ervan te distribueren, in sublicentie te geven of commercieel te exploiteren
-- Te proberen abonnementsverificatie, premium-functiebeperkingen of beveiligingsmaatregelen te omzeilen
+- Te proberen aankoopverificatie, Pro-functiebeperkingen of beveiligingsmaatregelen te omzeilen
 - Geautomatiseerde systemen (bots, scrapers) te gebruiken om met de App te communiceren
 - De functionaliteit van de App of bijbehorende diensten te verstoren of te onderbreken
 
@@ -211,9 +209,9 @@ Routeoverlay- en heatmap-visualisaties zijn benaderend. GPS-drift en signaalverl
 
 ## 10. Diensten en inhoud van derden
 
-De App gebruikt gegevens van Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, Open-Meteo en NOAA. Kaartgegevens mogen **nooit** worden gebruikt om wettelijke eigendomsgrenzen of toegangsrechten te bepalen.
+De App gebruikt gegevens van Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, geo-spatial.org (eHarta), Open-Meteo en NOAA. Kaartgegevens mogen **nooit** worden gebruikt om wettelijke eigendomsgrenzen of toegangsrechten te bepalen.
 
-**USGS historische kaartoverlay:** Historische kaarten beelden omstandigheden af van decennia of eeuwen geleden. Getoonde kenmerken bestaan mogelijk niet meer of bevinden zich op andere eigendommen. Historische kaarten weerspiegelen geen huidige grenzen, eigendom of toegangsrechten. De aanwezigheid van een historisch kenmerk geeft geen toestemming voor detectie.
+**Historische kaartlagen (Oude Kaart):** Historische kaarten beelden omstandigheden af van decennia of eeuwen geleden. Getoonde kenmerken bestaan mogelijk niet meer of bevinden zich op andere eigendommen. Historische kaarten weerspiegelen geen huidige grenzen, eigendom of toegangsrechten. De aanwezigheid van een historisch kenmerk geeft geen toestemming voor detectie.
 
 **Getijvoorspellingen** houden mogelijk geen rekening met stormvloed, wind of lokale anomalieën. **Offline kaarten** kunnen verouderen. **Detector-presets** zijn organisatorische hulpmiddelen, niet goedgekeurd door fabrikanten.
 

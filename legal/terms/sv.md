@@ -2,7 +2,7 @@
 
 **SweepTrack Pro** — GPS-spårningsapplikation för metallsökning
 
-Ikraftträdandedatum: 12 maj 2026 · Senast uppdaterad: 3 juli 2026
+Ikraftträdandedatum: 12 maj 2026 · Senast uppdaterad: 15 november 2026
 
 Drivs av: Coc Lorand-Adrian P.F.A., som verkar under namnet "Loriba"
 
@@ -25,22 +25,23 @@ SweepTrack Pro är en GPS-baserad spårnings- och sessionsloggningsapplikation d
 - GPS-spårning i realtid och ruttinspelning
 - Sessionsloggning med mätvärden för avstånd, hastighet, höjd och varaktighet
 - Loggning av fynd/upptäckter med foto-, ljud- och videobilagor
-- Väderprognoser och poängsättning av sökförhållanden
+- Väderprognoser och ett förhållandeindex som tumregel
 - Tidvattensprognoser (amerikanska kuststationer via NOAA)
 - Live-grupppositionering (Radar): en delad livekarta med en sökgrupp du skapar eller går med i
-- Hantering av detektorinställningar för över 60 metalldetektormodeller
+- Detektorinställningar: välj din detektor bland 60 modeller (eller en egen detektor), ge den ett namn och för dina egna anteckningar
 - Tillståndsvalv för att hantera markägartillstånd och platsåtkomst
 - Perimeterväktare med gränsvarningar
-- Offline-kartnedladdningar
+- Kartöverlägg: dina egna kartbilder, inpassade på livekartan, och historiska kartlager
+- Offline-kartnedladdningar (i USA, Pro)
 - Google Drive-säkerhetskopiering och återställning
 - Sessionsexport (GPX, KML, CSV, JSON) och jämförelseverktyg
-- Kalenderns heatmap, statistik och prestationsspårning
+- Sessionsstatistik och en heatmap över fyndtätheten
 
 Webbplatsen sweeptrack.pro tillhandahåller information om SweepTrack Pro, en väntelista före lansering och stödinnehåll.
 
 ## 3. Behörighet
 
-Du måste vara minst 18 år för att använda Appen eller Webbplatsen. Appen är designad för vuxna detektorister; många funktioner (tillståndsvalv, avtal med markägare, digitala signaturer, betalda prenumerationer) kräver i de flesta jurisdiktioner vuxen rättslig status.
+Du måste vara minst 18 år för att använda Appen eller Webbplatsen. Appen är designad för vuxna detektorister; många funktioner (tillståndsvalv, avtal med markägare, digitala signaturer, köp) kräver i de flesta jurisdiktioner, inklusive Rumänien (OG 43/2000 — lagen om detektortillstånd), vuxen rättslig status.
 
 Genom att använda Appen eller Webbplatsen intygar och garanterar du att du har den juridiska förmågan att ingå ett bindande avtal i din jurisdiktion.
 
@@ -56,7 +57,7 @@ Du är ansvarig för:
 
 Vi lagrar inte ditt Google-kontolösenord. Autentisering hanteras helt av Googles OAuth-system.
 
-## 5. Abonnemang och betalningar
+## 5. Köp och betalningar
 
 ### 5.1 Gratisnivå
 
@@ -64,27 +65,24 @@ Appen erbjuder begränsad funktionalitet utan kostnad, inklusive:
 
 - Upp till 10 spårningssessioner per månad
 - Obegränsade fynd, vart och ett med ett foto (Pro låser upp djup, värde, vikt, signal och jordmånsanteckningar, plus ljud-, video- och flerfotoinspelning)
+- Upp till 5 waypoints och 1 post i tillståndsvalvet
 - 1 detektorinställningsplats
 - Gratis att gå med i en Radar-livegrupp
 - Tillgång till grundläggande spårnings- och kartfunktioner
 
-### 5.2 Premium-abonnemang
+### 5.2 Engångsköp av Pro
 
-Ett premium-abonnemang, som hanteras via Google Play Store och bearbetas av RevenueCat, Inc., låser upp den fullständiga fyndregistreringen (djup, värde, vikt, signal och jordmånsanteckningar, plus ljud-, video- och flerfotoinspelning), obegränsade sessioner och obegränsade detektorinställningar, plus avancerade funktioner inklusive historiska kartöverlägg, offline-kartor, perimeterväktare, molnsäkerhetskopiering, värdskap för egna Radar-grupper och ytterligare verktyg.
+Ett engångsköp av Pro via Google Play, hanterat av RevenueCat, Inc., ger livstidsåtkomst till alla Pro-funktioner.
 
-### 5.3 Founder's Lifetime
+### 5.3 Founder-märke
 
-Ett begränsat Founder's Lifetime-erbjudande är tillgängligt för de första 1 000 köparna via Google Plays köpmekanism i appen, efter att Appen är offentligt tillgänglig på Google Play. Founder's Lifetime är en engångsbetalning som ger livstidstillgång till alla Pro-funktioner. Efter att 1 000 Founder's Lifetime-köp har slutförts stängs erbjudandet permanent och efterföljande användare får tillgång till Pro-funktioner via det standardabonnemang som beskrivs i §5.2.
-
-Att gå med i väntelistan före lanseringen reserverar inte en Founder's Lifetime-plats. Gränsen tillämpas vid köptillfället, enligt först-till-kvarn-principen bland användare som har installerat Appen.
+Alla som köper Pro får Founder-märket i appen.
 
 ### 5.4 Fakturering
 
-- Alla betalningar bearbetas via Google Play Store
-- Abonnemangspriser visas vid köptillfället
-- Abonnemang förnyas automatiskt om de inte avslutas minst 24 timmar före slutet av nuvarande period
-- Founder's Lifetime är ett engångsköp utan förnyelse
-- Du kan hantera eller avsluta ditt abonnemang via Google Play Store-inställningar
+- Alla betalningar behandlas via Google Play Store.
+- Priset i din lokala valuta visas före köpet.
+- Pro köps med en engångsbetalning för livstidsåtkomst.
 
 ### 5.5 Återbetalningar
 
@@ -116,21 +114,21 @@ Webbplatsens datahantering (e-postinsamling för väntelista, analys, hosting) b
 
 ### 6.3 API-anrop till tredje part (App)
 
-Appen gör nätverksbegäranden till följande tredjepartstjänster endast för funktionalitetsändamål. Ingen personlig eller identifierande data skickas om inte annat anges:
+Appen gör nätverksbegäranden till följande tredjepartstjänster endast för funktionalitetsändamål. Vad varje tjänst får anges bredvid:
 
 - **Google Maps SDK** — Kartvisning
-- **Open-Meteo** — Väderdata och platssökning (ungefärliga koordinater skickade, ingen personlig information)
+- **Androids plattformsgeokodare** (tillhandahålls av Google Play Services på de flesta enheter) — platsnamn: koordinaterna för en session eller mätning som den namnger, och de platsnamn du söker efter
+- **Open-Meteo** — Väderdata (din position avrundad till cirka 100 m) och, när du öppnar en sessions höjdprofil, punkterna i sessionens spår
 - **NOAA** — Tidvattensprognoser, amerikanska kuststationer (station-ID skickas, ingen personlig information)
+- **Kartbrickstjänster** — USGS The National Map (offline-kartnedladdningar i USA), Esri/ArcGIS (den historiska topografiska kartan över USA och satellitbilden i ett tillståndsbrev) och en proxy som vi driver på Cloudflare för rumänska historiska kartor från geo-spatial.org (eHarta); varje begäran om en kartbricka avslöjar kartans ungefärliga område
 - **Firebase Realtime Database** (Google) — Live-grupp-backend, endast medan du skapar eller går med i en Radar-grupp (se §6.2 och integritetspolicyn §3.5)
-- **RevenueCat** — Abonnemangsverifiering (anonymt app-användar-ID, ingen personlig information)
-
-Omvänd geokodning (att omvandla koordinater till ett platsnamn) körs på enheten via Androids plattformsgeokodare och är inte ett nätverksanrop till tredje part.
+- **RevenueCat** — Verifiering av Pro-köp (anonymt app-användar-ID, ingen personlig information)
 
 ### 6.4 Diagnostisk telemetri — endast opt-in (App)
 
 Appen inkluderar **inga** annonsramverk eller mekanismer för beteendespårning, och samlar inte in eller säljer någon appanvändningsdata.
 
-Firebase Analytics- och Firebase Crashlytics-SDK:erna finns i Appen men är **inaktiverade som standard**. Båda förblir inaktiva tills du uttryckligen samtycker via samtyckesfrågan vid första uppstart eller i **Inställningar → Integritet → Diagnostik**. Endast då: Analytics rapporterar en liten uppsättning aggregerade händelsenamn (`session_started`, `session_ended`, `find_logged` osv.) med icke-identifierande parametrar; Crashlytics laddar upp stackspår tillsammans med enhetsmodell, operativsystemets version och appens version. Felmeddelanden rensas från koordinatformade delsträngar före uppladdning, så att GPS-positioner inte kan läcka via felrapporter. Du kan återkalla samtycket när som helst. Felsökningsbyggen aktiverar aldrig Crashlytics. Fullständiga detaljer i Integritetspolicyn, §3.3.
+Firebase Analytics- och Firebase Crashlytics-SDK:erna finns i Appen men är **inaktiverade som standard**. Båda förblir inaktiva tills du uttryckligen samtycker via samtyckesfrågan vid första uppstart eller i **Inställningar → Diagnostik**. Endast då: Analytics rapporterar en liten uppsättning aggregerade händelsenamn (`session_started`, `session_ended`, `find_logged` osv.) med icke-identifierande parametrar; Crashlytics laddar upp stackspår tillsammans med enhetsmodell, operativsystemets version och appens version. Felmeddelanden rensas från koordinatformade delsträngar före uppladdning, så att GPS-positioner inte kan läcka via felrapporter. Du kan återkalla samtycket när som helst. Felsökningsbyggen aktiverar aldrig Crashlytics. Fullständiga detaljer i Integritetspolicyn, §3.3.
 
 Webbplatsanalys (Vercel Analytics, Vercel Speed Insights) beskrivs i §6.7.
 
@@ -148,7 +146,7 @@ Webbplatsen sweeptrack.pro drivs som marknadsförings- och informationskanal fö
 
 - Ett välkomstmeddelande som bekräftar din anmälan
 - Ett e-postmeddelande när SweepTrack Pro lanseras på Google Play
-- Tillfälliga uppdateringar före lanseringen om produkten och Founder's Lifetime-erbjudandet
+- Tillfälliga uppdateringar om produkten
 
 E-postmeddelanden lagras i en Supabase Postgres-databas värd i EU (Irland-regionen) och levereras via Resend, Inc. (EU, Irland). Du kan avregistrera dig när som helst genom att svara "remove" på något e-postmeddelande, eller genom att använda List-Unsubscribe-länken som din e-postklient visar. E-postadresser bevaras tills du avregistrerar dig eller 12 månader efter offentlig lansering, beroende på vilket som inträffar först.
 
@@ -163,7 +161,7 @@ Du samtycker till att använda Appen endast för lagliga ändamål och i enlighe
 - Använda Appen för någon olaglig verksamhet, inklusive intrång, otillåten utgrävning eller brott mot kulturarvsskyddslagar
 - Reverse-engineera, dekompilera eller demontera Appen
 - Distribuera, sublicensiera eller kommersiellt utnyttja Appen eller dess innehåll
-- Försöka kringgå abonnemangsverifiering, premium-funktionsbegränsningar eller säkerhetsåtgärder
+- Försöka kringgå köpverifiering, Pro-funktionsbegränsningar eller säkerhetsåtgärder
 - Använda automatiserade system (bots, scrapers) för att interagera med Appen
 - Störa eller avbryta Appens funktionalitet eller associerade tjänster
 
@@ -211,9 +209,9 @@ Vägöverlägg och heatmap-visualiseringar är ungefärliga. GPS-drift och signa
 
 ## 10. Tredjepartstjänster och innehåll
 
-Appen använder data från Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, Open-Meteo och NOAA. Kartdata bör **aldrig** användas för att fastställa rättsliga egendomsgränser eller åtkomsträttigheter.
+Appen använder data från Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, geo-spatial.org (eHarta), Open-Meteo och NOAA. Kartdata bör **aldrig** användas för att fastställa rättsliga egendomsgränser eller åtkomsträttigheter.
 
-**USGS historiska kartöverlägg:** Historiska kartor avbildar förhållanden från decennier eller århundraden sedan. Funktioner som visas kanske inte längre existerar eller kan vara på annan egendom. Historiska kartor återspeglar inte nuvarande gränser, ägande eller åtkomsträttigheter. Förekomsten av en historisk funktion ger ingen rätt till sökning.
+**Historiska kartlager (Gammal karta):** Historiska kartor avbildar förhållanden från decennier eller århundraden sedan. Funktioner som visas kanske inte längre existerar eller kan vara på annan egendom. Historiska kartor återspeglar inte nuvarande gränser, ägande eller åtkomsträttigheter. Förekomsten av en historisk funktion ger ingen rätt till sökning.
 
 **Tidvattensprognoser** kanske inte tar hänsyn till stormflod, vind eller lokala anomalier. **Offline-kartor** kan bli föråldrade. **Detektorinställningar** är organisatoriska verktyg, inte godkända av tillverkare.
 

@@ -5,7 +5,7 @@ import { useI18n, type TranslationKey } from "@/lib/i18n";
 
 /*
  * Four figures the rest of the site already states: the 45+ tools
- * (footer.description), the 14 app languages, the 4 offline tile sources
+ * (footer.description), the 14 app languages, the 2 US offline tile sources
  * (pricing.feat_offline) and the free tier's price. Change a number here only
  * together with the copy it comes from.
  *
@@ -17,7 +17,7 @@ import { useI18n, type TranslationKey } from "@/lib/i18n";
 const STATS: { value: number; prefix?: string; suffix?: string; color: string; labelKey: TranslationKey }[] = [
   { value: 45, suffix: "+", color: "var(--accent)", labelKey: "stats.tools" },
   { value: 14, color: "var(--st-gold)", labelKey: "stats.languages" },
-  { value: 4, color: "var(--st-cyan)", labelKey: "stats.offline" },
+  { value: 2, color: "var(--st-cyan)", labelKey: "stats.offline" },
   { value: 0, prefix: "$", color: "var(--st-sky)", labelKey: "pricing.free_sublabel" },
 ];
 

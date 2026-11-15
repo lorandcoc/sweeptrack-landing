@@ -5,7 +5,7 @@ const SLUG = "browsing-your-finds-photo-gallery";
 const TITLE = "Browsing Every Find Photo in One Gallery";
 const DESCRIPTION =
   "The SweepTrack Pro gallery gathers the photos, videos, and audio notes from every find into one date-grouped grid you can filter, zoom, and share.";
-const IMAGE = "/screenshots/gallery.jpg";
+const IMAGE = "/screenshots/gallery.webp";
 const PUBLISHED = "2026-06-24";
 
 export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });

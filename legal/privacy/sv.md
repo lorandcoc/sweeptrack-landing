@@ -2,7 +2,7 @@
 
 **SweepTrack Pro** — GPS-spårningsapplikation för metallsökning
 
-Ikraftträdandedatum: 12 maj 2026 · Senast uppdaterad: 3 juli 2026
+Ikraftträdandedatum: 12 maj 2026 · Senast uppdaterad: 15 november 2026
 
 Drivs av: Coc Lorand-Adrian P.F.A., som verkar under namnet "Loriba"
 
@@ -58,17 +58,18 @@ Följande data skapas av dig och lagras **uteslutande på din enhet**. Vi har al
 
 **Vägpunkter:** Användarplacerade kartmarkörer — koordinater, namn, kategori och valfria anteckningar.
 
-**Annan lokal data:** Detektorinställningar, appinställningar (tema, enheter, språk, kartinställningar) och väderögonblicksbilder kopplade till sessioner.
+**Annan lokal data:** Detektorinställningar (den detektor du har valt, ett namn och dina egna anteckningar), kartöverlägg (kartbilder som du importerar och hur du har justerat in dem), offline-kartpaket (kartrutor som du har laddat ned), appinställningar (tema, enheter, språk, kartinställningar) och väderögonblicksbilder kopplade till sessioner.
 
 ### 3.2 Data som behandlas tillfälligt (lagras inte)
 
 Följande data skickas till tredjeparts-API:er för realtidsfunktionalitet och **lagras inte av oss eller dessa tjänster utöver den omedelbara begäran**:
 
-- Ungefärliga GPS-koordinater skickade till Open-Meteo för väderprognoser och höjddata
-- Koordinater som översätts till platsnamn via Androids plattformsgeokodare (tillhandahållen av Google Play Services på de flesta enheter) för omvänd geokodning — används för att märka sessioner och fynd med ett platsnamn
-- Tidvattenstation-identifierare skickade till NOAA för tidvattensprognoser (kuststationer i USA)
-- Platssökfrågor skickade till Open-Meteo Geocoding för sökning på platsnamn
-- Kartrutebegäranden (som avslöjar det ungefärliga område på kartan du tittar på) skickade till leverantören av rutor för den aktiva karttypen: Esri/ArcGIS (satellitbilder och USGS topografiska kartor), OpenStreetMap och OpenTopoMap (offline-/nedladdningsbara kartpaket) och — för det rumänska historiska "Gammal karta"-överlägget — en cachande proxy som vi driver på Cloudflare och som hämtar rutor från geo-spatial.org (eHarta). Den förvalda Google-kartans baslager omfattas av Google Maps SDK i Avsnitt 3.3
+- Din position, avrundad till tre decimaler (cirka 100 m), skickad till Open-Meteo för väderprognosen och förhållandeindexet
+- Punkterna i en sessions spår (exakta koordinater) skickade till Open-Meteos höjdtjänst, endast när du öppnar den sessionens höjdprofil
+- Koordinater som översätts till platsnamn via Androids plattformsgeokodare (tillhandahållen av Google Play Services på de flesta enheter) för omvänd geokodning — mitten av en sessions spår eller mittpunkten av en mätning, används för att märka den med ett platsnamn
+- Platsnamn som du skriver in i en sökning, skickade till samma plattformsgeokodare (Google) för att hitta dem på kartan
+- Tidvattenstation-identifierare skickade till NOAA för tidvattensprognoser (kuststationer i USA); listan över stationer laddas ned utan någon plats
+- Kartrutebegäranden (som avslöjar det ungefärliga område på kartan du tittar på eller laddar ned) skickade till: USGS The National Map, för de offline-kartpaket du laddar ned i USA; Esri/ArcGIS, för det historiska topografiska kartlagret över USA och för satellitbilden på ett tillståndsbrev som du skapar; och — för det rumänska historiska "Gammal karta"-överlägget — en cachande proxy som vi driver på Cloudflare och som hämtar rutor från geo-spatial.org (eHarta). Nedladdade offline-kartpaket lagras på din enhet. Den förvalda Google-kartans baslager omfattas av Google Maps SDK i Avsnitt 3.3
 
 ### 3.3 Data som behandlas av tredjepartstjänster
 
@@ -76,13 +77,13 @@ Följande data skickas till tredjeparts-API:er för realtidsfunktionalitet och *
 
 **Google Sign-In och Google Drive (valfritt):** Om du aktiverar Google Drive-säkerhetskopiering lagras e-postadressen till ditt Google-konto lokalt för att identifiera det autentiserade kontot. Säkerhetskopieringsdata laddas upp till ditt eget Google Drive-konto. Vi har ingen tillgång till din Google Drive.
 
-**RevenueCat (Abonnemangshantering):** En anonym, slumpmässigt genererad appanvändaridentifierare används för abonnemangsverifiering. Ingen personlig information delas. Föremål för [RevenueCats integritetspolicy](https://www.revenuecat.com/privacy).
+**RevenueCat (Pro-köp):** En anonym, slumpmässigt genererad appanvändaridentifierare används för att verifiera och återställa ditt engångsköp av Pro som gjorts via Google Play. Ingen personlig information delas. Föremål för [RevenueCats integritetspolicy](https://www.revenuecat.com/privacy).
 
-**Firebase Analytics och Crashlytics (Valfritt — inaktiverat som standard):** Två Google Firebase-SDK:er är integrerade i Appen, men **båda förblir inaktiva tills du uttryckligen samtycker** via samtyckesfrågan vid första uppstart eller i **Inställningar → Integritet → Diagnostik**. Tills du ger samtycke skickas inga händelser och inga kraschrapporter laddas upp. Du kan återkalla samtycket när som helst; återkallelsen träder i kraft från nästa händelse. Felsökningsbyggen aktiverar aldrig Crashlytics.
+**Firebase Analytics och Crashlytics (Valfritt — inaktiverat som standard):** Två Google Firebase-SDK:er är integrerade i Appen, men **båda förblir inaktiva tills du uttryckligen samtycker** via samtyckesfrågan vid första uppstart eller i **Inställningar → Diagnostik**. Tills du ger samtycke skickas inga händelser och inga kraschrapporter laddas upp. Du kan återkalla samtycket när som helst; återkallelsen träder i kraft från nästa händelse. Felsökningsbyggen aktiverar aldrig Crashlytics.
 
 När de är aktiverade:
 
-- **Firebase Analytics** loggar åtta aggregerade händelsenamn med icke-identifierande parametrar: `session_started`, `session_ended`, `find_logged`, `paywall_shown`, `premium_purchased`, `feature_gated`, `share_card_generated`, `preset_added`. Händelsernas innehåll innehåller **aldrig** GPS-koordinater, adresser, fyndnamn, foton, ljudinspelningar, valvdata eller någon annan personligt identifierbar information — endast räknare, varaktigheter, avstånd, fyndtyper (endast kategori) och funktionsidentifierare. Händelsen `find_logged` rapporterar typen som en grov kategori (`valuable`, `find`, `trash`, `unsorted` eller `other` för en typ som inte känns igen) snarare än den specifika fyndtypen, så den aggregerade instrumentpanelen kan inte sluta sig till fördelningen av värdesaker som en enskild användare registrerar.
+- **Firebase Analytics** loggar nio aggregerade händelsenamn med icke-identifierande parametrar: `session_started`, `session_ended`, `find_logged`, `paywall_shown`, `premium_purchased`, `feature_gated`, `share_card_generated`, `preset_added`, `overlay_saved`. Händelsernas innehåll innehåller **aldrig** GPS-koordinater, adresser, fyndnamn, foton, ljudinspelningar, valvdata eller någon annan personligt identifierbar information — endast räknare, varaktigheter, avstånd, fyndtyper (endast kategori) och funktionsidentifierare. Händelsen `find_logged` rapporterar typen som en grov kategori (`valuable`, `find`, `trash`, `unsorted` eller `other` för en typ som inte känns igen) snarare än den specifika fyndtypen, så den aggregerade instrumentpanelen kan inte sluta sig till fördelningen av värdesaker som en enskild användare registrerar.
 - **Firebase Crashlytics** laddar upp stackspår från krascher tillsammans med enhetsmodell, operativsystemets version och appens version för att hjälpa oss att diagnostisera buggar. Innan en krasch eller ett icke-fatalt fel vidarebefordras till Crashlytics **tar Appen bort delsträngar med koordinatform från undantagsmeddelandet** (t.ex. `lat=`/`lon=`-mönster, signerade decimaltal med tre eller fler decimaler), så att GPS-positioner som lagrats i lokala variabler inte kan läcka genom felrapporteringen. Stack-ramar (klass, metod, rad) bevaras för gruppering; körtidsvärden inte. En processövergripande hanterare för ofångade undantag tillämpar samma rensning på fatala krascher som SDK:t fångar automatiskt.
 
 Båda tjänsterna omfattas av [Googles integritetspolicy](https://policies.google.com/privacy) och [Firebases sekretess- och säkerhetsinformation](https://firebase.google.com/support/privacy).
@@ -92,7 +93,7 @@ Båda tjänsterna omfattas av [Googles integritetspolicy](https://policies.googl
 ### 3.4 Data som Appen INTE samlar in
 
 - **Appen** samlar inte in ditt namn, telefonnummer eller andra personliga identifierare — förutom en e-postadress som du frivilligt anger när du skickar in feedback i appen (se Avsnitt 3.3)
-- **Appen** använder inte analyser eller kraschrapporter om du inte uttryckligen samtycker (se Firebase-avsnittet ovan; inaktiverat som standard och kan när som helst återkallas i Inställningar → Integritet → Diagnostik)
+- **Appen** använder inte analyser eller kraschrapporter om du inte uttryckligen samtycker (se Firebase-avsnittet ovan; inaktiverat som standard och kan när som helst återkallas i Inställningar → Diagnostik)
 - **Appen** använder inte annonsramverk eller reklamidentifierare
 - **Appen** spårar inte användningsmönster, sessionsfrekvens eller funktionsanvändning
 - **Appen** skapar inte användarprofiler eller beteendefingeravtryck
@@ -106,15 +107,15 @@ Webbplatsens datahantering behandlas separat i Avsnitt 4.
 SweepTrack Pro innehåller **Radar**, en funktion för gruppositionering i realtid som nås via RADAR-knappen på hemkartan. Den förblir avstängd om du inte **skapar eller går med i en grupp**. Att skapa (vara värd för) en grupp är en Pro-funktion; att gå med i en grupp är gratis. Medan du är med i en grupp överförs följande till Googles **Firebase Realtime Database** och görs synligt, i realtid, för de övriga medlemmarna i samma grupp:
 
 - **Ditt visningsnamn** — ett namn som du väljer; det behöver inte vara ditt riktiga namn.
-- **Din exakta plats** — GPS-latitud och -longitud med noggrannhet och kurs, uppdaterad medan du är med i gruppen (ungefär var 30:e sekund i gratisnivån, oftare med ett abonnemang och med några sekunders mellanrum under ett SOS).
+- **Din exakta plats** — GPS-latitud och -longitud med noggrannhet och kurs, uppdaterad medan du är med i gruppen (ungefär var 30:e sekund, och med några sekunders mellanrum under ett SOS).
 - **Din status** — online, pausad eller stillastående, samt om du har utlöst ett **SOS** (inklusive din plats i det ögonblicket).
-- **Din enhets batterinivå, kartmarkörens färg och ikon** samt eventuella **delade vägpunkter, pings eller bas-/samlingspunkt** som du skapar, var och en märkt med ditt visningsnamn och dina koordinater.
+- **Din enhets batterinivå, kartmarkörens färg och ikon** samt eventuella **nålar** som du delar (deras typ — gräv här, fynd, mötesplats eller fara — och ett valfritt namn), **snabbmeddelanden** som du skickar (förinställda fraser som "Jag är på väg") eller **baspunkt** som du sätter, var och en märkt med ditt visningsnamn och, för nålar och basen, deras koordinater.
 
 **Vem som kan se det:** endast medlemmarna i gruppen. Vem som helst med gruppens anslutningskod eller QR-kod kan gå med och se realtidskartan, så dela en kod endast med personer som du avser att dela din plats med. Åtkomst upprätthålls av säkerhetsregler på serversidan; en person måste gå med i gruppen (och bli synlig själv) innan hen kan läsa positioner.
 
 **Autentisering:** gruppens backend använder **Firebase Anonymous Authentication** — en slumpmässig identifierare för din appinstallation, inte kopplad till ditt namn, din e-post, ditt telefonnummer eller ditt Google-konto.
 
-**Hur länge det behålls:** gruppens platsdata är tillfällig. En grupp **löper ut** (vanligtvis efter ungefär 12 timmar; provgrupper tidigare), varefter den slutar ta emot nya positioner och inte längre kan anslutas till. Att lämna en grupp raderar din medlemspost omedelbart, och gruppen raderas när dess sista medlem lämnar. Om en grupp överges utan att någon lämnar den, förblir de sista positionerna som delades före utgången lagrade i den utgångna gruppen tills den raderas. Vi behåller ingen långsiktig historik över dina rörelser på våra servrar, och du kan begära radering när som helst (Avsnitt 18).
+**Hur länge det behålls:** gruppens platsdata är tillfällig. En grupp **löper ut** 12 timmar efter att den skapats, varefter den slutar ta emot nya positioner och inte längre kan anslutas till. Att lämna en grupp raderar din medlemspost omedelbart, och gruppen raderas när dess sista medlem lämnar. Om en grupp överges utan att någon lämnar den, förblir de sista positionerna som delades före utgången lagrade i den utgångna gruppen tills den raderas. Vi behåller ingen långsiktig historik över dina rörelser på våra servrar, och du kan begära radering när som helst (Avsnitt 18).
 
 Den fristående gratis följeslagarappen har sin egen, mer utförliga information i [SweepTrack Radars integritetspolicy](https://sweeptrack.pro/privacy-radar).
 
@@ -130,7 +131,7 @@ När du skickar din e-postadress via ett anmälningsformulär på Webbplatsen sa
 - **Tidsstämpel** för anmälan
 - **IP-adress** (tillfällig) — används för hastighetsbegränsning; lagras inte utöver begärans varaktighet
 
-**Syfte:** Att meddela dig när SweepTrack Pro lanseras på Google Play och skicka uppdateringar före lanseringen om produkten och Founder's Lifetime-erbjudandet. Vi kommer inte att använda din e-post för andra ändamål, inte dela den och inte sälja den.
+**Syfte:** Att meddela dig när SweepTrack Pro lanseras på Google Play och skicka enstaka uppdateringar om produkten. Vi kommer inte att använda din e-post för andra ändamål, inte dela den och inte sälja den.
 
 **Rättslig grund (GDPR):** Samtycke (Art. 6(1)(a)) — lämnat när du skickar formuläret.
 
@@ -170,7 +171,7 @@ Samma GDPR, UK GDPR, australiensiska, kanadensiska, CCPA, LGPD och NZ Privacy Ac
 - **GPS-/sessionsdata, fyndregistreringar, valvposter:** Samtycke (Art. 6(1)(a)) — du initierar aktivt dessa handlingar
 - **API-anrop (väder, geokodning, kartrutor):** Berättigat intresse (Art. 6(1)(f)) — nödvändigt för grundläggande funktionalitet
 - **Google Drive-säkerhetskopiering:** Samtycke (Art. 6(1)(a)) — du aktiverar och autentiserar uttryckligen
-- **Abonnemangsverifiering:** Avtalsutförande (Art. 6(1)(b)) — nödvändigt för att tillhandahålla betalda funktioner
+- **Verifiering av Pro-köp:** Avtalsutförande (Art. 6(1)(b)) — nödvändigt för att tillhandahålla de funktioner du har betalat för
 - **Firebase Analytics och Crashlytics (valfritt):** Samtycke (Art. 6(1)(a)) — aktiverat via frågan vid första uppstart eller i Inställningar, kan återkallas när som helst
 - **Live Group-platsdelning (valfritt):** Samtycke (Art. 6(1)(a)) — du skapar aktivt eller går med i en grupp, med en förgrundsavisering som visas medan delningen är aktiv; återkalla genom att lämna gruppen eller stänga funktionen
 - **Feedback i appen (valfritt):** Samtycke (Art. 6(1)(a)) — skickas endast när du skickar in feedbackformuläret
@@ -180,7 +181,7 @@ Du kan när som helst återkalla samtycke genom att stoppa den relevanta aktivit
 
 ## 6. Hur vi använder dina data
 
-Nästan all databehandling i Appen sker **lokalt på din enhet**. Vi använder appdata för att tillhandahålla appens funktioner: kartvisning, sessionsspårning, fyndregistrering, tillståndshantering, väder-/tidvattensdata, exporter, säkerhetskopiering och abonnemangsverifiering. Data lämnar din enhet enbart för de användarinitierade funktionerna i Avsnitt 3.2 och 3.3 (realtids-API:er, valfri säkerhetskopiering, valfri diagnostik, valfri feedback).
+Nästan all databehandling i Appen sker **lokalt på din enhet**. Vi använder appdata för att tillhandahålla appens funktioner: kartvisning, sessionsspårning, fyndregistrering, tillståndshantering, väder-/tidvattensdata, exporter, säkerhetskopiering och verifiering av Pro-köp. Data lämnar din enhet enbart för de användarinitierade funktionerna i Avsnitt 3.2 och 3.3 (realtids-API:er, valfri säkerhetskopiering, valfri diagnostik, valfri feedback).
 
 Webbplatsdata (din väntelist-e-post) används endast för att skicka lanserings- och förlanseringskommunikation som beskrivs i Avsnitt 4.
 
@@ -251,21 +252,26 @@ Oavsett din plats har du full kontroll över dina data. Där lokal lag ger ytter
 
 ## 11. Barns integritet
 
-Varken Appen eller Webbplatsen är riktad till barn under 18 år. Appens avsedda användare är en vuxen detektorist; många funktioner (tillståndsvalv, avtal med markägare, digitala signaturer, betalda prenumerationer) kräver i de flesta jurisdiktioner vuxen rättslig status. Vi samlar inte medvetet in personlig information från barn under 18 år. Om du tror att ett barn har använt Appen eller Webbplatsen, kan du radera deras data genom att rensa appdata, avinstallera eller avregistrera dig från väntelistan.
+Varken Appen eller Webbplatsen är riktad till barn under 18 år. Appens avsedda användare är en vuxen detektorist; många funktioner (tillståndsvalv, avtal med markägare, digitala signaturer, köp) kräver i de flesta jurisdiktioner vuxen rättslig status. Vi samlar inte medvetet in personlig information från barn under 18 år. Om du tror att ett barn har använt Appen eller Webbplatsen, kan du radera deras data genom att rensa appdata, avinstallera eller avregistrera dig från väntelistan.
 
 ## 12. Behörigheter förklarade (App)
 
-- **ACCESS_FINE_LOCATION** — GPS för vägspårning under sessioner
+- **ACCESS_FINE_LOCATION** — GPS för vägspårning under sessioner och, medan du är med i en Radar-grupp, för att dela din position med den gruppen
 - **ACCESS_COARSE_LOCATION** — ungefärlig plats som reserv när exakt GPS inte är tillgänglig
-- **FOREGROUND_SERVICE / FOREGROUND_SERVICE_LOCATION** — håller GPS-spåraren igång som en förgrundstjänst så att spårningen fortsätter med skärmen avstängd under aktiva sessioner
-- **CAMERA** — fånga foton för fyndregistrering
+- **FOREGROUND_SERVICE / FOREGROUND_SERVICE_LOCATION** — håller GPS-spåraren igång som en förgrundstjänst så att spårningen (och Radar-delningen, medan du är med i en grupp) fortsätter med skärmen avstängd
+- **CAMERA** — fånga foton och videor för fyndregistrering och skanna en Radar-grupps QR-kod
 - **RECORD_AUDIO** — spela in ljudanteckningar för fynd
 - **READ/WRITE_CALENDAR** — skriver påminnelser om utgångsdatum för tillstånd i valvet till din enhets lokala kalender. Om du har aktiverat synkronisering med en molnkalender i Android (till exempel Google Calendar-synkronisering) synkroniseras dessa påminnelser till ditt konto tillsammans med resten av din kalender — den synkroniseringen styrs av dina Android-inställningar, inte av Appen
-- **INTERNET** — väder, geokodning, tidvatten, kartor, abonnemang, valfri feedback
+- **INTERNET** — väder, geokodning, tidvatten, kartor och nedladdning av offline-kartor, Pro-köpet, Radar, Google Drive-säkerhetskopiering samt valfri diagnostik och feedback
 - **ACCESS_NETWORK_STATE** — upptäcka offline-läge innan nätverksanrop görs
-- **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS** — förhindra att systemet stänger av GPS-spåraren under långa sessioner
-- **POST_NOTIFICATIONS** — GPS-spårningsmeddelande
-- **VIBRATE** — gränsmeddelanden från perimeterväktaren
+- **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS** — be Android att inte stoppa GPS-spåraren under långa sessioner, eller Radar-delningen medan skärmen är avstängd. Android visar sin egen fråga, och du kan tacka nej
+- **POST_NOTIFICATIONS** — GPS-spårningsmeddelandet och perimeterväktarens varningar
+- **VIBRATE** — gränsmeddelanden från perimeterväktaren och Appens beröringsfeedback
+- **com.android.vending.BILLING** — engångsköpet av Pro via Google Play
+- **WAKE_LOCK** — deklarerad av bibliotek som Appen använder (Google Play Services, Firebase, Androids schemaläggare för bakgrundsarbete) för att slutföra korta bakgrundsuppgifter
+- **USE_BIOMETRIC / USE_FINGERPRINT** — deklarerade av ett bibliotek som ingår i Appen; Appen själv ber aldrig om ditt fingeravtryck eller ditt ansikte
+- **ACCESS_ADSERVICES_ATTRIBUTION** — deklarerad av Googles Firebase Analytics-bibliotek; Appen visar inga annonser, och behörigheten för annons-ID:t (AD_ID) är borttagen från Appen
+- **Install referrer (BIND_GET_INSTALL_REFERRER_SERVICE)** och **READ_GSERVICES** — deklarerade av Google-bibliotek som Appen använder (Firebase, Google Play Services)
 
 Du kan återkalla vilken behörighet som helst när som helst via Android-inställningar.
 
@@ -295,8 +301,7 @@ Vi kan uppdatera denna integritetspolicy för att återspegla förändringar i f
 - [Firebase (Analytics och Crashlytics — endast opt-in)](https://firebase.google.com/support/privacy)
 - [RevenueCat](https://www.revenuecat.com/privacy)
 - [Open-Meteo](https://open-meteo.com/en/terms)
-- [OpenStreetMap](https://wiki.osmfoundation.org/wiki/Privacy_Policy)
-- [OpenTopoMap](https://opentopomap.org/about)
+- [USGS The National Map](https://www.usgs.gov/privacy-policies) (nedladdning av offline-kartor i USA)
 - [Esri/ArcGIS](https://www.esri.com/en-us/privacy/overview)
 - [eHarta / geo-spatial.org](https://www.geo-spatial.org)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/) (proxy för historiska kartrutor)

@@ -5,7 +5,7 @@ const SLUG = "reading-session-elevation-profiles";
 const TITLE = "Reading the Elevation Profile of a Session";
 const DESCRIPTION =
   "Turn a recorded SweepTrack Pro session into a smoothed elevation chart with ascent, descent, and range, so you can read the terrain you covered after the fact.";
-const IMAGE = "/screenshots/history.jpg";
+const IMAGE = "/screenshots/session-map.webp";
 const PUBLISHED = "2026-06-24";
 
 export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });

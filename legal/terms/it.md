@@ -2,7 +2,7 @@
 
 **SweepTrack Pro** — Applicazione di monitoraggio GPS per la ricerca di metalli
 
-Data di entrata in vigore: 12 maggio 2026 · Ultimo aggiornamento: 3 luglio 2026
+Data di entrata in vigore: 12 maggio 2026 · Ultimo aggiornamento: 15 novembre 2026
 
 Gestito da: Coc Lorand-Adrian P.F.A., operante come "Loriba"
 
@@ -25,22 +25,23 @@ SweepTrack Pro è un'applicazione di monitoraggio e registrazione delle sessioni
 - Monitoraggio GPS in tempo reale e registrazione del percorso
 - Registrazione della sessione con metriche di distanza, velocità, altitudine e durata
 - Registrazione dei ritrovamenti/scoperte con allegati fotografici, audio e video
-- Previsioni meteorologiche e punteggio delle condizioni di ricerca
+- Previsioni meteorologiche e un indice empirico delle condizioni
 - Previsioni delle tavole di marea (stazioni costiere degli Stati Uniti via NOAA)
 - Posizionamento live del gruppo (Radar): una mappa live condivisa con un gruppo di ricerca che create o a cui vi unite
-- Gestione delle preimpostazioni del rilevatore per oltre 60 modelli di rilevatori di metalli
+- Preimpostazioni del rilevatore: scegliete il vostro rilevatore tra 60 modelli (o uno personalizzato), dategli un nome e conservate le vostre note
 - Caveau dei permessi per gestire i permessi dei proprietari di terreni e l'accesso ai siti
 - Guardia perimetrale con avvisi di confine
-- Download di mappe offline
+- Sovrapposizioni mappa: le vostre immagini di mappe, allineate sulla mappa live, e livelli di mappe storiche
+- Download di mappe offline (negli Stati Uniti, Pro)
 - Backup e ripristino di Google Drive
 - Esportazione delle sessioni (GPX, KML, CSV, JSON) e strumenti di confronto
-- Mappa di calore del calendario, statistiche e tracciamento degli obiettivi
+- Statistiche delle sessioni e una mappa di calore della densità dei ritrovamenti
 
 Il Sito Web sweeptrack.pro fornisce informazioni su SweepTrack Pro, una lista d'attesa pre-lancio e contenuti di supporto.
 
 ## 3. Idoneità
 
-Dovete avere almeno 18 anni per utilizzare l'App o il Sito Web. L'App è progettata per detectoristi adulti; molte funzioni (caveau dei permessi, accordi con i proprietari terrieri, firme digitali, abbonamenti a pagamento) richiedono lo status legale di adulto nella maggior parte delle giurisdizioni.
+Dovete avere almeno 18 anni per utilizzare l'App o il Sito Web. L'App è progettata per detectoristi adulti; molte funzioni (caveau dei permessi, accordi con i proprietari terrieri, firme digitali, acquisti) richiedono lo status legale di adulto nella maggior parte delle giurisdizioni, inclusa la Romania (OG 43/2000 — legge sui permessi per i rilevatori).
 
 Utilizzando l'App o il Sito Web, dichiarate e garantite di avere la capacità giuridica di stipulare un accordo vincolante nella vostra giurisdizione.
 
@@ -56,7 +57,7 @@ Siete responsabili di:
 
 Non memorizziamo la password del vostro account Google. L'autenticazione è gestita interamente dal sistema OAuth di Google.
 
-## 5. Abbonamento e Pagamenti
+## 5. Acquisti e pagamenti
 
 ### 5.1 Livello Gratuito
 
@@ -64,27 +65,24 @@ L'App offre funzionalità limitate senza costi, incluso:
 
 - Fino a 10 sessioni di monitoraggio al mese
 - Ritrovamenti illimitati, ciascuno con una foto (Pro sblocca note su profondità, valore, peso, segnale e terreno, oltre alla cattura audio, video e multi-foto)
+- Fino a 5 waypoint e 1 voce del caveau dei permessi
 - 1 slot per preimpostazioni del rilevatore
 - Adesione gratuita a un gruppo live Radar
 - Accesso alle funzionalità principali di monitoraggio e mappatura
 
-### 5.2 Abbonamento Premium
+### 5.2 Acquisto unico di Pro
 
-Un abbonamento premium, gestito tramite Google Play Store ed elaborato da RevenueCat, Inc., sblocca la scheda completa del ritrovamento (note su profondità, valore, peso, segnale e terreno, oltre alla cattura audio, video e multi-foto), sessioni illimitate e preimpostazioni del rilevatore illimitate, oltre a funzionalità avanzate inclusi sovrapposizioni di mappe storiche, mappe offline, guardia perimetrale, backup cloud, l'hosting dei vostri gruppi Radar e strumenti aggiuntivi.
+Un acquisto unico di Pro tramite Google Play, gestito da RevenueCat, Inc., garantisce accesso a vita a tutte le funzioni Pro.
 
-### 5.3 Founder's Lifetime
+### 5.3 Distintivo Founder
 
-Un'offerta Founder's Lifetime limitata è disponibile per i primi 1.000 acquirenti tramite il meccanismo di acquisto in-app di Google Play, dopo che l'App è disponibile pubblicamente su Google Play. Founder's Lifetime è un pagamento unico che concede l'accesso a vita a tutte le funzionalità Pro. Dopo che sono stati completati 1.000 acquisti Founder's Lifetime, l'offerta si chiude permanentemente e gli utenti successivi accedono alle funzionalità Pro tramite l'abbonamento standard descritto in §5.2.
-
-Iscriversi alla lista d'attesa pre-lancio non riserva uno slot Founder's Lifetime. Il limite è applicato al momento dell'acquisto, in base al principio "primo arrivato, primo servito" tra gli utenti che hanno installato l'App.
+Tutti gli acquirenti di Pro ricevono il distintivo Founder nell'app.
 
 ### 5.4 Fatturazione
 
-- Tutti i pagamenti sono elaborati tramite Google Play Store
-- I prezzi degli abbonamenti sono visualizzati al momento dell'acquisto
-- Gli abbonamenti si rinnovano automaticamente a meno che non vengano cancellati almeno 24 ore prima della fine del periodo corrente
-- Founder's Lifetime è un acquisto unico, senza rinnovo
-- Potete gestire o cancellare il vostro abbonamento tramite le impostazioni di Google Play Store
+- Tutti i pagamenti sono elaborati tramite Google Play Store.
+- Il prezzo nella vostra valuta locale viene mostrato prima dell'acquisto.
+- Pro si acquista con un pagamento unico per un accesso a vita.
 
 ### 5.5 Rimborsi
 
@@ -116,21 +114,21 @@ Le pratiche relative ai dati del Sito Web (raccolta di email per la lista d'atte
 
 ### 6.3 Chiamate API a Terze Parti (App)
 
-L'App effettua richieste di rete ai seguenti servizi di terze parti solo per scopi di funzionalità. Nessun dato personale o di identificazione viene inviato salvo diversamente specificato:
+L'App effettua richieste di rete ai seguenti servizi di terze parti solo per scopi di funzionalità. Ciò che riceve ciascuno è indicato accanto:
 
 - **Google Maps SDK** — Visualizzazione della mappa
-- **Open-Meteo** — Dati meteorologici e ricerca di luoghi (coordinate approssimative inviate, nessuna informazione personale)
+- **Geocodificatore della piattaforma Android** (fornito da Google Play Services sulla maggior parte dei dispositivi) — nomi di luoghi: le coordinate di una sessione o misurazione a cui assegna un nome e i nomi di luoghi che cercate
+- **Open-Meteo** — Dati meteorologici (la vostra posizione arrotondata a circa 100 m) e, quando aprite il profilo altimetrico di una sessione, i punti del percorso di quella sessione
 - **NOAA** — Previsioni delle maree, stazioni costiere degli Stati Uniti (ID stazione inviato, nessuna informazione personale)
+- **Servizi di tessere cartografiche** — USGS The National Map (download di mappe offline negli Stati Uniti), Esri/ArcGIS (la mappa topografica storica degli Stati Uniti e l'immagine satellitare di una lettera di permesso) e un proxy che gestiamo su Cloudflare per le mappe storiche rumene di geo-spatial.org (eHarta); ogni richiesta di tessera rivela l'area approssimativa della mappa
 - **Firebase Realtime Database** (Google) — il backend del Gruppo Live, solo mentre create o vi unite a un gruppo Radar (vedi §6.2 e Informativa sulla Privacy §3.5)
-- **RevenueCat** — Verifica abbonamento (ID utente anonimo dell'app, nessuna informazione personale)
-
-La geocodifica inversa (trasformazione delle coordinate in un nome di luogo) avviene sul dispositivo tramite il geocodificatore della piattaforma Android e non è una chiamata di rete a terze parti.
+- **RevenueCat** — Verifica dell'acquisto Pro (ID utente anonimo dell'app, nessuna informazione personale)
 
 ### 6.4 Telemetria di diagnostica — solo opt-in (App)
 
 L'App **non** include framework pubblicitari o meccanismi di tracciamento comportamentale e non raccoglie o vende dati di utilizzo dell'App.
 
-Gli SDK Firebase Analytics e Firebase Crashlytics sono presenti nell'App ma **disattivati per impostazione predefinita**. Entrambi restano inattivi finché non optate esplicitamente tramite la richiesta di consenso al primo avvio o da **Impostazioni → Privacy → Diagnostica**. Solo allora: Analytics riporta un piccolo insieme di nomi di eventi aggregati (`session_started`, `session_ended`, `find_logged`, ecc.) con parametri non identificativi; Crashlytics carica le tracce di stack degli arresti anomali insieme al modello del dispositivo, alla versione del sistema operativo e alla versione dell'app. I messaggi di errore vengono ripuliti dalle sottostringhe con forma di coordinate prima dell'invio, in modo che le posizioni GPS non possano trapelare attraverso i rapporti di errore. Potete revocare il consenso in qualsiasi momento. Le build di debug non attivano mai Crashlytics. Dettagli completi nell'Informativa sulla Privacy, §3.3.
+Gli SDK Firebase Analytics e Firebase Crashlytics sono presenti nell'App ma **disattivati per impostazione predefinita**. Entrambi restano inattivi finché non optate esplicitamente tramite la richiesta di consenso al primo avvio o da **Impostazioni → Diagnostica**. Solo allora: Analytics riporta un piccolo insieme di nomi di eventi aggregati (`session_started`, `session_ended`, `find_logged`, ecc.) con parametri non identificativi; Crashlytics carica le tracce di stack degli arresti anomali insieme al modello del dispositivo, alla versione del sistema operativo e alla versione dell'app. I messaggi di errore vengono ripuliti dalle sottostringhe con forma di coordinate prima dell'invio, in modo che le posizioni GPS non possano trapelare attraverso i rapporti di errore. Potete revocare il consenso in qualsiasi momento. Le build di debug non attivano mai Crashlytics. Dettagli completi nell'Informativa sulla Privacy, §3.3.
 
 Le analisi del Sito Web (Vercel Analytics, Vercel Speed Insights) sono descritte in §6.7.
 
@@ -148,7 +146,7 @@ Il Sito Web sweeptrack.pro è gestito come canale di marketing e informazione pe
 
 - Un'email di benvenuto che conferma la vostra iscrizione
 - Un'email quando SweepTrack Pro sarà lanciato su Google Play
-- Aggiornamenti occasionali pre-lancio sul prodotto e sull'offerta Founder's Lifetime
+- Aggiornamenti occasionali sul prodotto
 
 Le email sono memorizzate in un database Supabase Postgres ospitato nell'UE (regione Irlanda) e consegnate tramite Resend, Inc. (UE, Irlanda). Potete cancellare l'iscrizione in qualsiasi momento rispondendo con "remove" a qualsiasi email, o utilizzando il link List-Unsubscribe che il vostro client di posta visualizza. Gli indirizzi email sono conservati fino alla cancellazione dell'iscrizione o 12 mesi dopo il lancio pubblico, a seconda di quale evento si verifichi per primo.
 
@@ -163,7 +161,7 @@ Accettate di utilizzare l'App solo per scopi legali e in conformità con i prese
 - Utilizzare l'App per qualsiasi attività illegale, inclusa violazione di domicilio, scavo non autorizzato o violazione delle leggi di protezione del patrimonio culturale
 - Eseguire ingegneria inversa, decompilare o disassemblare l'App
 - Distribuire, sublicenziare o sfruttare commercialmente l'App o i suoi contenuti
-- Tentare di aggirare la verifica dell'abbonamento, le restrizioni delle funzionalità premium o qualsiasi misura di sicurezza
+- Tentare di aggirare la verifica degli acquisti, le restrizioni delle funzionalità Pro o qualsiasi misura di sicurezza
 - Utilizzare sistemi automatizzati (bot, scraper) per interagire con l'App
 - Interferire con o interrompere la funzionalità dell'App o i servizi associati
 
@@ -210,9 +208,9 @@ Le visualizzazioni di sovrapposizione del percorso e della mappa di calore sono 
 
 ## 10. Servizi e Contenuti di Terze Parti
 
-L'App utilizza dati di Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, Open-Meteo e NOAA. I dati della mappa **non** devono mai essere utilizzati per determinare i confini legali di proprietà o i diritti di accesso.
+L'App utilizza dati di Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, geo-spatial.org (eHarta), Open-Meteo e NOAA. I dati della mappa **non** devono mai essere utilizzati per determinare i confini legali di proprietà o i diritti di accesso.
 
-**Sovrapposizione di Mappe Storiche USGS:** Le mappe storiche rappresentano condizioni di decenni o secoli fa. Le caratteristiche mostrate potrebbero non esistere più o trovarsi su un'altra proprietà. Le mappe storiche non riflettono i confini attuali, la proprietà o i diritti di accesso. La presenza di una caratteristica storica non autorizza la ricerca.
+**Livelli di mappe storiche (Mappa Storica):** Le mappe storiche rappresentano condizioni di decenni o secoli fa. Le caratteristiche mostrate potrebbero non esistere più o trovarsi su un'altra proprietà. Le mappe storiche non riflettono i confini attuali, la proprietà o i diritti di accesso. La presenza di una caratteristica storica non autorizza la ricerca.
 
 **Le previsioni delle maree** potrebbero non tenere conto di mareggiate, vento o anomalie locali. **Le mappe offline** potrebbero diventare obsolete. **Le preimpostazioni del rilevatore** sono strumenti organizzativi, non approvati dai produttori.
 

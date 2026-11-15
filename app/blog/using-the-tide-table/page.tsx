@@ -5,7 +5,7 @@ const SLUG = "using-the-tide-table";
 const TITLE = "Using the Tide Table to Time Beach Sessions";
 const DESCRIPTION =
   "Read high and low tides from the nearest NOAA station inside SweepTrack Pro, so you reach the wet sand and the cuts at the right hour on every beach session.";
-const IMAGE = "/screenshots/tide.jpg";
+const IMAGE = "/screenshots/tides.webp";
 const PUBLISHED = "2026-06-24";
 
 export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });

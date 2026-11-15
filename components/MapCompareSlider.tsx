@@ -106,7 +106,7 @@ export function MapCompareStage({ className = "aspect-[4/5] md:aspect-square" }:
       }}
     >
       <Image
-        src="/maps/old_map.jpg"
+        src="/screenshots/historical-map.webp"
         alt={t("mapcompare.alt_historical")}
         fill
         sizes="(max-width: 768px) 100vw, 680px"
@@ -117,7 +117,7 @@ export function MapCompareStage({ className = "aspect-[4/5] md:aspect-square" }:
 
       <div className="mcx-clip absolute inset-0">
         <Image
-          src="/maps/satellite_map.jpg"
+          src="/screenshots/perimeter-guard.webp"
           alt={t("mapcompare.alt_modern")}
           fill
           sizes="(max-width: 768px) 100vw, 680px"

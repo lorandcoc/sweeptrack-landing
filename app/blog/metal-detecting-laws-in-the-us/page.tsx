@@ -4,7 +4,7 @@ import BlogPostFrame from "@/components/BlogPostFrame";
 const SLUG = "metal-detecting-laws-in-the-us";
 const TITLE = "Metal Detecting Laws in the US";
 const DESCRIPTION = "Metal detecting laws in the US explained: ARPA on federal land, national parks, BLM, state and city parks, beaches, and private land with permission.";
-const IMAGE = "/screenshots/permission_vault.jpg";
+const IMAGE = "/screenshots/permission-vault.webp";
 const PUBLISHED = "2026-03-15";
 
 export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });

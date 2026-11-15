@@ -2,7 +2,7 @@
 
 **SweepTrack Pro** — aplikacja do śledzenia GPS dla pasjonatów poszukiwania metali
 
-Data wejścia w życie: 12 maja 2026 r. · Ostatnia aktualizacja: 3 lipca 2026 r.
+Data wejścia w życie: 12 maja 2026 r. · Ostatnia aktualizacja: 15 listopada 2026 r.
 
 Operator: Coc Lorand-Adrian P.F.A., działający pod nazwą handlową „Loriba"
 
@@ -58,17 +58,18 @@ Następujące dane są tworzone przez użytkownika i przechowywane **wyłącznie
 
 **Punkty trasy (Waypoints):** Znaczniki na mapie umieszczone przez użytkownika — współrzędne, nazwa, kategoria oraz opcjonalne notatki.
 
-**Inne dane lokalne:** Konfiguracje ustawień wstępnych detektora, preferencje aplikacji (motyw, jednostki, język, ustawienia mapy) oraz migawki pogodowe powiązane z sesjami.
+**Inne dane lokalne:** Ustawienia wstępne detektora (wybrany przez Ciebie detektor, nazwa i Twoje własne notatki), nakładki map (obrazy map, które importujesz, oraz sposób ich dopasowania), pakiety map offline (pobrane przez Ciebie kafelki map), preferencje aplikacji (motyw, jednostki, język, ustawienia mapy) oraz migawki pogodowe powiązane z sesjami.
 
 ### 3.2 Dane przetwarzane tymczasowo (nieprzechowywane)
 
 Następujące dane są wysyłane do interfejsów API stron trzecich w celu zapewnienia funkcjonalności w czasie rzeczywistym i **nie są przechowywane przez nas ani przez te usługi poza okresem natychmiastowego żądania**:
 
-- Przybliżone współrzędne GPS wysyłane do Open-Meteo dla prognoz pogody i danych o wysokości
-- Współrzędne przekształcane na nazwy miejsc za pośrednictwem systemowego geokodera Androida (na większości urządzeń dostarczanego przez Google Play Services) do geokodowania odwrotnego — używane do oznaczania sesji i znalezisk nazwą miejsca
-- Identyfikatory stacji pływów wysyłane do NOAA dla prognoz pływów (stacje przybrzeżne w USA)
-- Zapytania wyszukiwania lokalizacji wysyłane do Open-Meteo Geocoding
-- Żądania kafelków mapy (które ujawniają przybliżony obszar mapy, który właśnie przeglądasz) wysyłane do dostawcy kafelków aktywnego typu mapy: Esri/ArcGIS (zdjęcia satelitarne oraz mapy topograficzne USGS), OpenStreetMap i OpenTopoMap (pakiety map offline/do pobrania) oraz — w przypadku rumuńskiej historycznej nakładki „Stara Mapa" — buforujący serwer proxy, który obsługujemy w Cloudflare i który pobiera kafelki z geo-spatial.org (eHarta). Domyślna baza map Google jest objęta sekcją Google Maps SDK w Sekcji 3.3
+- Twoja pozycja, zaokrąglona do trzech miejsc po przecinku (około 100 m), wysyłana do Open-Meteo dla prognozy pogody i wskaźnika warunków
+- Punkty trasy sesji (dokładne współrzędne) wysyłane do usługi wysokości Open-Meteo, tylko gdy otworzysz profil wysokości tej sesji
+- Współrzędne przekształcane na nazwy miejsc za pośrednictwem systemowego geokodera Androida (na większości urządzeń dostarczanego przez Google Play Services) do geokodowania odwrotnego — środek trasy sesji lub środek pomiaru, używane do oznaczenia ich nazwą miejsca
+- Nazwy miejsc wpisywane przez Ciebie w wyszukiwarce, wysyłane do tego samego systemowego geokodera (Google), aby znaleźć je na mapie
+- Identyfikatory stacji pływów wysyłane do NOAA dla prognoz pływów (stacje przybrzeżne w USA); lista stacji jest pobierana bez żadnej lokalizacji
+- Żądania kafelków mapy (które ujawniają przybliżony obszar mapy, który przeglądasz lub pobierasz) wysyłane do: USGS The National Map, w przypadku pakietów map offline, które pobierasz w Stanach Zjednoczonych; Esri/ArcGIS, w przypadku warstwy historycznej mapy topograficznej USA oraz zdjęcia satelitarnego w generowanym przez Ciebie liście zezwolenia; oraz — w przypadku rumuńskiej historycznej nakładki „Stara Mapa" — buforującego serwera proxy, który obsługujemy w Cloudflare i który pobiera kafelki z geo-spatial.org (eHarta). Pobrane pakiety map offline są przechowywane na Twoim urządzeniu. Domyślna baza map Google jest objęta sekcją Google Maps SDK w Sekcji 3.3
 
 ### 3.3 Dane przetwarzane przez usługi stron trzecich
 
@@ -76,13 +77,13 @@ Następujące dane są wysyłane do interfejsów API stron trzecich w celu zapew
 
 **Google Sign-In i Google Drive (opcjonalnie):** Jeśli włączysz kopię zapasową Google Drive, adres e-mail konta Google jest przechowywany lokalnie w celu identyfikacji uwierzytelnionego konta. Dane kopii zapasowej są przesyłane do Twojego własnego konta Google Drive. Nie mamy dostępu do Twojego Google Drive.
 
-**RevenueCat (Zarządzanie subskrypcjami):** Anonimowy, losowo generowany identyfikator użytkownika aplikacji jest używany do weryfikacji subskrypcji. Żadne informacje osobiste nie są udostępniane. Podlega [Polityce Prywatności RevenueCat](https://www.revenuecat.com/privacy).
+**RevenueCat (Zakup Pro):** Anonimowy, losowo generowany identyfikator użytkownika aplikacji jest używany do weryfikacji i przywracania Twojego jednorazowego zakupu Pro dokonanego przez Google Play. Żadne informacje osobiste nie są udostępniane. Podlega [Polityce Prywatności RevenueCat](https://www.revenuecat.com/privacy).
 
-**Firebase Analytics i Crashlytics (Opcjonalnie — domyślnie wyłączone):** Dwa SDK Google Firebase są zintegrowane z Aplikacją, ale **oba pozostają nieaktywne, dopóki nie wyrazisz wyraźnej zgody** — poprzez prośbę o zgodę przy pierwszym uruchomieniu lub w **Ustawieniach → Prywatność → Diagnostyka**. Dopóki nie wyrazisz zgody, żadne zdarzenia nie są wysyłane i żadne raporty awarii nie są przesyłane. Możesz wycofać zgodę w dowolnym momencie; cofnięcie zaczyna obowiązywać od następnego zdarzenia. Wersje deweloperskie nigdy nie aktywują Crashlytics.
+**Firebase Analytics i Crashlytics (Opcjonalnie — domyślnie wyłączone):** Dwa SDK Google Firebase są zintegrowane z Aplikacją, ale **oba pozostają nieaktywne, dopóki nie wyrazisz wyraźnej zgody** — poprzez prośbę o zgodę przy pierwszym uruchomieniu lub w menu **Ustawienia → Diagnostyka**. Dopóki nie wyrazisz zgody, żadne zdarzenia nie są wysyłane i żadne raporty awarii nie są przesyłane. Możesz wycofać zgodę w dowolnym momencie; cofnięcie zaczyna obowiązywać od następnego zdarzenia. Wersje deweloperskie nigdy nie aktywują Crashlytics.
 
 Gdy są włączone:
 
-- **Firebase Analytics** rejestruje osiem zagregowanych nazw zdarzeń z nieidentyfikującymi parametrami: `session_started`, `session_ended`, `find_logged`, `paywall_shown`, `premium_purchased`, `feature_gated`, `share_card_generated`, `preset_added`. Zawartość zdarzeń **nigdy nie obejmuje** współrzędnych GPS, adresów, nazw znalezisk, zdjęć, nagrań audio, danych sejfu ani żadnych innych informacji umożliwiających identyfikację osób — wyłącznie liczniki, czasy trwania, odległości, typy znalezisk (sama kategoria) oraz identyfikatory funkcji. Zdarzenie `find_logged` zgłasza typ jako ogólną kategorię (`valuable`, `find`, `trash`, `unsorted` lub `other` dla każdego nierozpoznanego typu) zamiast konkretnego typu znaleziska, dzięki czemu zagregowany panel nie może wywnioskować rozkładu wartościowych przedmiotów rejestrowanych przez indywidualnego użytkownika.
+- **Firebase Analytics** rejestruje dziewięć zagregowanych nazw zdarzeń z nieidentyfikującymi parametrami: `session_started`, `session_ended`, `find_logged`, `paywall_shown`, `premium_purchased`, `feature_gated`, `share_card_generated`, `preset_added`, `overlay_saved`. Zawartość zdarzeń **nigdy nie obejmuje** współrzędnych GPS, adresów, nazw znalezisk, zdjęć, nagrań audio, danych sejfu ani żadnych innych informacji umożliwiających identyfikację osób — wyłącznie liczniki, czasy trwania, odległości, typy znalezisk (sama kategoria) oraz identyfikatory funkcji. Zdarzenie `find_logged` zgłasza typ jako ogólną kategorię (`valuable`, `find`, `trash`, `unsorted` lub `other` dla każdego nierozpoznanego typu) zamiast konkretnego typu znaleziska, dzięki czemu zagregowany panel nie może wywnioskować rozkładu wartościowych przedmiotów rejestrowanych przez indywidualnego użytkownika.
 - **Firebase Crashlytics** przesyła ślady stosu awarii wraz z modelem urządzenia, wersją systemu operacyjnego i wersją aplikacji, aby pomóc nam diagnozować błędy. Zanim jakakolwiek awaria lub błąd niekrytyczny zostanie przesłany do Crashlytics, Aplikacja **usuwa z komunikatu wyjątku podciągi w kształcie współrzędnych** (np. wzorce `lat=`/`lon=`, liczby dziesiętne ze znakiem z trzema lub większą liczbą cyfr po przecinku), tak aby pozycje GPS przechowywane w zmiennych lokalnych nie mogły przeciec przez raportowanie błędów. Ramki stosu (klasa, metoda, linia) są zachowywane do grupowania; wartości czasu wykonania nie. Procesowy handler nieprzechwyconych wyjątków stosuje to samo czyszczenie do krytycznych awarii rejestrowanych automatycznie przez SDK.
 
 Obie usługi podlegają [Polityce Prywatności Google](https://policies.google.com/privacy) oraz [informacjom o prywatności i bezpieczeństwie Firebase](https://firebase.google.com/support/privacy).
@@ -92,7 +93,7 @@ Obie usługi podlegają [Polityce Prywatności Google](https://policies.google.c
 ### 3.4 Dane, których Aplikacja NIE gromadzi
 
 - **Aplikacja** nie gromadzi Twojego imienia, numeru telefonu ani żadnych identyfikatorów osobistych — z wyjątkiem adresu e-mail, który opcjonalnie podajesz, przesyłając opinię w aplikacji (patrz Sekcja 3.3)
-- **Aplikacja** nie wykorzystuje analiz ani raportowania błędów, chyba że wyrazisz wyraźną zgodę (patrz sekcja Firebase powyżej; domyślnie wyłączone i odwoływalne w dowolnym momencie w Ustawieniach → Prywatność → Diagnostyka)
+- **Aplikacja** nie wykorzystuje analiz ani raportowania błędów, chyba że wyrazisz wyraźną zgodę (patrz sekcja Firebase powyżej; domyślnie wyłączone i odwoływalne w dowolnym momencie w menu Ustawienia → Diagnostyka)
 - **Aplikacja** nie wykorzystuje frameworków reklamowych ani identyfikatorów reklamowych
 - **Aplikacja** nie śledzi wzorców użytkowania, częstotliwości sesji ani wykorzystania funkcji
 - **Aplikacja** nie tworzy profili użytkowników ani odcisków behawioralnych
@@ -106,15 +107,15 @@ Praktyki dotyczące danych Strony Internetowej są omówione oddzielnie w Sekcji
 SweepTrack Pro zawiera **Radar**, funkcję pozycjonowania grupy na żywo dostępną za pomocą przycisku RADAR na głównej mapie. Pozostaje ona wyłączona, dopóki nie **utworzysz grupy lub do niej nie dołączysz**. Tworzenie (hostowanie) grupy jest funkcją Pro; dołączanie do grupy jest bezpłatne. Podczas gdy jesteś w grupie, następujące dane są przesyłane do **Firebase Realtime Database** firmy Google i udostępniane w czasie rzeczywistym pozostałym członkom tej samej grupy:
 
 - **Twoja nazwa wyświetlana** — nazwa, którą wybierasz; nie musi to być Twoje prawdziwe imię.
-- **Twoja dokładna lokalizacja** — szerokość i długość geograficzna GPS wraz z dokładnością i kursem, aktualizowana podczas gdy jesteś w grupie (mniej więcej co 30 sekund w planie bezpłatnym, częściej z subskrypcją oraz co kilka sekund podczas SOS).
+- **Twoja dokładna lokalizacja** — szerokość i długość geograficzna GPS wraz z dokładnością i kursem, aktualizowana podczas gdy jesteś w grupie (mniej więcej co 30 sekund oraz co kilka sekund podczas SOS).
 - **Twój status** — online, wstrzymany lub nieruchomy oraz to, czy uruchomiłeś **SOS** (w tym Twoja lokalizacja w tym momencie).
-- **Poziom baterii Twojego urządzenia, kolor i ikona znacznika na mapie** oraz wszelkie **udostępnione punkty trasy, pingi lub punkt bazowy/zborny**, które utworzysz, każdy oznaczony Twoją nazwą wyświetlaną i współrzędnymi.
+- **Poziom baterii Twojego urządzenia, kolor i ikona znacznika na mapie** oraz wszelkie **pinezki**, które udostępniasz (ich typ — kopanie, znalezisko, punkt zbiórki lub zagrożenie — oraz opcjonalna nazwa), **szybkie wiadomości**, które wysyłasz (gotowe frazy, takie jak „Już idę"), lub **punkt bazowy**, który ustawiasz, każdy oznaczony Twoją nazwą wyświetlaną oraz, w przypadku pinezek i bazy, ich współrzędnymi.
 
 **Kto może to zobaczyć:** wyłącznie członkowie grupy. Każdy, kto ma kod dołączenia grupy lub kod QR, może dołączyć i zobaczyć mapę na żywo, więc udostępniaj kod tylko osobom, z którymi zamierzasz dzielić się swoją lokalizacją. Dostęp jest egzekwowany przez reguły bezpieczeństwa po stronie serwera; osoba musi dołączyć do grupy (stając się sama widoczna), zanim będzie mogła odczytać pozycje.
 
 **Uwierzytelnianie:** zaplecze grupy korzysta z **Firebase Anonymous Authentication** — losowego identyfikatora dla Twojej instalacji aplikacji, niepowiązanego z Twoim imieniem, adresem e-mail, numerem telefonu ani kontem Google.
 
-**Jak długo są przechowywane:** dane lokalizacji grupy są przejściowe. Grupa **wygasa** (zazwyczaj po około 12 godzinach; grupy próbne wcześniej), po czym przestaje przyjmować nowe pozycje i nie można już do niej dołączyć. Opuszczenie grupy natychmiast usuwa Twój wpis członka, a grupa jest usuwana, gdy opuszcza ją jej ostatni członek. Jeśli grupa zostanie porzucona bez opuszczenia jej przez kogokolwiek, ostatnie pozycje udostępnione przed wygaśnięciem pozostają przechowywane w wygasłej grupie do czasu jej usunięcia. Nie prowadzimy długoterminowej historii Twoich przemieszczeń na naszych serwerach i możesz zażądać usunięcia w dowolnym momencie (Sekcja 18).
+**Jak długo są przechowywane:** dane lokalizacji grupy są przejściowe. Grupa **wygasa** 12 godzin po jej utworzeniu, po czym przestaje przyjmować nowe pozycje i nie można już do niej dołączyć. Opuszczenie grupy natychmiast usuwa Twój wpis członka, a grupa jest usuwana, gdy opuszcza ją jej ostatni członek. Jeśli grupa zostanie porzucona bez opuszczenia jej przez kogokolwiek, ostatnie pozycje udostępnione przed wygaśnięciem pozostają przechowywane w wygasłej grupie do czasu jej usunięcia. Nie prowadzimy długoterminowej historii Twoich przemieszczeń na naszych serwerach i możesz zażądać usunięcia w dowolnym momencie (Sekcja 18).
 
 Samodzielna, bezpłatna aplikacja towarzysząca ma własne, pełniejsze ujawnienie w [Polityce Prywatności SweepTrack Radar](https://sweeptrack.pro/privacy-radar).
 
@@ -130,7 +131,7 @@ Gdy wysyłasz swój adres e-mail za pośrednictwem formularza zapisu na Stronie 
 - **Znacznik czasu** zapisu
 - **Adres IP** (przejściowy) — używany do ograniczania częstotliwości; nieprzechowywany poza czasem trwania żądania
 
-**Cel:** Powiadomienie Cię, gdy SweepTrack Pro zostanie uruchomione w Google Play oraz wysyłanie aktualizacji przedpremierowych o produkcie i ofercie Founder's Lifetime. Nie będziemy używać Twojego adresu e-mail do żadnych innych celów, nie udostępnimy go ani nie sprzedamy.
+**Cel:** Powiadomienie Cię, gdy SweepTrack Pro zostanie uruchomione w Google Play oraz wysyłanie okazjonalnych aktualizacji o produkcie. Nie będziemy używać Twojego adresu e-mail do żadnych innych celów, nie udostępnimy go ani nie sprzedamy.
 
 **Podstawa prawna (GDPR):** Zgoda (Art. 6(1)(a)) — udzielona przy wysłaniu formularza.
 
@@ -170,7 +171,7 @@ Te same prawa GDPR, UK GDPR, australijskie, kanadyjskie, CCPA, LGPD i NZ Privacy
 - **Dane GPS/sesji, zapisy znalezisk, wpisy sejfu:** Zgoda (Art. 6(1)(a)) — aktywnie inicjujesz te działania
 - **Wywołania API (pogoda, geokodowanie, kafelki mapy):** Prawnie uzasadniony interes (Art. 6(1)(f)) — niezbędne dla podstawowej funkcjonalności
 - **Kopia zapasowa Google Drive:** Zgoda (Art. 6(1)(a)) — aktywujesz i uwierzytelniasz wyraźnie
-- **Weryfikacja subskrypcji:** Wykonanie umowy (Art. 6(1)(b)) — niezbędne do świadczenia płatnych funkcji
+- **Weryfikacja zakupu Pro:** Wykonanie umowy (Art. 6(1)(b)) — niezbędne do świadczenia opłaconych przez Ciebie funkcji
 - **Firebase Analytics i Crashlytics (opcjonalnie):** Zgoda (Art. 6(1)(a)) — aktywowane poprzez prośbę przy pierwszym uruchomieniu lub w Ustawieniach, odwoływalne w dowolnym momencie
 - **Udostępnianie lokalizacji w Grupie na Żywo (opcjonalnie):** Zgoda (Art. 6(1)(a)) — aktywnie tworzysz grupę lub do niej dołączasz, przy czym podczas aktywnego udostępniania wyświetlane jest powiadomienie pierwszoplanowe; cofasz zgodę, opuszczając grupę lub zamykając tę funkcję
 - **Opinia zwrotna w aplikacji (opcjonalnie):** Zgoda (Art. 6(1)(a)) — wysyłana wyłącznie wtedy, gdy prześlesz formularz opinii
@@ -180,7 +181,7 @@ Możesz wycofać zgodę w dowolnym momencie, zatrzymując odpowiednią aktywnoś
 
 ## 6. Jak wykorzystujemy Twoje dane
 
-Niemal całe przetwarzanie danych Aplikacji odbywa się **lokalnie na Twoim urządzeniu**. Używamy danych Aplikacji do zapewnienia funkcji Aplikacji: wyświetlanie mapy, śledzenie sesji, rejestrowanie znalezisk, zarządzanie pozwoleniami, dane pogodowe/pływów, eksporty, kopie zapasowe i weryfikacja subskrypcji. Dane opuszczają Twoje urządzenie wyłącznie w celu realizacji funkcji inicjowanych przez użytkownika opisanych w Sekcjach 3.2 i 3.3 (API w czasie rzeczywistym, opcjonalna kopia zapasowa, opcjonalna diagnostyka, opcjonalna opinia zwrotna).
+Niemal całe przetwarzanie danych Aplikacji odbywa się **lokalnie na Twoim urządzeniu**. Używamy danych Aplikacji do zapewnienia funkcji Aplikacji: wyświetlanie mapy, śledzenie sesji, rejestrowanie znalezisk, zarządzanie pozwoleniami, dane pogodowe/pływów, eksporty, kopie zapasowe i weryfikacja zakupu Pro. Dane opuszczają Twoje urządzenie wyłącznie w celu realizacji funkcji inicjowanych przez użytkownika opisanych w Sekcjach 3.2 i 3.3 (API w czasie rzeczywistym, opcjonalna kopia zapasowa, opcjonalna diagnostyka, opcjonalna opinia zwrotna).
 
 Dane Strony Internetowej (Twój adres e-mail z listy oczekujących) są używane tylko do wysyłania komunikatów dotyczących premiery i przed premierą, jak opisano w Sekcji 4.
 
@@ -251,21 +252,26 @@ Niezależnie od lokalizacji masz pełną kontrolę nad swoimi danymi. Tam, gdzie
 
 ## 11. Prywatność dzieci
 
-Ani Aplikacja, ani Strona Internetowa nie są skierowane do dzieci poniżej 18 roku życia. Docelowym użytkownikiem Aplikacji jest dorosły poszukiwacz z wykrywaczem metali; wiele funkcji (sejf na pozwolenia, umowy z właścicielami gruntów, podpisy cyfrowe, płatne subskrypcje) wymaga w większości jurysdykcji statusu prawnego osoby dorosłej. Świadomie nie gromadzimy informacji osobistych od dzieci poniżej 18 roku życia. Jeśli uważasz, że dziecko korzystało z Aplikacji lub Strony Internetowej, możesz usunąć jego dane, czyszcząc dane Aplikacji, odinstalowując lub wypisując się z listy oczekujących.
+Ani Aplikacja, ani Strona Internetowa nie są skierowane do dzieci poniżej 18 roku życia. Docelowym użytkownikiem Aplikacji jest dorosły poszukiwacz z wykrywaczem metali; wiele funkcji (sejf na pozwolenia, umowy z właścicielami gruntów, podpisy cyfrowe, zakupy) wymaga w większości jurysdykcji statusu prawnego osoby dorosłej. Świadomie nie gromadzimy informacji osobistych od dzieci poniżej 18 roku życia. Jeśli uważasz, że dziecko korzystało z Aplikacji lub Strony Internetowej, możesz usunąć jego dane, czyszcząc dane Aplikacji, odinstalowując lub wypisując się z listy oczekujących.
 
 ## 12. Wyjaśnienie uprawnień (Aplikacja)
 
-- **ACCESS_FINE_LOCATION** — GPS do śledzenia trasy podczas sesji
+- **ACCESS_FINE_LOCATION** — GPS do śledzenia trasy podczas sesji oraz, gdy jesteś w grupie Radar, do udostępniania Twojej pozycji tej grupie
 - **ACCESS_COARSE_LOCATION** — przybliżona lokalizacja zastępcza, gdy precyzyjny GPS jest niedostępny
-- **FOREGROUND_SERVICE / FOREGROUND_SERVICE_LOCATION** — utrzymanie działającego trackera GPS jako usługi pierwszoplanowej, aby śledzenie było kontynuowane przy wyłączonym ekranie podczas aktywnych sesji
-- **CAMERA** — robienie zdjęć dla rejestrowania znalezisk
+- **FOREGROUND_SERVICE / FOREGROUND_SERVICE_LOCATION** — utrzymanie działającego trackera GPS jako usługi pierwszoplanowej, aby śledzenie (oraz udostępnianie przez Radar, gdy jesteś w grupie) było kontynuowane przy wyłączonym ekranie
+- **CAMERA** — robienie zdjęć i nagrywanie filmów dla rejestrowania znalezisk oraz skanowanie kodu QR grupy Radar
 - **RECORD_AUDIO** — nagrywanie notatek audio dla znalezisk
 - **READ/WRITE_CALENDAR** — zapisuje przypomnienia o wygaśnięciu pozwoleń sejfu w lokalnym kalendarzu Twojego urządzenia. Jeśli masz włączoną synchronizację z kalendarzem w chmurze w Androidzie (na przykład synchronizację Google Calendar), te przypomnienia zostaną zsynchronizowane z Twoim kontem wraz z resztą kalendarza — synchronizacja ta jest kontrolowana przez ustawienia Androida, a nie przez Aplikację
-- **INTERNET** — pogoda, geokodowanie, pływy, mapy, subskrypcje, opcjonalna opinia zwrotna
+- **INTERNET** — pogoda, geokodowanie, pływy, mapy i pobieranie map offline, zakup Pro, Radar, kopia zapasowa Google Drive oraz opcjonalna diagnostyka i opinia zwrotna
 - **ACCESS_NETWORK_STATE** — wykrywanie stanu offline przed wykonaniem połączeń sieciowych
-- **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS** — zapobieganie zatrzymaniu trackera GPS przez system podczas długich sesji
-- **POST_NOTIFICATIONS** — powiadomienie o śledzeniu GPS
-- **VIBRATE** — alerty granicy strażnika perymetru
+- **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS** — prośba do Androida, aby nie zatrzymywał trackera GPS podczas długich sesji ani udostępniania przez Radar przy wyłączonym ekranie. Android wyświetla własne zapytanie, a Ty możesz odmówić
+- **POST_NOTIFICATIONS** — powiadomienie o śledzeniu GPS i alerty strażnika perymetru
+- **VIBRATE** — alerty granicy strażnika perymetru oraz reakcja haptyczna Aplikacji na dotyk
+- **com.android.vending.BILLING** — jednorazowy zakup Pro przez Google Play
+- **WAKE_LOCK** — deklarowane przez biblioteki używane przez Aplikację (Google Play Services, Firebase, systemowy harmonogram zadań w tle Androida) do dokończenia krótkich zadań w tle
+- **USE_BIOMETRIC / USE_FINGERPRINT** — deklarowane przez bibliotekę dołączoną do Aplikacji; sama Aplikacja nigdy nie prosi o Twój odcisk palca ani twarz
+- **ACCESS_ADSERVICES_ATTRIBUTION** — deklarowane przez bibliotekę Firebase Analytics firmy Google; Aplikacja nie wyświetla reklam, a uprawnienie do identyfikatora reklamowego (AD_ID) zostało z Aplikacji usunięte
+- **Install referrer (BIND_GET_INSTALL_REFERRER_SERVICE)** i **READ_GSERVICES** — deklarowane przez biblioteki Google używane przez Aplikację (Firebase, Google Play Services)
 
 Możesz cofnąć dowolne uprawnienie w dowolnym momencie za pośrednictwem ustawień Androida.
 
@@ -295,8 +301,7 @@ Możemy aktualizować niniejszą Politykę Prywatności, aby odzwierciedlić zmi
 - [Firebase (Analytics i Crashlytics — tylko za zgodą)](https://firebase.google.com/support/privacy)
 - [RevenueCat](https://www.revenuecat.com/privacy)
 - [Open-Meteo](https://open-meteo.com/en/terms)
-- [OpenStreetMap](https://wiki.osmfoundation.org/wiki/Privacy_Policy)
-- [OpenTopoMap](https://opentopomap.org/about)
+- [USGS The National Map](https://www.usgs.gov/privacy-policies) (pobieranie map offline w Stanach Zjednoczonych)
 - [Esri/ArcGIS](https://www.esri.com/en-us/privacy/overview)
 - [eHarta / geo-spatial.org](https://www.geo-spatial.org)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/) (serwer proxy kafelków map historycznych)

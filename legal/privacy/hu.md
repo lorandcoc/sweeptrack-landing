@@ -2,7 +2,7 @@
 
 **SweepTrack Pro** — GPS nyomkövető alkalmazás fémkeresőzéshez
 
-Hatálybalépés napja: 2026. május 12. · Utolsó frissítés: 2026. július 3.
+Hatálybalépés napja: 2026. május 12. · Utolsó frissítés: 2026. november 15.
 
 Üzemeltető: Coc Lorand-Adrian P.F.A., kereskedelmi neve: "Loriba"
 
@@ -58,17 +58,18 @@ Az alábbi adatokat Ön hozza létre és **kizárólag az Ön eszközén** táro
 
 **Útpontok:** A felhasználó által elhelyezett térképjelölők — koordináták, név, kategória és opcionális jegyzetek.
 
-**Egyéb helyi adatok:** Detektor-előbeállítási konfigurációk, alkalmazási beállítások (téma, mértékegységek, nyelv, térképbeállítások) és a munkamenetekhez kapcsolódó időjárás-pillanatképek.
+**Egyéb helyi adatok:** Detektor-előbeállítások (az Ön által választott detektor, egy név és az Ön saját jegyzetei), térkép-rávetítések (az Ön által importált térképképek és azok illesztése), offline térképcsomagok (az Ön által letöltött térképcsempék), alkalmazási beállítások (téma, mértékegységek, nyelv, térképbeállítások) és a munkamenetekhez kapcsolódó időjárás-pillanatképek.
 
 ### 3.2 Ideiglenesen feldolgozott adatok (nem tárolt)
 
 A következő adatokat valós idejű funkcionalitás céljából harmadik féltől származó API-kra küldjük, és **mi vagy ezek a szolgáltatások nem tároljuk a közvetlen kérésen túl**:
 
-- Hozzávetőleges GPS-koordináták az Open-Meteo-hoz időjárás-előrejelzésekhez és magassági adatokhoz
-- Koordináták helynevekké való feloldása az Android platform geokódolóján keresztül (a legtöbb eszközön a Google Play Services biztosítja) fordított geokódolás céljából — a munkamenetek és találatok helynévvel való ellátására használjuk
-- Árapály állomás azonosítók a NOAA-nak árapály-előrejelzésekhez (egyesült államokbeli tengerparti állomások)
-- Helyszínkeresési lekérdezések az Open-Meteo Geocodinghoz
-- Térképcsempe-kérések (amelyek felfedik az Ön által megtekintett térképterület hozzávetőleges helyét) az aktív térképtípus csempeszolgáltatójához küldve: Esri/ArcGIS (műholdképek és USGS topográfiai térképek), OpenStreetMap és OpenTopoMap (offline/letölthető térképcsomagok), valamint — a román történelmi „Régi térkép" rétegnél — egy általunk a Cloudflare-en üzemeltetett gyorsítótárazó proxy, amely a geo-spatial.org-ról (eHarta) tölti le a csempéket. Az alapértelmezett Google térképalapot a 3.3. szakaszban szereplő Google Maps SDK fedi le
+- Az Ön pozíciója három tizedesjegyre kerekítve (kb. 100 m) az Open-Meteo-hoz az időjárás-előrejelzéshez és a körülményindexhez
+- Egy munkamenet útvonalának pontjai (pontos koordináták) az Open-Meteo magassági szolgáltatásához, kizárólag akkor, ha megnyitja az adott munkamenet magassági profilját
+- Koordináták helynevekké való feloldása az Android platform geokódolóján keresztül (a legtöbb eszközön a Google Play Services biztosítja) fordított geokódolás céljából — egy munkamenet útvonalának közepe vagy egy mérés középpontja, hogy azt helynévvel lássuk el
+- Az Ön által egy keresésbe beírt helynevek ugyanahhoz a platform-geokódolóhoz (Google), hogy megtaláljuk őket a térképen
+- Árapály állomás azonosítók a NOAA-nak árapály-előrejelzésekhez (egyesült államokbeli tengerparti állomások); az állomások listája mindenféle helyadat nélkül töltődik le
+- Térképcsempe-kérések (amelyek felfedik az Ön által megtekintett vagy letöltött térképterület hozzávetőleges helyét) a következőknek küldve: USGS The National Map, az Ön által az Egyesült Államokban letöltött offline térképcsomagokhoz; Esri/ArcGIS, az USA történelmi topográfiai térképrétegéhez és az Ön által készített engedélylevél műholdképéhez; valamint — a román történelmi „Régi térkép" rétegnél — egy általunk a Cloudflare-en üzemeltetett gyorsítótárazó proxy, amely a geo-spatial.org-ról (eHarta) tölti le a csempéket. A letöltött offline térképcsomagok az Ön eszközén tárolódnak. Az alapértelmezett Google térképalapot a 3.3. szakaszban szereplő Google Maps SDK fedi le
 
 ### 3.3 Harmadik fél szolgáltatásai által feldolgozott adatok
 
@@ -76,13 +77,13 @@ A következő adatokat valós idejű funkcionalitás céljából harmadik félt�
 
 **Google Sign-In és Google Drive (opcionális):** Ha engedélyezi a Google Drive biztonsági mentését, a Google-fiókja e-mail-címét helyben tároljuk a hitelesített fiók azonosításához. A biztonsági mentési adatok az Ön saját Google Drive-fiókjába töltődnek fel. Nincs hozzáférésünk az Ön Google Drive-jához.
 
-**RevenueCat (Előfizetés-kezelés):** Egy anonim, véletlenszerűen generált alkalmazás-felhasználó azonosítót használunk az előfizetés ellenőrzésére. Semmilyen személyes információt nem osztunk meg. Vonatkozik rá a [RevenueCat Adatvédelmi szabályzata](https://www.revenuecat.com/privacy).
+**RevenueCat (Pro-vásárlás):** Egy anonim, véletlenszerűen generált alkalmazás-felhasználó azonosítót használunk a Google Play-en keresztül végrehajtott egyszeri Pro-vásárlásának ellenőrzésére és visszaállítására. Semmilyen személyes információt nem osztunk meg. Vonatkozik rá a [RevenueCat Adatvédelmi szabályzata](https://www.revenuecat.com/privacy).
 
-**Firebase Analytics és Crashlytics (Opcionális — alapértelmezetten letiltva):** Két Google Firebase SDK be van építve az Alkalmazásba, de **mindkettő inaktív marad mindaddig, amíg Ön kifejezetten hozzá nem járul** — vagy az első indításkor megjelenő hozzájárulási kérdés, vagy a **Beállítások → Adatvédelem → Diagnosztika** menüpont segítségével. A hozzájárulás megadásáig egyetlen esemény sem kerül elküldésre, és nem töltődik fel összeomlási jelentés sem. A hozzájárulását bármikor visszavonhatja; a visszavonás a következő eseménytől lép hatályba. A hibakeresési buildek soha nem aktiválják a Crashlytics-et.
+**Firebase Analytics és Crashlytics (Opcionális — alapértelmezetten letiltva):** Két Google Firebase SDK be van építve az Alkalmazásba, de **mindkettő inaktív marad mindaddig, amíg Ön kifejezetten hozzá nem járul** — vagy az első indításkor megjelenő hozzájárulási kérdés, vagy a **Beállítások → Diagnosztika** menüpont segítségével. A hozzájárulás megadásáig egyetlen esemény sem kerül elküldésre, és nem töltődik fel összeomlási jelentés sem. A hozzájárulását bármikor visszavonhatja; a visszavonás a következő eseménytől lép hatályba. A hibakeresési buildek soha nem aktiválják a Crashlytics-et.
 
 Aktiválás esetén:
 
-- **A Firebase Analytics** nyolc aggregált eseménynevet naplóz nem-azonosító paraméterekkel: `session_started`, `session_ended`, `find_logged`, `paywall_shown`, `premium_purchased`, `feature_gated`, `share_card_generated`, `preset_added`. Az események tartalma **soha** nem tartalmaz GPS-koordinátákat, címeket, találati neveket, fényképeket, hangfelvételeket, kasszaadatokat vagy más személyazonosításra alkalmas információkat — kizárólag számlálókat, időtartamokat, távolságokat, találati típust (csak a kategóriát) és funkciók azonosítóit. A `find_logged` esemény a típust durva kategóriaként jelenti (`valuable`, `find`, `trash`, `unsorted`, vagy `other` bármely fel nem ismert típus esetén) a konkrét találati típus helyett, így az aggregált irányítópult nem tudja kikövetkeztetni az egyes felhasználók által rögzített értékek megoszlását.
+- **A Firebase Analytics** kilenc aggregált eseménynevet naplóz nem-azonosító paraméterekkel: `session_started`, `session_ended`, `find_logged`, `paywall_shown`, `premium_purchased`, `feature_gated`, `share_card_generated`, `preset_added`, `overlay_saved`. Az események tartalma **soha** nem tartalmaz GPS-koordinátákat, címeket, találati neveket, fényképeket, hangfelvételeket, kasszaadatokat vagy más személyazonosításra alkalmas információkat — kizárólag számlálókat, időtartamokat, távolságokat, találati típust (csak a kategóriát) és funkciók azonosítóit. A `find_logged` esemény a típust durva kategóriaként jelenti (`valuable`, `find`, `trash`, `unsorted`, vagy `other` bármely fel nem ismert típus esetén) a konkrét találati típus helyett, így az aggregált irányítópult nem tudja kikövetkeztetni az egyes felhasználók által rögzített értékek megoszlását.
 - **A Firebase Crashlytics** feltölti az összeomlási stack trace-eket az eszköz modelljével, az operációs rendszer verziójával és az alkalmazás verziójával együtt, hogy segítsen a hibák diagnosztizálásában. Mielőtt bármilyen összeomlás vagy nem-fatális hiba továbbításra kerülne a Crashlytics felé, az Alkalmazás **eltávolítja a koordináta-formájú részstringeket a kivételüzenetből** (pl. `lat=`/`lon=` minták, három vagy több tizedesjeggyel rendelkező előjeles tizedes számok), így a helyi változókban tárolt GPS-pozíciók nem szivároghatnak ki a hibajelentésen keresztül. A stack-keretek (osztály, metódus, sor) megőrződnek a csoportosításhoz; a futásidejű értékek nem. Egy folyamatszintű elkapott-kivétel kezelő ugyanezt a tisztítást alkalmazza az SDK által automatikusan elkapott fatális összeomlásokra is.
 
 Mindkét szolgáltatásra a [Google Adatvédelmi szabályzata](https://policies.google.com/privacy) és a [Firebase adatvédelmi és biztonsági tájékoztatója](https://firebase.google.com/support/privacy) vonatkozik.
@@ -92,7 +93,7 @@ Mindkét szolgáltatásra a [Google Adatvédelmi szabályzata](https://policies.
 ### 3.4 Adatok, amelyeket az Alkalmazás NEM gyűjt
 
 - **Az Alkalmazás** nem gyűjti az Ön nevét, telefonszámát vagy bármely más személyes azonosítóját — kivéve egy e-mail-címet, amelyet Ön opcionálisan ad meg az alkalmazáson belüli visszajelzés beküldésekor (lásd a 3.3. szakaszt)
-- **Az Alkalmazás** nem használ analitikát vagy hibajelentést, hacsak Ön kifejezetten hozzá nem járul (lásd a fenti Firebase szakaszt; alapértelmezetten letiltva, bármikor visszavonható a Beállítások → Adatvédelem → Diagnosztika menüpontban)
+- **Az Alkalmazás** nem használ analitikát vagy hibajelentést, hacsak Ön kifejezetten hozzá nem járul (lásd a fenti Firebase szakaszt; alapértelmezetten letiltva, bármikor visszavonható a Beállítások → Diagnosztika menüpontban)
 - **Az Alkalmazás** nem használ reklámkeretrendszereket vagy reklámazonosítókat
 - **Az Alkalmazás** nem követi a használati mintákat, a munkamenet-gyakoriságot vagy a funkciók használatát
 - **Az Alkalmazás** nem hoz létre felhasználói profilokat vagy viselkedési ujjlenyomatokat
@@ -106,15 +107,15 @@ A Weboldal adatkezelési gyakorlatát külön a 4. szakasz ismerteti.
 A SweepTrack Pro tartalmazza a **Radart**, egy élő csoportos helymeghatározási funkciót, amely a kezdőtérkép RADAR gombjáról érhető el. Ez kikapcsolva marad, hacsak Ön nem **hoz létre csoportot vagy nem csatlakozik hozzá**. Egy csoport létrehozása (házigazdaként) Pro funkció; egy csoporthoz való csatlakozás ingyenes. Amíg Ön egy csoportban van, a következők kerülnek továbbításra a Google **Firebase Realtime Database**-ébe, és válnak valós időben láthatóvá ugyanazon csoport többi tagja számára:
 
 - **Az Ön megjelenített neve** — egy Ön által választott név; nem kell a valódi nevének lennie.
-- **Az Ön pontos helye** — GPS-szélesség és -hosszúság pontossággal és iránnyal, amely frissül, amíg Ön a csoportban van (kb. 30 másodpercenként az ingyenes szinten, gyakrabban előfizetéssel, és néhány másodpercenként egy SOS során).
+- **Az Ön pontos helye** — GPS-szélesség és -hosszúság pontossággal és iránnyal, amely frissül, amíg Ön a csoportban van (kb. 30 másodpercenként, és néhány másodpercenként egy SOS során).
 - **Az Ön állapota** — online, szüneteltetett vagy mozdulatlan, valamint hogy elindított-e **SOS**-t (beleértve az adott pillanatbeli helyét is).
-- **Az Ön eszközének akkumulátorszintje, térképjelölőjének színe és ikonja**, valamint bármely Ön által létrehozott **megosztott útpont, ping vagy bázis-/gyülekezőpont**, mindegyik az Ön megjelenített nevével és koordinátáival ellátva.
+- **Az Ön eszközének akkumulátorszintje, térképjelölőjének színe és ikonja**, valamint bármely Ön által megosztott **pin** (típusa — ásás, találat, találkozási pont vagy veszély — és egy opcionális név), Ön által küldött **gyorsüzenet** (előre megadott kifejezések, például „Úton vagyok") vagy Ön által beállított **bázispont**, mindegyik az Ön megjelenített nevével, a pinek és a bázis esetében pedig azok koordinátáival ellátva.
 
 **Ki láthatja:** kizárólag a csoport tagjai. Bárki, aki rendelkezik a csoport csatlakozási kódjával vagy QR-kódjával, csatlakozhat és láthatja az élő térképet, ezért csak olyan emberekkel ossza meg a kódot, akikkel meg kívánja osztani a helyzetét. A hozzáférést szerveroldali biztonsági szabályok érvényesítik; egy személynek csatlakoznia kell a csoporthoz (ezáltal maga is láthatóvá válva), mielőtt olvashatná a pozíciókat.
 
 **Hitelesítés:** a csoport háttérrendszere a **Firebase Anonymous Authentication**-t használja — egy véletlenszerű azonosítót az Ön alkalmazástelepítéséhez, amely nem kapcsolódik az Ön nevéhez, e-mail-címéhez, telefonszámához vagy Google-fiókjához.
 
-**Meddig őrizzük:** a csoport helymeghatározási adatai átmenetiek. Egy csoport **lejár** (jellemzően kb. 12 óra után; a próbacsoportok hamarabb), ezt követően nem fogad több pozíciót, és nem lehet többé csatlakozni hozzá. Egy csoportból való kilépés azonnal törli az Ön tagsági bejegyzését, és a csoport törlődik, amikor az utolsó tagja kilép. Ha egy csoportot úgy hagynak magára, hogy senki sem lép ki, a lejárat előtt megosztott utolsó pozíciók a lejárt csoportban maradnak tárolva, amíg az törlődik. Nem őrzünk hosszú távú előzményt az Ön mozgásairól a szervereinken, és Ön bármikor kérheti a törlést (18. szakasz).
+**Meddig őrizzük:** a csoport helymeghatározási adatai átmenetiek. Egy csoport a létrehozása után 12 órával **lejár**, ezt követően nem fogad több pozíciót, és nem lehet többé csatlakozni hozzá. Egy csoportból való kilépés azonnal törli az Ön tagsági bejegyzését, és a csoport törlődik, amikor az utolsó tagja kilép. Ha egy csoportot úgy hagynak magára, hogy senki sem lép ki, a lejárat előtt megosztott utolsó pozíciók a lejárt csoportban maradnak tárolva, amíg az törlődik. Nem őrzünk hosszú távú előzményt az Ön mozgásairól a szervereinken, és Ön bármikor kérheti a törlést (18. szakasz).
 
 Az önálló, ingyenes kísérőalkalmazásnak saját, részletesebb tájékoztatója van a [SweepTrack Radar Adatvédelmi szabályzatában](https://sweeptrack.pro/privacy-radar).
 
@@ -130,7 +131,7 @@ Amikor elküldi az e-mail-címét a Weboldalon található jelentkezési űrlapo
 - **Időbélyeg** a regisztrációhoz
 - **IP-cím** (átmeneti) — sebességkorlátozáshoz használjuk; a kérés időtartamán túl nem tároljuk
 
-**Cél:** Értesíteni Önt, amikor a SweepTrack Pro elindul a Google Play-en, és bevezetés előtti frissítéseket küldeni a termékről és a Founder's Lifetime ajánlatról. Nem fogjuk az Ön e-mail-címét más célokra felhasználni, nem osztjuk meg, és nem adjuk el.
+**Cél:** Értesíteni Önt, amikor a SweepTrack Pro elindul a Google Play-en, és alkalmanként frissítéseket küldeni a termékről. Nem fogjuk az Ön e-mail-címét más célokra felhasználni, nem osztjuk meg, és nem adjuk el.
 
 **Jogalap (GDPR):** Hozzájárulás (6. cikk (1) bekezdés a) pont) — megadva az űrlap elküldésekor.
 
@@ -170,7 +171,7 @@ Ugyanazok a GDPR, UK GDPR, ausztrál, kanadai, CCPA, LGPD és NZ Privacy Act jog
 - **GPS-/munkamenet-adatok, találati rekordok, kasszabejegyzések:** Hozzájárulás (6. cikk (1) bekezdés a) pont) — Ön aktívan kezdeményezi ezeket a műveleteket
 - **API-hívások (időjárás, geokódolás, térképcsempék):** Jogos érdek (6. cikk (1) bekezdés f) pont) — szükséges az alapfunkciókhoz
 - **Google Drive biztonsági mentés:** Hozzájárulás (6. cikk (1) bekezdés a) pont) — kifejezetten engedélyezi és hitelesíti
-- **Előfizetés-ellenőrzés:** Szerződés teljesítése (6. cikk (1) bekezdés b) pont) — szükséges a fizetős funkciók biztosításához
+- **A Pro-vásárlás ellenőrzése:** Szerződés teljesítése (6. cikk (1) bekezdés b) pont) — szükséges azon funkciók biztosításához, amelyekért Ön fizetett
 - **Firebase Analytics és Crashlytics (opcionális):** Hozzájárulás (6. cikk (1) bekezdés a) pont) — az első indításkor megjelenő kérdésen vagy a Beállításokon keresztül aktiválva, bármikor visszavonható
 - **Live Group helymegosztás (opcionális):** Hozzájárulás (6. cikk (1) bekezdés a) pont) — Ön aktívan létrehoz egy csoportot vagy csatlakozik hozzá, a megosztás aktív állapota alatt előtérben megjelenő értesítéssel; a hozzájárulás a csoportból való kilépéssel vagy a funkció bezárásával vonható vissza
 - **Alkalmazáson belüli visszajelzés (opcionális):** Hozzájárulás (6. cikk (1) bekezdés a) pont) — csak akkor kerül elküldésre, ha Ön beküldi a visszajelzési űrlapot
@@ -180,7 +181,7 @@ Hozzájárulását bármikor visszavonhatja a vonatkozó tevékenység leállít
 
 ## 6. Hogyan használjuk az adatait
 
-Az Alkalmazás szinte minden adatfeldolgozása **az Ön eszközén helyben** történik. Az Alkalmazás adatait az Alkalmazás funkcióinak biztosításához használjuk: térkép megjelenítése, munkamenet-nyomkövetés, találatok rögzítése, engedélykezelés, időjárási/árapály adatok, exportok, biztonsági mentés és előfizetés-ellenőrzés. Az adatok kizárólag a 3.2. és 3.3. szakaszban leírt, az Ön által kezdeményezett funkciók céljából hagyják el az eszközét (valós idejű API-k, opcionális biztonsági mentés, opcionális diagnosztika, opcionális visszajelzés).
+Az Alkalmazás szinte minden adatfeldolgozása **az Ön eszközén helyben** történik. Az Alkalmazás adatait az Alkalmazás funkcióinak biztosításához használjuk: térkép megjelenítése, munkamenet-nyomkövetés, találatok rögzítése, engedélykezelés, időjárási/árapály adatok, exportok, biztonsági mentés és a Pro-vásárlás ellenőrzése. Az adatok kizárólag a 3.2. és 3.3. szakaszban leírt, az Ön által kezdeményezett funkciók céljából hagyják el az eszközét (valós idejű API-k, opcionális biztonsági mentés, opcionális diagnosztika, opcionális visszajelzés).
 
 A Weboldal adatait (az Ön várólista e-mail-címét) csak a 4. szakaszban leírt indítási és bevezetés előtti kommunikációk küldéséhez használjuk.
 
@@ -251,21 +252,26 @@ Tartózkodási helyétől függetlenül teljes körű ellenőrzéssel rendelkezi
 
 ## 11. Gyermekek adatvédelme
 
-Sem az Alkalmazás, sem a Weboldal nem 18 év alatti gyermekek számára készült. Az Alkalmazás célzott felhasználója egy felnőtt fémkeresőző; számos funkció (engedély-széf, földtulajdonosi megállapodások, digitális aláírások, fizetős előfizetések) a legtöbb joghatóságban felnőtt jogi státuszt igényel. Tudatosan nem gyűjtünk személyes adatokat 18 év alatti gyermekektől. Ha úgy gondolja, hogy egy gyermek használta az Alkalmazást vagy a Weboldalt, törölheti annak adatait az Alkalmazás adatainak törlésével, eltávolításával vagy a várólistáról való leiratkozással.
+Sem az Alkalmazás, sem a Weboldal nem 18 év alatti gyermekek számára készült. Az Alkalmazás célzott felhasználója egy felnőtt fémkeresőző; számos funkció (engedély-széf, földtulajdonosi megállapodások, digitális aláírások, vásárlások) a legtöbb joghatóságban felnőtt jogi státuszt igényel. Tudatosan nem gyűjtünk személyes adatokat 18 év alatti gyermekektől. Ha úgy gondolja, hogy egy gyermek használta az Alkalmazást vagy a Weboldalt, törölheti annak adatait az Alkalmazás adatainak törlésével, eltávolításával vagy a várólistáról való leiratkozással.
 
 ## 12. Engedélyek magyarázata (Alkalmazás)
 
-- **ACCESS_FINE_LOCATION** — GPS a munkamenetek alatti útvonal-nyomkövetéshez
+- **ACCESS_FINE_LOCATION** — GPS a munkamenetek alatti útvonal-nyomkövetéshez, valamint, amíg Ön egy Radar-csoportban van, a pozíciója megosztásához az adott csoporttal
 - **ACCESS_COARSE_LOCATION** — hozzávetőleges helymeghatározás tartalékként, amikor a pontos GPS nem érhető el
-- **FOREGROUND_SERVICE / FOREGROUND_SERVICE_LOCATION** — a GPS-nyomkövetőt előtérben futó szolgáltatásként tartja működésben, hogy a nyomkövetés az aktív munkamenetek alatt kikapcsolt képernyővel is folytatódjon
-- **CAMERA** — fotók készítése a találatok rögzítéséhez
+- **FOREGROUND_SERVICE / FOREGROUND_SERVICE_LOCATION** — a GPS-nyomkövetőt előtérben futó szolgáltatásként tartja működésben, hogy a nyomkövetés (és a Radar-megosztás, amíg Ön egy csoportban van) kikapcsolt képernyővel is folytatódjon
+- **CAMERA** — fotók és videók készítése a találatok rögzítéséhez, valamint egy Radar-csoport QR-kódjának beolvasása
 - **RECORD_AUDIO** — hangjegyzetek rögzítése a találatokhoz
 - **READ/WRITE_CALENDAR** — a kassza engedélyeinek lejárati emlékeztetőit írja az eszköz helyi naptárába. Ha az Android-eszközén engedélyezte a felhőalapú naptárszinkronizálást (például Google Calendar-szinkronizálást), ezek az emlékeztetők a naptár többi részével együtt szinkronizálódnak a fiókjába — ezt a szinkronizálást az Android-beállítások vezérlik, nem pedig az Alkalmazás
-- **INTERNET** — időjárás, geokódolás, árapályok, térképek, előfizetések, opcionális visszajelzés
+- **INTERNET** — időjárás, geokódolás, árapályok, térképek és offline térképletöltések, a Pro-vásárlás, Radar, Google Drive biztonsági mentés, valamint opcionális diagnosztika és visszajelzés
 - **ACCESS_NETWORK_STATE** — az offline állapot észlelése, mielőtt hálózati kéréseket indítana
-- **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS** — megakadályozza, hogy a rendszer leállítsa a GPS-nyomkövetőt a hosszú munkamenetek során
-- **POST_NOTIFICATIONS** — GPS-nyomkövetési értesítés
-- **VIBRATE** — perimeter-őrség határriasztásai
+- **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS** — arra kéri az Androidot, hogy ne állítsa le a GPS-nyomkövetőt a hosszú munkamenetek során, illetve a Radar-megosztást kikapcsolt képernyő mellett. Az Android saját kérdést jelenít meg, amelyet Ön elutasíthat
+- **POST_NOTIFICATIONS** — a GPS-nyomkövetési értesítés és a perimeter-őrség riasztásai
+- **VIBRATE** — perimeter-őrség határriasztásai és az Alkalmazás érintésre adott rezgő visszajelzése
+- **com.android.vending.BILLING** — az egyszeri Pro-vásárlás a Google Play-en keresztül
+- **WAKE_LOCK** — az Alkalmazás által használt könyvtárak deklarálják (Google Play Services, Firebase, az Android háttérfeladat-ütemezője) rövid háttérfeladatok befejezéséhez
+- **USE_BIOMETRIC / USE_FINGERPRINT** — az Alkalmazásban található egyik könyvtár deklarálja; maga az Alkalmazás soha nem kéri az Ön ujjlenyomatát vagy arcát
+- **ACCESS_ADSERVICES_ATTRIBUTION** — a Google Firebase Analytics könyvtára deklarálja; az Alkalmazás nem jelenít meg hirdetéseket, és a hirdetésazonosító-engedély (AD_ID) el van távolítva az Alkalmazásból
+- **Install referrer (BIND_GET_INSTALL_REFERRER_SERVICE)** és **READ_GSERVICES** — az Alkalmazás által használt Google-könyvtárak deklarálják (Firebase, Google Play Services)
 
 Bármely engedélyt bármikor visszavonhatja az Android-beállításokon keresztül.
 
@@ -295,8 +301,7 @@ Frissíthetjük ezt az Adatvédelmi szabályzatot a funkcionalitás vagy az alka
 - [Firebase (Analytics és Crashlytics — csak opt-in)](https://firebase.google.com/support/privacy)
 - [RevenueCat](https://www.revenuecat.com/privacy)
 - [Open-Meteo](https://open-meteo.com/en/terms)
-- [OpenStreetMap](https://wiki.osmfoundation.org/wiki/Privacy_Policy)
-- [OpenTopoMap](https://opentopomap.org/about)
+- [USGS The National Map](https://www.usgs.gov/privacy-policies) (offline térképletöltések az Egyesült Államokban)
 - [Esri/ArcGIS](https://www.esri.com/en-us/privacy/overview)
 - [eHarta / geo-spatial.org](https://www.geo-spatial.org)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/) (történelmi térkép csempeproxy)

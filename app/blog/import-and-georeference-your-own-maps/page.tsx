@@ -5,7 +5,7 @@ const SLUG = "import-and-georeference-your-own-maps";
 const TITLE = "Import and Align Your Own Maps Over Satellite";
 const DESCRIPTION =
   "Pin a scanned old map, plat, or aerial photo onto SweepTrack Pro's live satellite map at true scale, then line it up by hand or with precise control points.";
-const IMAGE = "/screenshots/offline_maps.jpg";
+const IMAGE = "/screenshots/custom-overlay.webp";
 const PUBLISHED = "2026-06-24";
 
 export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });
@@ -40,7 +40,7 @@ export default function Post() {
           <p>Every overlay has its own opacity slider, from 10 percent for a faint reference up to 100 percent when you want to read the map directly. The overlay manager lists everything you have added, where you can rename it, hide and show it, re-open the editor, or delete it. Drop a historical map over the satellite view and fade between the two to see exactly what changed on the ground.</p>
 
           <h2>It stays yours, and it travels with you</h2>
-          <p>Custom overlays are separate from the built-in Old Map layer, so importing your own never disturbs the USGS historical tiles. They are saved with the rest of your data, which means a Google Drive backup carries your aligned maps to a new phone and restores them in place. The free plan holds one custom overlay. Pro removes the limit, and any overlay you saved earlier keeps showing even if a subscription lapses.</p>
+          <p>Custom overlays are separate from the built-in Old Map layer, so importing your own never disturbs the USGS historical tiles. They are saved with the rest of your data, which means a Google Drive backup carries your aligned maps to a new phone and restores them in place. A one-time Pro purchase unlocks unlimited custom overlays. Any overlay you saved earlier keeps showing on the map.</p>
       </BlogPostFrame>
     </>
   );

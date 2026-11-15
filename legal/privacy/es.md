@@ -2,7 +2,7 @@
 
 **SweepTrack Pro** — Aplicación de seguimiento GPS para detección de metales
 
-Fecha de entrada en vigor: 12 de mayo de 2026 · Última actualización: 3 de julio de 2026
+Fecha de entrada en vigor: 12 de mayo de 2026 · Última actualización: 15 de noviembre de 2026
 
 Operado por: Coc Lorand-Adrian P.F.A., operando como "Loriba"
 
@@ -58,17 +58,18 @@ Los siguientes datos son creados por usted y se almacenan **exclusivamente en su
 
 **Puntos de referencia:** Marcadores de mapa colocados por usted — coordenadas, nombre, categoría y notas opcionales.
 
-**Otros datos locales:** Configuraciones de ajustes preestablecidos del detector, preferencias de la aplicación (tema, unidades, idioma, configuración del mapa) e instantáneas meteorológicas asociadas con las sesiones.
+**Otros datos locales:** Ajustes preestablecidos del detector (el detector que eligió, un nombre y sus propias notas), superposiciones de mapas (imágenes de mapas que importa y cómo las alineó), paquetes de mapas sin conexión (teselas de mapa que descargó), preferencias de la aplicación (tema, unidades, idioma, configuración del mapa) e instantáneas meteorológicas asociadas con las sesiones.
 
 ### 3.2 Datos procesados temporalmente (no almacenados)
 
 Los siguientes datos se envían a API de terceros para funcionalidad en tiempo real y **no son almacenados por nosotros ni por estos servicios más allá de la solicitud inmediata**:
 
-- Coordenadas GPS aproximadas enviadas a Open-Meteo para pronósticos meteorológicos y datos de elevación
-- Coordenadas resueltas a nombres de lugares mediante el geocodificador de plataforma de Android (proporcionado por los Servicios de Google Play en la mayoría de los dispositivos) para la geocodificación inversa — utilizado para etiquetar sesiones y hallazgos con un nombre de lugar
-- Identificadores de estaciones de mareas enviados a NOAA para predicciones de mareas (estaciones costeras de EE. UU.)
-- Consultas de búsqueda de ubicación enviadas a Open-Meteo Geocoding para búsqueda de nombres de lugares
-- Solicitudes de teselas del mapa (que revelan el área aproximada del mapa que está visualizando) enviadas al proveedor de teselas del tipo de mapa activo: Esri/ArcGIS (imágenes de satélite y mapas topográficos del USGS), OpenStreetMap y OpenTopoMap (paquetes de mapas sin conexión/descargables) y — para la superposición histórica rumana «Mapa antiguo» — un proxy con caché que operamos en Cloudflare que obtiene las teselas de geo-spatial.org (eHarta). El mapa base predeterminado de Google se cubre en Google Maps SDK en la Sección 3.3
+- Su posición, redondeada a tres decimales (unos 100 m), enviada a Open-Meteo para el pronóstico meteorológico y el índice de condiciones
+- Los puntos de la ruta de una sesión (coordenadas precisas) enviados al servicio de elevación de Open-Meteo, solo cuando abre el perfil de elevación de esa sesión
+- Coordenadas resueltas a nombres de lugares mediante el geocodificador de plataforma de Android (proporcionado por los Servicios de Google Play en la mayoría de los dispositivos) para la geocodificación inversa — el punto medio de la ruta de una sesión o el centro de una medición, utilizado para etiquetarlos con un nombre de lugar
+- Nombres de lugares que escribe en una búsqueda, enviados al mismo geocodificador de plataforma (Google) para encontrarlos en el mapa
+- Identificadores de estaciones de mareas enviados a NOAA para predicciones de mareas (estaciones costeras de EE. UU.); la lista de estaciones se descarga sin ninguna ubicación
+- Solicitudes de teselas del mapa (que revelan el área aproximada del mapa que está visualizando o descargando) enviadas a: USGS The National Map, para los paquetes de mapas sin conexión que descarga en los Estados Unidos; Esri/ArcGIS, para la capa de mapa topográfico histórico de EE. UU. y para la imagen de satélite de una carta de permiso que genere; y — para la superposición histórica rumana «Mapa antiguo» — un proxy con caché que operamos en Cloudflare que obtiene las teselas de geo-spatial.org (eHarta). Los paquetes de mapas sin conexión descargados se almacenan en su dispositivo. El mapa base predeterminado de Google se cubre en Google Maps SDK en la Sección 3.3
 
 ### 3.3 Datos procesados por servicios de terceros
 
@@ -76,13 +77,13 @@ Los siguientes datos se envían a API de terceros para funcionalidad en tiempo r
 
 **Google Sign-In y Google Drive (Opcional):** Si activa la copia de seguridad en Google Drive, la dirección de correo electrónico de su cuenta de Google se almacena localmente para identificar la cuenta autenticada. Los datos de respaldo se cargan en su propia cuenta de Google Drive. No tenemos acceso a su Google Drive.
 
-**RevenueCat (Gestión de Suscripciones):** Se utiliza un identificador de usuario anónimo y generado aleatoriamente para la verificación de suscripciones. No se comparte información personal. Sujeto a la [Política de Privacidad de RevenueCat](https://www.revenuecat.com/privacy).
+**RevenueCat (Compra de Pro):** Se utiliza un identificador de usuario anónimo y generado aleatoriamente para verificar y restaurar su compra única de Pro realizada a través de Google Play. No se comparte información personal. Sujeto a la [Política de Privacidad de RevenueCat](https://www.revenuecat.com/privacy).
 
-**Firebase Analytics y Crashlytics (Opcional — desactivados por defecto):** Dos SDK de Google Firebase están integrados en la Aplicación, pero **ambos permanecen inactivos hasta que usted opte explícitamente** mediante la solicitud de consentimiento en el primer arranque o desde **Ajustes → Privacidad → Diagnósticos**. Hasta que dé su consentimiento, no se envía ningún evento ni se sube ningún informe de fallos. Puede retirar el consentimiento en cualquier momento; la revocación surte efecto en el siguiente evento. Las versiones de depuración nunca activan Crashlytics.
+**Firebase Analytics y Crashlytics (Opcional — desactivados por defecto):** Dos SDK de Google Firebase están integrados en la Aplicación, pero **ambos permanecen inactivos hasta que usted opte explícitamente** mediante la solicitud de consentimiento en el primer arranque o desde **Ajustes → Diagnóstico**. Hasta que dé su consentimiento, no se envía ningún evento ni se sube ningún informe de fallos. Puede retirar el consentimiento en cualquier momento; la revocación surte efecto en el siguiente evento. Las versiones de depuración nunca activan Crashlytics.
 
 Cuando están activados:
 
-- **Firebase Analytics** registra ocho nombres de eventos agregados con parámetros no identificativos: `session_started`, `session_ended`, `find_logged`, `paywall_shown`, `premium_purchased`, `feature_gated`, `share_card_generated`, `preset_added`. El contenido de los eventos **nunca** incluye coordenadas GPS, direcciones, nombres de hallazgos, fotografías, grabaciones de audio, datos de la bóveda ni ninguna otra información de identificación personal — únicamente recuentos, duraciones, distancias, tipo de hallazgo (solo la categoría) e identificadores de funcionalidades. El evento `find_logged` informa el tipo como una categoría general (`valuable`, `find`, `trash`, `unsorted` u `other` para cualquier tipo no reconocido) en lugar del tipo de hallazgo específico, de modo que el panel agregado no pueda inferir la distribución de objetos de valor que registra un usuario individual.
+- **Firebase Analytics** registra nueve nombres de eventos agregados con parámetros no identificativos: `session_started`, `session_ended`, `find_logged`, `paywall_shown`, `premium_purchased`, `feature_gated`, `share_card_generated`, `preset_added`, `overlay_saved`. El contenido de los eventos **nunca** incluye coordenadas GPS, direcciones, nombres de hallazgos, fotografías, grabaciones de audio, datos de la bóveda ni ninguna otra información de identificación personal — únicamente recuentos, duraciones, distancias, tipo de hallazgo (solo la categoría) e identificadores de funcionalidades. El evento `find_logged` informa el tipo como una categoría general (`valuable`, `find`, `trash`, `unsorted` u `other` para cualquier tipo no reconocido) en lugar del tipo de hallazgo específico, de modo que el panel agregado no pueda inferir la distribución de objetos de valor que registra un usuario individual.
 - **Firebase Crashlytics** sube trazas de pila de los fallos junto con el modelo del dispositivo, la versión del sistema operativo y la versión de la aplicación para ayudarnos a diagnosticar errores. Antes de que cualquier fallo o error no fatal se envíe a Crashlytics, la Aplicación **elimina del mensaje de la excepción las subcadenas con forma de coordenadas** (por ejemplo, patrones `lat=`/`lon=`, decimales con signo de tres o más cifras decimales), para que las posiciones GPS retenidas en variables locales no puedan filtrarse a través del informe de errores. Los marcos de pila (clase, método, línea) se conservan para el agrupamiento; los valores en tiempo de ejecución no. Un manejador de excepciones no capturadas a nivel de proceso aplica el mismo filtrado a los fallos fatales capturados automáticamente por el SDK.
 
 Ambos servicios están sujetos a la [Política de Privacidad de Google](https://policies.google.com/privacy) y a las [divulgaciones de privacidad y seguridad de Firebase](https://firebase.google.com/support/privacy).
@@ -92,7 +93,7 @@ Ambos servicios están sujetos a la [Política de Privacidad de Google](https://
 ### 3.4 Datos que la Aplicación NO recopila
 
 - **La Aplicación** no recopila su nombre, número de teléfono ni ningún identificador personal — salvo una dirección de correo electrónico que introduzca de forma opcional al enviar comentarios en la aplicación (véase la Sección 3.3)
-- **La Aplicación** no utiliza análisis ni informes de errores salvo que opte explícitamente (véase la sección de Firebase más arriba; desactivado por defecto y revocable en cualquier momento en Ajustes → Privacidad → Diagnósticos)
+- **La Aplicación** no utiliza análisis ni informes de errores salvo que opte explícitamente (véase la sección de Firebase más arriba; desactivado por defecto y revocable en cualquier momento en Ajustes → Diagnóstico)
 - **La Aplicación** no utiliza marcos publicitarios ni identificadores publicitarios
 - **La Aplicación** no rastrea patrones de uso, frecuencia de sesiones ni uso de funciones
 - **La Aplicación** no crea perfiles de usuario ni huellas digitales de comportamiento
@@ -106,15 +107,15 @@ Las prácticas de datos del Sitio Web se cubren por separado en la Sección 4.
 SweepTrack Pro incluye **Radar**, una función de posicionamiento de grupo en vivo a la que se accede desde el botón RADAR en el mapa principal. Permanece desactivada salvo que usted **cree un grupo o se una a uno**. Crear (alojar) un grupo es una función Pro; unirse a un grupo es gratuito. Mientras se encuentra en un grupo, lo siguiente se transmite a **Firebase Realtime Database** de Google y se hace visible, en tiempo real, a los demás miembros de ese mismo grupo:
 
 - **Su nombre para mostrar** — un nombre que usted elige; no tiene por qué ser su nombre real.
-- **Su ubicación precisa** — latitud y longitud GPS con precisión y rumbo, actualizada mientras se encuentra en el grupo (aproximadamente cada 30 segundos en el nivel gratuito, con mayor frecuencia con una suscripción, y cada pocos segundos durante un SOS).
+- **Su ubicación precisa** — latitud y longitud GPS con precisión y rumbo, actualizada mientras se encuentra en el grupo (aproximadamente cada 30 segundos, y cada pocos segundos durante un SOS).
 - **Su estado** — en línea, en pausa o inmóvil, y si ha activado un **SOS** (incluida su ubicación en ese momento).
-- **El nivel de batería de su dispositivo, el color y el icono de su marcador en el mapa**, y cualquier **punto de referencia, ping o punto base/de reunión compartido** que cree, cada uno etiquetado con su nombre para mostrar y sus coordenadas.
+- **El nivel de batería de su dispositivo, el color y el icono de su marcador en el mapa**, y cualquier **pin** que comparta (su tipo — excavar, hallazgo, punto de encuentro o peligro — y un nombre opcional), **mensaje rápido** que envíe (frases predefinidas como «Voy en camino») o **punto base** que establezca, cada uno etiquetado con su nombre para mostrar y, en el caso de los pines y la base, con sus coordenadas.
 
 **Quién puede verlo:** solo los miembros del grupo. Cualquier persona que tenga el código de acceso o el QR del grupo puede unirse y ver el mapa en vivo, así que comparta un código únicamente con personas con las que tenga la intención de compartir su ubicación. El acceso se aplica mediante reglas de seguridad del lado del servidor; una persona debe unirse al grupo (haciéndose ella misma visible) antes de poder leer las posiciones.
 
 **Autenticación:** el backend del grupo utiliza **Firebase Anonymous Authentication** — un identificador aleatorio para la instalación de su aplicación, no vinculado a su nombre, correo electrónico, número de teléfono ni cuenta de Google.
 
-**Cuánto tiempo se conserva:** los datos de ubicación del grupo son transitorios. Un grupo **caduca** (normalmente después de unas 12 horas; los grupos de prueba antes), tras lo cual deja de aceptar nuevas posiciones y ya no se puede unir a él. Al abandonar un grupo, su entrada de miembro se elimina de inmediato, y el grupo se elimina cuando su último miembro lo abandona. Si un grupo se abandona sin que nadie lo deje, las últimas posiciones compartidas antes de la caducidad permanecen almacenadas en el grupo caducado hasta que este se elimina. No conservamos un historial a largo plazo de sus movimientos en nuestros servidores, y usted puede solicitar la eliminación en cualquier momento (Sección 18).
+**Cuánto tiempo se conserva:** los datos de ubicación del grupo son transitorios. Un grupo **caduca** 12 horas después de su creación, tras lo cual deja de aceptar nuevas posiciones y ya no se puede unir a él. Al abandonar un grupo, su entrada de miembro se elimina de inmediato, y el grupo se elimina cuando su último miembro lo abandona. Si un grupo se abandona sin que nadie lo deje, las últimas posiciones compartidas antes de la caducidad permanecen almacenadas en el grupo caducado hasta que este se elimina. No conservamos un historial a largo plazo de sus movimientos en nuestros servidores, y usted puede solicitar la eliminación en cualquier momento (Sección 18).
 
 La aplicación complementaria gratuita e independiente tiene su propia divulgación, más completa, en la [Política de Privacidad de SweepTrack Radar](https://sweeptrack.pro/privacy-radar).
 
@@ -130,7 +131,7 @@ Cuando envía su correo electrónico a través de cualquier formulario de inscri
 - **Marca de tiempo** del registro
 - **Dirección IP** (transitoria) — utilizada para limitar la tasa de solicitudes; no se almacena más allá de la duración de la solicitud
 
-**Propósito:** Notificarle cuando SweepTrack Pro se lance en Google Play y enviarle actualizaciones previas al lanzamiento sobre el producto y la oferta Founder's Lifetime. No usaremos su correo electrónico con ningún otro propósito, no lo compartiremos y no lo venderemos.
+**Propósito:** Notificarle cuando SweepTrack Pro se lance en Google Play y enviarle actualizaciones ocasionales sobre el producto. No usaremos su correo electrónico con ningún otro propósito, no lo compartiremos y no lo venderemos.
 
 **Base jurídica (GDPR):** Consentimiento (Art. 6(1)(a)) — proporcionado al enviar el formulario.
 
@@ -170,7 +171,7 @@ Los mismos derechos GDPR, UK GDPR, australianos, canadienses, CCPA, LGPD y Priva
 - **Datos GPS/sesión, registros de hallazgos, entradas de bóveda:** Consentimiento (Art. 6(1)(a)) — usted inicia activamente estas acciones
 - **Llamadas a API (clima, geocodificación, teselas del mapa):** Interés legítimo (Art. 6(1)(f)) — necesario para la funcionalidad principal
 - **Copia de seguridad de Google Drive:** Consentimiento (Art. 6(1)(a)) — activa y autentica explícitamente
-- **Verificación de suscripción:** Ejecución de contrato (Art. 6(1)(b)) — necesaria para proporcionar funciones de pago
+- **Verificación de la compra de Pro:** Ejecución de contrato (Art. 6(1)(b)) — necesaria para proporcionar las funciones que ha pagado
 - **Firebase Analytics y Crashlytics (opcional):** Consentimiento (Art. 6(1)(a)) — activado mediante la solicitud del primer arranque o desde Ajustes, revocable en cualquier momento
 - **Uso compartido de ubicación en Grupo en Vivo (opcional):** Consentimiento (Art. 6(1)(a)) — usted crea activamente un grupo o se une a uno, con una notificación en primer plano mostrada mientras el uso compartido está activo; retírelo abandonando el grupo o cerrando la función
 - **Comentarios en la aplicación (opcional):** Consentimiento (Art. 6(1)(a)) — enviados únicamente cuando usted envía el formulario de comentarios
@@ -180,7 +181,7 @@ Puede retirar su consentimiento en cualquier momento deteniendo la actividad rel
 
 ## 6. Cómo utilizamos sus datos
 
-Casi todo el procesamiento de datos de la Aplicación ocurre **localmente en su dispositivo**. Usamos los datos de la Aplicación para proporcionar las funciones de la Aplicación: visualización de mapas, seguimiento de sesiones, registro de hallazgos, gestión de permisos, datos meteorológicos/de mareas, exportaciones, copia de seguridad y verificación de suscripción. Los datos salen de su dispositivo únicamente para las funciones iniciadas por usted que se describen en las Secciones 3.2 y 3.3 (API en tiempo real, copia de seguridad opcional, diagnósticos opcionales y comentarios opcionales).
+Casi todo el procesamiento de datos de la Aplicación ocurre **localmente en su dispositivo**. Usamos los datos de la Aplicación para proporcionar las funciones de la Aplicación: visualización de mapas, seguimiento de sesiones, registro de hallazgos, gestión de permisos, datos meteorológicos/de mareas, exportaciones, copia de seguridad y verificación de la compra de Pro. Los datos salen de su dispositivo únicamente para las funciones iniciadas por usted que se describen en las Secciones 3.2 y 3.3 (API en tiempo real, copia de seguridad opcional, diagnósticos opcionales y comentarios opcionales).
 
 Los datos del Sitio Web (su correo electrónico de la lista de espera) se usan solo para enviar las comunicaciones de lanzamiento y pre-lanzamiento descritas en la Sección 4.
 
@@ -251,21 +252,26 @@ Independientemente de su ubicación, tiene control total sobre sus datos. Donde 
 
 ## 11. Privacidad de los niños
 
-Ni la Aplicación ni el Sitio Web están dirigidos a niños menores de 18 años. El usuario previsto de la Aplicación es un detectorista adulto; muchas funciones (caja fuerte de permisos, acuerdos con propietarios, firmas digitales, suscripciones de pago) requieren el estatus legal de adulto en la mayoría de las jurisdicciones. No recopilamos a sabiendas información personal de niños menores de 18 años. Si cree que un niño ha utilizado la Aplicación o el Sitio Web, puede eliminar sus datos borrando los datos de la Aplicación, desinstalando o cancelando la suscripción a la lista de espera.
+Ni la Aplicación ni el Sitio Web están dirigidos a niños menores de 18 años. El usuario previsto de la Aplicación es un detectorista adulto; muchas funciones (caja fuerte de permisos, acuerdos con propietarios, firmas digitales, compras) requieren el estatus legal de adulto en la mayoría de las jurisdicciones. No recopilamos a sabiendas información personal de niños menores de 18 años. Si cree que un niño ha utilizado la Aplicación o el Sitio Web, puede eliminar sus datos borrando los datos de la Aplicación, desinstalando o cancelando la suscripción a la lista de espera.
 
 ## 12. Permisos explicados (Aplicación)
 
-- **ACCESS_FINE_LOCATION** — GPS para el seguimiento de rutas durante las sesiones
+- **ACCESS_FINE_LOCATION** — GPS para el seguimiento de rutas durante las sesiones y, mientras esté en un grupo de Radar, para compartir su posición con ese grupo
 - **ACCESS_COARSE_LOCATION** — ubicación aproximada como alternativa cuando el GPS preciso no está disponible
-- **FOREGROUND_SERVICE / FOREGROUND_SERVICE_LOCATION** — mantener el rastreador GPS en ejecución como servicio en primer plano para que el seguimiento continúe con la pantalla apagada durante las sesiones activas
-- **CAMERA** — capturar fotos para el registro de hallazgos
+- **FOREGROUND_SERVICE / FOREGROUND_SERVICE_LOCATION** — mantener el rastreador GPS en ejecución como servicio en primer plano para que el seguimiento (y el uso compartido de Radar, mientras esté en un grupo) continúe con la pantalla apagada
+- **CAMERA** — capturar fotos y vídeos para el registro de hallazgos, y escanear el código QR de un grupo de Radar
 - **RECORD_AUDIO** — grabar notas de audio para hallazgos
 - **READ/WRITE_CALENDAR** — escribe recordatorios de caducidad de permisos de la bóveda en el calendario local de su dispositivo. Si tiene activada la sincronización con un calendario en la nube en Android (por ejemplo, sincronización con Google Calendar), esos recordatorios se sincronizarán con su cuenta junto con el resto de su calendario — esa sincronización la controlan los ajustes de Android, no la Aplicación
-- **INTERNET** — clima, geocodificación, mareas, mapas, suscripciones, comentarios opcionales
+- **INTERNET** — clima, geocodificación, mareas, mapas y descargas de mapas sin conexión, la compra de Pro, Radar, copia de seguridad en Google Drive, y diagnósticos y comentarios opcionales
 - **ACCESS_NETWORK_STATE** — detectar el estado sin conexión antes de realizar llamadas de red
-- **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS** — evitar que el sistema detenga el rastreador GPS durante sesiones largas
-- **POST_NOTIFICATIONS** — notificación de seguimiento GPS
-- **VIBRATE** — alertas del límite del protector de perímetro
+- **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS** — pedir a Android que no detenga el rastreador GPS durante sesiones largas, ni el uso compartido de Radar con la pantalla apagada. Android muestra su propio aviso, y usted puede rechazarlo
+- **POST_NOTIFICATIONS** — la notificación de seguimiento GPS y las alertas del protector de perímetro
+- **VIBRATE** — alertas del límite del protector de perímetro y la respuesta táctil de la Aplicación
+- **com.android.vending.BILLING** — la compra única de Pro a través de Google Play
+- **WAKE_LOCK** — declarado por bibliotecas que utiliza la Aplicación (Servicios de Google Play, Firebase, el programador de tareas en segundo plano de Android) para completar tareas breves en segundo plano
+- **USE_BIOMETRIC / USE_FINGERPRINT** — declarados por una biblioteca que incluye la Aplicación; la propia Aplicación nunca le pide su huella dactilar ni su rostro
+- **ACCESS_ADSERVICES_ATTRIBUTION** — declarado por la biblioteca Firebase Analytics de Google; la Aplicación no muestra anuncios, y el permiso del identificador de publicidad (AD_ID) se ha eliminado de la Aplicación
+- **Install referrer (BIND_GET_INSTALL_REFERRER_SERVICE)** y **READ_GSERVICES** — declarados por bibliotecas de Google que utiliza la Aplicación (Firebase, Servicios de Google Play)
 
 Puede revocar cualquier permiso en cualquier momento a través de la Configuración de Android.
 
@@ -295,8 +301,7 @@ Podemos actualizar esta Política de Privacidad para reflejar cambios en la func
 - [Firebase (Analytics y Crashlytics — solo opt-in)](https://firebase.google.com/support/privacy)
 - [RevenueCat](https://www.revenuecat.com/privacy)
 - [Open-Meteo](https://open-meteo.com/en/terms)
-- [OpenStreetMap](https://wiki.osmfoundation.org/wiki/Privacy_Policy)
-- [OpenTopoMap](https://opentopomap.org/about)
+- [USGS The National Map](https://www.usgs.gov/privacy-policies) (descargas de mapas sin conexión en los Estados Unidos)
 - [Esri/ArcGIS](https://www.esri.com/en-us/privacy/overview)
 - [eHarta / geo-spatial.org](https://www.geo-spatial.org)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/) (proxy de teselas de mapa histórico)

@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import homeScreenshot from "@/public/screenshots/home.jpg";
-import HeroTrackDemo from "./HeroTrackDemo";
+import homeScreenshot from "@/public/screenshots/tracking.webp";
 import GooglePlayButton from "./GooglePlayButton";
 import { useI18n } from "@/lib/i18n";
 
@@ -54,7 +53,6 @@ export default function Hero() {
               sizes="(max-width: 640px) 220px, (max-width: 768px) 250px, 310px"
               priority
             />
-            <HeroTrackDemo />
           </div>
         </div>
       </div>

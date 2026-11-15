@@ -4,7 +4,7 @@ import BlogPostFrame from "@/components/BlogPostFrame";
 const SLUG = "share-card";
 const TITLE = "Share Card: A Vertical Summary of Your Session";
 const DESCRIPTION = "Generate a 1080×1920 PNG share card with your session name, path preview, stats, and find breakdown. One tap to share via any app that accepts images.";
-const IMAGE = "/screenshots/stats.jpg";
+const IMAGE = "/screenshots/session-summary.webp";
 const PUBLISHED = "2026-03-30";
 
 export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });

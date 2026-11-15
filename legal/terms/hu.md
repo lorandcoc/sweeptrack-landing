@@ -2,7 +2,7 @@
 
 **SweepTrack Pro** — GPS nyomkövető alkalmazás fémkeresőzéshez
 
-Hatálybalépés napja: 2026. május 12. · Utolsó frissítés: 2026. július 3.
+Hatálybalépés napja: 2026. május 12. · Utolsó frissítés: 2026. november 15.
 
 Üzemeltető: Coc Lorand-Adrian P.F.A., kereskedelmi neve: "Loriba"
 
@@ -25,22 +25,23 @@ A SweepTrack Pro egy GPS-alapú nyomkövető és munkamenet-naplózó alkalmazá
 - Valós idejű GPS nyomkövetés és útvonalrögzítés
 - Munkamenet-naplózás távolság, sebesség, magasság és időtartam mérésekkel
 - Találatok/felfedezések naplózása fotó-, audio- és videomellékletekkel
-- Időjárás-előrejelzés és keresési körülmények pontozása
+- Időjárás-előrejelzések és egy ökölszabályon alapuló körülményindex
 - Árapály-táblázat előrejelzések (amerikai parti állomások a NOAA-n keresztül)
 - Élő csoportos helymeghatározás (Radar): megosztott élő térkép egy Ön által létrehozott vagy csatlakozott keresőcsoporttal
-- Detektor-előbeállítások kezelése több mint 60 fémkereső modellhez
+- Detektor-előbeállítások: válassza ki detektorát 60 modell közül (vagy egy egyedi detektort), nevezze el, és vezesse a saját jegyzeteit
 - Engedélykassza a földtulajdonosi engedélyek és helyszín-hozzáférések kezelésére
 - Perimeter-őrség határriasztásokkal
-- Offline térképletöltések
+- Térkép-átfedések: saját térképképei, az élő térképhez igazítva, valamint történelmi térképrétegek
+- Offline térképletöltések (az Egyesült Államokban, Pro)
 - Google Drive biztonsági mentés és visszaállítás
 - Munkamenet-exportálás (GPX, KML, CSV, JSON) és összehasonlító eszközök
-- Naptár-hőtérkép, statisztikák és eredménykövetés
+- Munkamenet-statisztikák és egy találatsűrűségi hőtérkép
 
 A sweeptrack.pro Weboldal információt szolgáltat a SweepTrack Pro-ról, egy bevezetés előtti várólistát és kiegészítő tartalmat.
 
 ## 3. Jogosultság
 
-Az Alkalmazás vagy a Weboldal használatához legalább 18 évesnek kell lennie. Az Alkalmazás felnőtt fémkeresőzők számára készült; számos funkció (engedély-széf, földtulajdonosi megállapodások, digitális aláírások, fizetős előfizetések) a legtöbb joghatóságban felnőtt jogi státuszt igényel.
+Az Alkalmazás vagy a Weboldal használatához legalább 18 évesnek kell lennie. Az Alkalmazás felnőtt fémkeresőzők számára készült; számos funkció (engedély-széf, földtulajdonosi megállapodások, digitális aláírások, vásárlások) a legtöbb joghatóságban, így Romániában is (OG 43/2000 — a detektorengedélyekről szóló jogszabály), felnőtt jogi státuszt igényel.
 
 Az Alkalmazás vagy a Weboldal használatával kijelenti és garantálja, hogy joghatóságában rendelkezik a kötelező érvényű megállapodás megkötéséhez szükséges jogi képességgel.
 
@@ -56,7 +57,7 @@ Az Alkalmazás nem igényli a fiók létrehozását. Opcionális Google bejelent
 
 Nem tároljuk az Ön Google-fiókjának jelszavát. A hitelesítést teljes mértékben a Google OAuth rendszere kezeli.
 
-## 5. Előfizetés és fizetések
+## 5. Vásárlások és fizetések
 
 ### 5.1 Ingyenes szint
 
@@ -64,27 +65,24 @@ Az Alkalmazás díjmentesen korlátozott funkcionalitást kínál, beleértve:
 
 - Legfeljebb 10 nyomkövető munkamenet havonta
 - Korlátlan találat, mindegyik egy fotóval (a Pro feloldja a mélység-, érték-, súly-, jel- és talajjegyzeteket, valamint az audio-, videó- és többfotós rögzítést)
+- Legfeljebb 5 útpont és 1 engedélykassza-bejegyzés
 - 1 detektor-előbeállítás hely
 - Ingyenes csatlakozás egy Radar élő csoporthoz
 - Hozzáférés az alapvető nyomkövetési és térképezési funkciókhoz
 
-### 5.2 Premium előfizetés
+### 5.2 Egyszeri Pro-vásárlás
 
-A Google Play Store-on keresztül kezelt és a RevenueCat, Inc. által feldolgozott prémium előfizetés feloldja a teljes lelet-rekordot (mélység-, érték-, súly-, jel- és talajjegyzetek, valamint audio-, videó- és többfotós rögzítés), a korlátlan munkameneteket és a korlátlan detektor-előbeállításokat, plusz olyan fejlett funkciókat, mint a történelmi térkép-átfedések, az offline térképek, a perimeter-őrség, a felhő-biztonsági mentés, a saját Radar csoportok üzemeltetése és további eszközök.
+A Google Playen keresztül történő, a RevenueCat, Inc. által kezelt egyszeri Pro-vásárlás élethosszig tartó hozzáférést biztosít az összes Pro-funkcióhoz.
 
-### 5.3 Founder's Lifetime
+### 5.3 Founder jelvény
 
-Egy korlátozott Founder's Lifetime ajánlat elérhető az első 1.000 vásárló számára a Google Play alkalmazáson belüli vásárlási mechanizmusán keresztül, miután az Alkalmazás nyilvánosan elérhetővé válik a Google Play-en. A Founder's Lifetime egy egyszeri fizetés, amely életre szóló hozzáférést biztosít minden Pro funkcióhoz. 1.000 Founder's Lifetime vásárlás befejezése után az ajánlat véglegesen lezárul, és a későbbi felhasználók a §5.2-ben leírt standard előfizetésen keresztül férnek hozzá a Pro funkciókhoz.
-
-A bevezetés előtti várólistára való feliratkozás nem foglal le Founder's Lifetime helyet. A korlátot a vásárlás időpontjában érvényesítjük, „aki előbb jön, azt szolgálják ki" alapon az Alkalmazást telepítő felhasználók között.
+Minden Pro-vásárló megkapja a Founder jelvényt az alkalmazásban.
 
 ### 5.4 Számlázás
 
-- Minden fizetést a Google Play Store-on keresztül dolgozunk fel
-- Az előfizetési árak a vásárlás időpontjában jelennek meg
-- Az előfizetések automatikusan megújulnak, hacsak nem mondják le legalább 24 órával az aktuális időszak vége előtt
-- A Founder's Lifetime egyszeri, nem megújuló vásárlás
-- Előfizetését a Google Play Store beállításain keresztül kezelheti vagy mondhatja le
+- Minden fizetést a Google Play Store dolgoz fel.
+- A helyi pénznemben megadott ár a vásárlás előtt jelenik meg.
+- A Pro egyszeri fizetéssel vásárolható meg élethosszig tartó hozzáféréssel.
 
 ### 5.5 Visszatérítések
 
@@ -116,21 +114,21 @@ A Weboldal adatkezelési gyakorlatát (e-mail-cím gyűjtése a várólistához,
 
 ### 6.3 Harmadik féltől származó API-hívások (Alkalmazás)
 
-Az Alkalmazás hálózati kéréseket küld a következő harmadik féltől származó szolgáltatásokhoz kizárólag funkcionalitási célokra. Semmilyen személyes vagy azonosító adat nem kerül elküldésre, kivéve, ha kifejezetten jelezzük:
+Az Alkalmazás hálózati kéréseket küld a következő harmadik féltől származó szolgáltatásokhoz kizárólag funkcionalitási célokra. Hogy az egyes szolgáltatások mit kapnak, azt mindegyik mellett feltüntetjük:
 
 - **Google Maps SDK** — Térkép megjelenítése
-- **Open-Meteo** — Időjárási adatok és helykeresés (hozzávetőleges koordináták küldve, nincs személyes információ)
+- **Az Android platform geokódolója** (a legtöbb eszközön a Google Play Services biztosítja) — helynevek: annak a munkamenetnek vagy mérésnek a koordinátái, amelyet elnevez, valamint az Ön által keresett helynevek
+- **Open-Meteo** — Időjárási adatok (az Ön kb. 100 m-re kerekített pozíciója), valamint egy munkamenet nyomvonalának pontjai, amikor megnyitja annak magassági profilját
 - **NOAA** — Árapály-előrejelzések, amerikai parti állomások (állomás-azonosító küldve, nincs személyes információ)
+- **Térképcsempe-szolgáltatások** — USGS The National Map (offline térképletöltések az Egyesült Államokban), Esri/ArcGIS (az USA történelmi topográfiai térképe és egy engedélykérő levél műholdképe), valamint egy általunk a Cloudflare-en üzemeltetett proxy a geo-spatial.org (eHarta) román történelmi térképeihez; minden csempekérés felfedi a térkép hozzávetőleges területét
 - **Firebase Realtime Database** (Google) — az Élő csoport háttere, kizárólag amíg Ön Radar csoportot hoz létre vagy csatlakozik ahhoz (lásd §6.2 és Adatvédelmi szabályzat §3.5)
-- **RevenueCat** — Előfizetés-ellenőrzés (anonim alkalmazás-felhasználó azonosító, nincs személyes információ)
-
-A fordított geokódolás (koordináták helynévvé alakítása) az eszközön fut az Android platform geokódolóján keresztül, és nem harmadik féltől származó hálózati hívás.
+- **RevenueCat** — Pro-vásárlás ellenőrzése (anonim alkalmazás-felhasználó azonosító, nincs személyes információ)
 
 ### 6.4 Diagnosztikai telemetria — csak hozzájárulással (Alkalmazás)
 
 Az Alkalmazás **nem** tartalmaz reklámkeretrendszereket vagy viselkedéskövető mechanizmusokat, és nem gyűjti és nem adja el az Alkalmazás használati adatait.
 
-A Firebase Analytics és Firebase Crashlytics SDK-k jelen vannak az Alkalmazásban, de **alapértelmezetten letiltva** vannak. Mindkettő inaktív marad mindaddig, amíg Ön kifejezetten hozzá nem járul az első indításkor megjelenő hozzájárulási kérdés vagy a **Beállítások → Adatvédelem → Diagnosztika** menüpont segítségével. Csak akkor: az Analytics nem-azonosító paraméterekkel egy kis halmaz aggregált eseménynevet (`session_started`, `session_ended`, `find_logged` stb.) jelent; a Crashlytics az összeomlási stack trace-eket az eszköz modelljével, az operációs rendszer verziójával és az alkalmazás verziójával együtt tölti fel. A hibaüzeneteket feltöltés előtt megtisztítjuk a koordináta-formájú részstringektől, így a GPS-pozíciók nem szivároghatnak ki a hibajelentéseken keresztül. A hozzájárulását bármikor visszavonhatja. A hibakeresési buildek soha nem aktiválják a Crashlytics-et. Teljes részletek az Adatvédelmi szabályzat §3.3 pontjában.
+A Firebase Analytics és Firebase Crashlytics SDK-k jelen vannak az Alkalmazásban, de **alapértelmezetten letiltva** vannak. Mindkettő inaktív marad mindaddig, amíg Ön kifejezetten hozzá nem járul az első indításkor megjelenő hozzájárulási kérdés vagy a **Beállítások → Diagnosztika** menüpont segítségével. Csak akkor: az Analytics nem-azonosító paraméterekkel egy kis halmaz aggregált eseménynevet (`session_started`, `session_ended`, `find_logged` stb.) jelent; a Crashlytics az összeomlási stack trace-eket az eszköz modelljével, az operációs rendszer verziójával és az alkalmazás verziójával együtt tölti fel. A hibaüzeneteket feltöltés előtt megtisztítjuk a koordináta-formájú részstringektől, így a GPS-pozíciók nem szivároghatnak ki a hibajelentéseken keresztül. A hozzájárulását bármikor visszavonhatja. A hibakeresési buildek soha nem aktiválják a Crashlytics-et. Teljes részletek az Adatvédelmi szabályzat §3.3 pontjában.
 
 A Weboldal-elemzést (Vercel Analytics, Vercel Speed Insights) a §6.7 ismerteti.
 
@@ -148,7 +146,7 @@ A sweeptrack.pro Weboldal a SweepTrack Pro marketing és információs csatorná
 
 - Egy üdvözlő e-mailt, amely megerősíti a feliratkozását
 - Egy e-mailt, amikor a SweepTrack Pro elindul a Google Play-en
-- Alkalmankénti bevezetés előtti frissítéseket a termékről és a Founder's Lifetime ajánlatról
+- Alkalmankénti frissítéseket a termékről
 
 Az e-maileket az EU-ban (Írország régió) tárolt Supabase Postgres adatbázisban tároljuk, és a Resend, Inc. (EU, Írország) szállítja. Bármikor leiratkozhat „remove" üzenettel bármely e-mailre, vagy az e-mail-kliense által megjelenített List-Unsubscribe link használatával. Az e-mail-címeket addig őrizzük meg, amíg le nem iratkozik, vagy 12 hónappal a nyilvános bevezetés után, amelyik előbb bekövetkezik.
 
@@ -163,7 +161,7 @@ A Weboldal adatkezelésére vonatkozó teljes részletek — beleértve a jogala
 - Használja az Alkalmazást bármilyen illegális tevékenységre, beleértve az engedély nélküli behatolást, az illetéktelen ásatást vagy a kulturális örökség védelmét szolgáló törvények megsértését
 - Visszafejti, dekompilálja vagy szétszereli az Alkalmazást
 - Terjeszti, allicenciába adja vagy kereskedelmi célból kihasználja az Alkalmazást vagy annak tartalmát
-- Megpróbálja megkerülni az előfizetés-ellenőrzést, a prémium funkciók korlátozásait vagy bármilyen biztonsági intézkedést
+- Megpróbálja megkerülni a vásárlás-ellenőrzést, a Pro-funkciók korlátozásait vagy bármilyen biztonsági intézkedést
 - Automatizált rendszereket (botokat, scrapereket) használ az Alkalmazással való interakcióra
 - Beavatkozik vagy megzavarja az Alkalmazás funkcionalitását vagy a kapcsolódó szolgáltatásokat
 
@@ -211,9 +209,9 @@ A nyomvonal-átfedés és a hőtérkép vizualizációi hozzávetőlegesek. A GP
 
 ## 10. Harmadik fél szolgáltatásai és tartalma
 
-Az Alkalmazás a Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, Open-Meteo és NOAA adatait használja. A térképadatokat **soha** nem szabad jogi tulajdonhatárok vagy hozzáférési jogok meghatározására használni.
+Az Alkalmazás a Google Maps, OpenStreetMap, Esri, OpenTopoMap, USGS, geo-spatial.org (eHarta), Open-Meteo és NOAA adatait használja. A térképadatokat **soha** nem szabad jogi tulajdonhatárok vagy hozzáférési jogok meghatározására használni.
 
-**USGS történelmi térkép-átfedés:** A történelmi térképek évtizedekkel vagy évszázadokkal ezelőtti állapotokat ábrázolnak. A bemutatott jellemzők már nem létezhetnek, vagy más ingatlanon helyezkedhetnek el. A történelmi térképek nem tükrözik a jelenlegi határokat, tulajdonjogokat vagy hozzáférési jogokat. Egy történelmi jellemző jelenléte nem hatalmaz fel a keresésre.
+**Történelmi térképrétegek (Régi térkép):** A történelmi térképek évtizedekkel vagy évszázadokkal ezelőtti állapotokat ábrázolnak. A bemutatott jellemzők már nem létezhetnek, vagy más ingatlanon helyezkedhetnek el. A történelmi térképek nem tükrözik a jelenlegi határokat, tulajdonjogokat vagy hozzáférési jogokat. Egy történelmi jellemző jelenléte nem hatalmaz fel a keresésre.
 
 **Az árapály-előrejelzések** nem vehetik figyelembe a viharhullámokat, a szelet vagy a helyi anomáliákat. **Az offline térképek** elavulhatnak. **A detektor-előbeállítások** szervezési eszközök, amelyeket a gyártók nem hagytak jóvá.
 

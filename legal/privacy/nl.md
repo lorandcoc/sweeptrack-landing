@@ -2,7 +2,7 @@
 
 **SweepTrack Pro** — GPS-tracking-applicatie voor metaaldetectie
 
-Ingangsdatum: 12 mei 2026 · Laatst bijgewerkt: 3 juli 2026
+Ingangsdatum: 12 mei 2026 · Laatst bijgewerkt: 15 november 2026
 
 Geëxploiteerd door: Coc Lorand-Adrian P.F.A., handelend onder de naam "Loriba"
 
@@ -58,17 +58,18 @@ De volgende gegevens worden door u aangemaakt en **uitsluitend op uw apparaat** 
 
 **Routepunten (waypoints):** Door de gebruiker geplaatste kaartmarkeringen — coördinaten, naam, categorie en optionele notities.
 
-**Andere lokale gegevens:** Detectorpreset-configuraties, app-voorkeuren (thema, eenheden, taal, kaartinstellingen) en weersmomentopnamen die aan sessies zijn gekoppeld.
+**Andere lokale gegevens:** Detectorpresets (de detector die u hebt gekozen, een naam en uw eigen notities), kaartoverlays (kaartafbeeldingen die u importeert en hoe u ze hebt uitgelijnd), offline kaartpakketten (kaarttegels die u hebt gedownload), app-voorkeuren (thema, eenheden, taal, kaartinstellingen) en weersmomentopnamen die aan sessies zijn gekoppeld.
 
 ### 3.2 Tijdelijk verwerkte gegevens (niet opgeslagen)
 
 De volgende gegevens worden naar API's van derden verzonden voor realtime functionaliteit en **worden door ons of deze diensten niet opgeslagen na het directe verzoek**:
 
-- Geschatte GPS-coördinaten verzonden naar Open-Meteo voor weersvoorspellingen en hoogtegegevens
-- Coördinaten omgezet naar plaatsnamen via de platform-geocoder van Android (op de meeste apparaten geleverd door Google Play Services) voor omgekeerde geocodering — gebruikt om sessies en vondsten van een plaatsnaam te voorzien
-- Identifiers van getijdestations verzonden naar NOAA voor getijvoorspellingen (kuststations in de VS)
-- Locatiezoekopdrachten verzonden naar Open-Meteo Geocoding
-- Aanvragen van kaarttegels (die het globale gebied van de kaart die u bekijkt prijsgeven) verzonden naar de tegelprovider van het actieve kaarttype: Esri/ArcGIS (satellietbeelden en USGS-topografische kaarten), OpenStreetMap en OpenTopoMap (offline/downloadbare kaartpakketten), en — voor de Roemeense historische "Oude kaart"-overlay — een caching-proxy die wij op Cloudflare beheren en die tegels ophaalt van geo-spatial.org (eHarta). De standaard Google-kaartbasis valt onder Google Maps SDK in Sectie 3.3
+- Uw positie, afgerond op drie decimalen (ongeveer 100 m), verzonden naar Open-Meteo voor de weersvoorspelling en de conditie-index
+- De punten van het pad van een sessie (nauwkeurige coördinaten) verzonden naar de hoogtedienst van Open-Meteo, alleen wanneer u het hoogteprofiel van die sessie opent
+- Coördinaten omgezet naar plaatsnamen via de platform-geocoder van Android (op de meeste apparaten geleverd door Google Play Services) voor omgekeerde geocodering — het midden van het pad van een sessie of het middelpunt van een meting, gebruikt om deze van een plaatsnaam te voorzien
+- Plaatsnamen die u in een zoekopdracht typt, verzonden naar dezelfde platform-geocoder (Google) om ze op de kaart te vinden
+- Identifiers van getijdestations verzonden naar NOAA voor getijvoorspellingen (kuststations in de VS); de lijst met stations wordt gedownload zonder enige locatie
+- Aanvragen van kaarttegels (die het globale gebied van de kaart die u bekijkt of downloadt prijsgeven) verzonden naar: USGS The National Map, voor de offline kaartpakketten die u in de Verenigde Staten downloadt; Esri/ArcGIS, voor de historische topografische kaartlaag van de VS en voor de satellietafbeelding op een toestemmingsbrief die u genereert; en — voor de Roemeense historische "Oude kaart"-overlay — een caching-proxy die wij op Cloudflare beheren en die tegels ophaalt van geo-spatial.org (eHarta). Gedownloade offline kaartpakketten worden op uw apparaat opgeslagen. De standaard Google-kaartbasis valt onder Google Maps SDK in Sectie 3.3
 
 ### 3.3 Door derden verwerkte gegevens
 
@@ -76,13 +77,13 @@ De volgende gegevens worden naar API's van derden verzonden voor realtime functi
 
 **Google Sign-In en Google Drive (optioneel):** Als u Google Drive-back-up inschakelt, wordt het e-mailadres van uw Google-account lokaal opgeslagen om het geverifieerde account te identificeren. Back-upgegevens worden geüpload naar uw eigen Google Drive-account. Wij hebben geen toegang tot uw Google Drive.
 
-**RevenueCat (Abonnementsbeheer):** Een anonieme, willekeurig gegenereerde app-gebruikersidentifier wordt gebruikt voor abonnementsverificatie. Er wordt geen persoonlijke informatie gedeeld. Onderworpen aan het [Privacybeleid van RevenueCat](https://www.revenuecat.com/privacy).
+**RevenueCat (Pro-aankoop):** Een anonieme, willekeurig gegenereerde app-gebruikersidentifier wordt gebruikt om uw eenmalige Pro-aankoop via Google Play te verifiëren en te herstellen. Er wordt geen persoonlijke informatie gedeeld. Onderworpen aan het [Privacybeleid van RevenueCat](https://www.revenuecat.com/privacy).
 
-**Firebase Analytics en Crashlytics (Optioneel — standaard uitgeschakeld):** Twee Google Firebase-SDK's zijn in de App geïntegreerd, maar **beide blijven inactief totdat u uitdrukkelijk toestemming geeft** via het toestemmingsverzoek bij de eerste start of in **Instellingen → Privacy → Diagnostiek**. Tot u toestemming geeft, wordt er geen enkele gebeurtenis verzonden en geen enkel crashrapport geüpload. U kunt uw toestemming op elk moment intrekken; de intrekking is van kracht vanaf de volgende gebeurtenis. Debug-builds activeren Crashlytics nooit.
+**Firebase Analytics en Crashlytics (Optioneel — standaard uitgeschakeld):** Twee Google Firebase-SDK's zijn in de App geïntegreerd, maar **beide blijven inactief totdat u uitdrukkelijk toestemming geeft** via het toestemmingsverzoek bij de eerste start of in **Instellingen → Diagnose**. Tot u toestemming geeft, wordt er geen enkele gebeurtenis verzonden en geen enkel crashrapport geüpload. U kunt uw toestemming op elk moment intrekken; de intrekking is van kracht vanaf de volgende gebeurtenis. Debug-builds activeren Crashlytics nooit.
 
 Wanneer ingeschakeld:
 
-- **Firebase Analytics** registreert acht geaggregeerde gebeurtenisnamen met niet-identificerende parameters: `session_started`, `session_ended`, `find_logged`, `paywall_shown`, `premium_purchased`, `feature_gated`, `share_card_generated`, `preset_added`. De inhoud van de gebeurtenissen bevat **nooit** GPS-coördinaten, adressen, vondstnamen, foto's, audio-opnames, kluisgegevens of andere persoonlijk identificeerbare informatie — uitsluitend tellingen, tijdsduren, afstanden, vondsttype (alleen de categorie) en functie-identifiers. De gebeurtenis `find_logged` rapporteert het type als een grove categorie (`valuable`, `find`, `trash`, `unsorted` of `other` voor elk niet-herkend type) in plaats van het specifieke vondsttype, zodat het geaggregeerde dashboard de verdeling van waardevolle vondsten die een individuele gebruiker registreert niet kan afleiden.
+- **Firebase Analytics** registreert negen geaggregeerde gebeurtenisnamen met niet-identificerende parameters: `session_started`, `session_ended`, `find_logged`, `paywall_shown`, `premium_purchased`, `feature_gated`, `share_card_generated`, `preset_added`, `overlay_saved`. De inhoud van de gebeurtenissen bevat **nooit** GPS-coördinaten, adressen, vondstnamen, foto's, audio-opnames, kluisgegevens of andere persoonlijk identificeerbare informatie — uitsluitend tellingen, tijdsduren, afstanden, vondsttype (alleen de categorie) en functie-identifiers. De gebeurtenis `find_logged` rapporteert het type als een grove categorie (`valuable`, `find`, `trash`, `unsorted` of `other` voor elk niet-herkend type) in plaats van het specifieke vondsttype, zodat het geaggregeerde dashboard de verdeling van waardevolle vondsten die een individuele gebruiker registreert niet kan afleiden.
 - **Firebase Crashlytics** uploadt stack traces van crashes samen met het apparaatmodel, de besturingssysteemversie en de app-versie om ons te helpen bugs te diagnosticeren. Voordat een crash of niet-fatale fout naar Crashlytics wordt doorgestuurd, **verwijdert de App uit het uitzonderingsbericht alle subtekenreeksen met coördinaatvorm** (bijvoorbeeld `lat=`/`lon=`-patronen, getekende decimale getallen met drie of meer cijfers achter de komma), zodat GPS-posities die in lokale variabelen zijn opgeslagen niet via de foutrapportage kunnen weglekken. Stackframes (klasse, methode, regel) blijven behouden voor groepering; runtime-waarden niet. Een procesbrede uncaught-exception-handler past dezelfde scrub-bewerking toe op fatale crashes die de SDK automatisch vastlegt.
 
 Beide diensten zijn onderworpen aan het [Privacybeleid van Google](https://policies.google.com/privacy) en de [privacy- en veiligheidsverklaringen van Firebase](https://firebase.google.com/support/privacy).
@@ -92,7 +93,7 @@ Beide diensten zijn onderworpen aan het [Privacybeleid van Google](https://polic
 ### 3.4 Gegevens die de App NIET verzamelt
 
 - **De App** verzamelt niet uw naam, telefoonnummer of andere persoonlijke identifiers — behalve een e-mailadres dat u optioneel invoert bij het indienen van in-app feedback (zie Sectie 3.3)
-- **De App** gebruikt geen analytics of crashrapportage tenzij u uitdrukkelijk opt-in geeft (zie de Firebase-sectie hierboven; standaard uitgeschakeld en op elk moment intrekbaar in Instellingen → Privacy → Diagnostiek)
+- **De App** gebruikt geen analytics of crashrapportage tenzij u uitdrukkelijk opt-in geeft (zie de Firebase-sectie hierboven; standaard uitgeschakeld en op elk moment intrekbaar in Instellingen → Diagnose)
 - **De App** gebruikt geen advertentieframeworks of reclame-identifiers
 - **De App** volgt geen gebruikspatronen, sessiefrequentie of functiegebruik
 - **De App** maakt geen gebruikersprofielen of gedragsvingerafdrukken
@@ -106,15 +107,15 @@ De gegevenspraktijken van de Website worden apart behandeld in Sectie 4.
 SweepTrack Pro bevat **Radar**, een functie voor live groepspositionering die bereikbaar is via de RADAR-knop op de startkaart. Deze blijft uitgeschakeld tenzij u **een groep aanmaakt of aan een groep deelneemt**. Het aanmaken (hosten) van een groep is een Pro-functie; deelnemen aan een groep is gratis. Terwijl u in een groep zit, wordt het volgende verzonden naar de **Firebase Realtime Database** van Google en in realtime zichtbaar gemaakt voor de andere leden van diezelfde groep:
 
 - **Uw weergavenaam** — een naam die u kiest; deze hoeft niet uw echte naam te zijn.
-- **Uw nauwkeurige locatie** — GPS-breedtegraad en -lengtegraad met nauwkeurigheid en koers, bijgewerkt terwijl u in de groep zit (ongeveer elke 30 seconden op het gratis niveau, vaker met een abonnement, en om de paar seconden tijdens een SOS).
+- **Uw nauwkeurige locatie** — GPS-breedtegraad en -lengtegraad met nauwkeurigheid en koers, bijgewerkt terwijl u in de groep zit (ongeveer elke 30 seconden, en om de paar seconden tijdens een SOS).
 - **Uw status** — online, gepauzeerd of stationair, en of u een **SOS** heeft geactiveerd (inclusief uw locatie op dat moment).
-- **Het batterijniveau van uw apparaat, de kleur en het pictogram van uw kaartmarkering**, en alle **gedeelde routepunten, pings of basis-/verzamelpunten** die u aanmaakt, elk voorzien van uw weergavenaam en coördinaten.
+- **Het batterijniveau van uw apparaat, de kleur en het pictogram van uw kaartmarkering**, en alle **pins** die u deelt (hun type — graven, vondst, trefpunt of gevaar — en een optionele naam), **snelberichten** die u verstuurt (vooraf ingestelde zinnen zoals "Ik kom eraan") of het **basispunt** dat u instelt, elk voorzien van uw weergavenaam en, voor pins en de basis, hun coördinaten.
 
 **Wie het kan zien:** uitsluitend leden van de groep. Iedereen met de toetredingscode of QR van de groep kan deelnemen en de live kaart bekijken, dus deel een code alleen met mensen met wie u uw locatie wilt delen. De toegang wordt afgedwongen door beveiligingsregels aan de serverzijde; iemand moet aan de groep deelnemen (waardoor die zelf zichtbaar wordt) voordat die posities kan lezen.
 
 **Authenticatie:** de backend van de groep gebruikt **Firebase Anonymous Authentication** — een willekeurige identifier voor uw app-installatie, niet gekoppeld aan uw naam, e-mailadres, telefoonnummer of Google-account.
 
-**Hoe lang het wordt bewaard:** groepslocatiegegevens zijn kortstondig. Een groep **verloopt** (doorgaans na ongeveer 12 uur; proefgroepen eerder), waarna deze geen nieuwe posities meer accepteert en er niet meer aan kan worden deelgenomen. Het verlaten van een groep verwijdert uw lidmaatschapsvermelding onmiddellijk, en de groep wordt verwijderd wanneer het laatste lid vertrekt. Als een groep wordt verlaten zonder dat iemand vertrekt, blijven de laatste posities die vóór het verlopen zijn gedeeld opgeslagen in de verlopen groep totdat deze wordt verwijderd. Wij bewaren geen langdurige geschiedenis van uw bewegingen op onze servers, en u kunt op elk moment om verwijdering verzoeken (Sectie 18).
+**Hoe lang het wordt bewaard:** groepslocatiegegevens zijn kortstondig. Een groep **verloopt** 12 uur nadat deze is aangemaakt, waarna deze geen nieuwe posities meer accepteert en er niet meer aan kan worden deelgenomen. Het verlaten van een groep verwijdert uw lidmaatschapsvermelding onmiddellijk, en de groep wordt verwijderd wanneer het laatste lid vertrekt. Als een groep wordt verlaten zonder dat iemand vertrekt, blijven de laatste posities die vóór het verlopen zijn gedeeld opgeslagen in de verlopen groep totdat deze wordt verwijderd. Wij bewaren geen langdurige geschiedenis van uw bewegingen op onze servers, en u kunt op elk moment om verwijdering verzoeken (Sectie 18).
 
 De op zichzelf staande gratis begeleidende app heeft zijn eigen, uitgebreidere toelichting in het [Privacybeleid van SweepTrack Radar](https://sweeptrack.pro/privacy-radar).
 
@@ -130,7 +131,7 @@ Wanneer u uw e-mailadres indient via een aanmeldingsformulier op de Website, ver
 - **Tijdstempel** van de inschrijving
 - **IP-adres** (tijdelijk) — gebruikt voor snelheidsbeperking; niet opgeslagen na de duur van het verzoek
 
-**Doel:** U op de hoogte stellen wanneer SweepTrack Pro op Google Play wordt gelanceerd en u pre-launch-updates sturen over het product en de Founder's Lifetime-aanbieding. Wij zullen uw e-mailadres niet voor andere doeleinden gebruiken, niet delen en niet verkopen.
+**Doel:** U op de hoogte stellen wanneer SweepTrack Pro op Google Play wordt gelanceerd en u af en toe updates sturen over het product. Wij zullen uw e-mailadres niet voor andere doeleinden gebruiken, niet delen en niet verkopen.
 
 **Rechtsgrondslag (GDPR):** Toestemming (Art. 6(1)(a)) — verstrekt wanneer u het formulier indient.
 
@@ -170,7 +171,7 @@ Dezelfde GDPR, UK GDPR, Australische, Canadese, CCPA, LGPD en NZ Privacy Act-rec
 - **GPS-/sessiegegevens, vondstregistraties, kluisitems:** Toestemming (Art. 6(1)(a)) — u initieert deze acties actief
 - **API-oproepen (weer, geocodering, kaarttegels):** Gerechtvaardigd belang (Art. 6(1)(f)) — noodzakelijk voor kernfunctionaliteit
 - **Google Drive-back-up:** Toestemming (Art. 6(1)(a)) — u activeert en authenticeert expliciet
-- **Abonnementsverificatie:** Uitvoering van overeenkomst (Art. 6(1)(b)) — noodzakelijk om betaalde functies te bieden
+- **Verificatie van de Pro-aankoop:** Uitvoering van overeenkomst (Art. 6(1)(b)) — noodzakelijk om de functies te bieden waarvoor u hebt betaald
 - **Firebase Analytics en Crashlytics (optioneel):** Toestemming (Art. 6(1)(a)) — geactiveerd via het verzoek bij de eerste start of in de Instellingen, op elk moment intrekbaar
 - **Delen van live groepslocatie (optioneel):** Toestemming (Art. 6(1)(a)) — u maakt actief een groep aan of neemt er actief aan deel, waarbij een voorgrondmelding wordt getoond terwijl het delen actief is; intrekken door de groep te verlaten of de functie te sluiten
 - **In-app feedback (optioneel):** Toestemming (Art. 6(1)(a)) — uitsluitend verzonden wanneer u het feedbackformulier indient
@@ -180,7 +181,7 @@ U kunt uw toestemming op elk moment intrekken door de relevante activiteit te st
 
 ## 6. Hoe wij uw gegevens gebruiken
 
-Vrijwel alle gegevensverwerking van de App vindt **lokaal op uw apparaat** plaats. Wij gebruiken App-gegevens om de functies van de App te bieden: kaartweergave, sessietracking, vondstregistratie, toestemmingenbeheer, weer-/getijgegevens, exports, back-up en abonnementsverificatie. Gegevens verlaten uw apparaat uitsluitend voor de door de gebruiker geïnitieerde functies in Secties 3.2 en 3.3 (realtime API's, optionele back-up, optionele diagnostiek, optionele feedback).
+Vrijwel alle gegevensverwerking van de App vindt **lokaal op uw apparaat** plaats. Wij gebruiken App-gegevens om de functies van de App te bieden: kaartweergave, sessietracking, vondstregistratie, toestemmingenbeheer, weer-/getijgegevens, exports, back-up en verificatie van de Pro-aankoop. Gegevens verlaten uw apparaat uitsluitend voor de door de gebruiker geïnitieerde functies in Secties 3.2 en 3.3 (realtime API's, optionele back-up, optionele diagnostiek, optionele feedback).
 
 Website-gegevens (uw wachtlijst-e-mail) worden alleen gebruikt om de lancerings- en pre-launch-communicatie te verzenden die in Sectie 4 wordt beschreven.
 
@@ -251,21 +252,26 @@ Ongeacht uw locatie heeft u volledige controle over uw gegevens. Waar de lokale 
 
 ## 11. Privacy van kinderen
 
-Noch de App noch de Website is gericht op kinderen onder de 18 jaar. De beoogde gebruiker van de App is een volwassen detectorist; veel functies (vergunningen-kluis, overeenkomsten met grondeigenaren, digitale handtekeningen, betaalde abonnementen) vereisen in de meeste rechtsgebieden de wettelijke volwassen status. Wij verzamelen niet willens en wetens persoonlijke informatie van kinderen onder de 18 jaar. Als u denkt dat een kind de App of Website heeft gebruikt, kunt u hun gegevens verwijderen door App-gegevens te wissen, te deïnstalleren of zich uit te schrijven van de wachtlijst.
+Noch de App noch de Website is gericht op kinderen onder de 18 jaar. De beoogde gebruiker van de App is een volwassen detectorist; veel functies (vergunningen-kluis, overeenkomsten met grondeigenaren, digitale handtekeningen, aankopen) vereisen in de meeste rechtsgebieden de wettelijke volwassen status. Wij verzamelen niet willens en wetens persoonlijke informatie van kinderen onder de 18 jaar. Als u denkt dat een kind de App of Website heeft gebruikt, kunt u hun gegevens verwijderen door App-gegevens te wissen, te deïnstalleren of zich uit te schrijven van de wachtlijst.
 
 ## 12. Toestemmingen uitgelegd (App)
 
-- **ACCESS_FINE_LOCATION** — GPS voor padtracking tijdens sessies
+- **ACCESS_FINE_LOCATION** — GPS voor padtracking tijdens sessies en, terwijl u in een Radar-groep zit, voor het delen van uw positie met die groep
 - **ACCESS_COARSE_LOCATION** — benaderende locatie als fallback wanneer nauwkeurige GPS niet beschikbaar is
-- **FOREGROUND_SERVICE / FOREGROUND_SERVICE_LOCATION** — houden de GPS-tracker als voorgrondservice actief zodat tracking doorloopt met het scherm uit tijdens actieve sessies
-- **CAMERA** — foto's vastleggen voor vondstregistratie
+- **FOREGROUND_SERVICE / FOREGROUND_SERVICE_LOCATION** — houden de GPS-tracker als voorgrondservice actief zodat tracking (en het delen via Radar, terwijl u in een groep zit) doorloopt met het scherm uit
+- **CAMERA** — foto's en video's vastleggen voor vondstregistratie, en de QR-code van een Radar-groep scannen
 - **RECORD_AUDIO** — audio-notities opnemen voor vondsten
 - **READ/WRITE_CALENDAR** — schrijft herinneringen voor de vergunningenvervaldatum van de kluis naar de lokale agenda van uw apparaat. Als u in Android synchronisatie met een cloudagenda hebt ingeschakeld (bijvoorbeeld Google Calendar-synchronisatie), worden deze herinneringen samen met de rest van uw agenda gesynchroniseerd met uw account — die synchronisatie wordt geregeld door uw Android-instellingen, niet door de App
-- **INTERNET** — weer, geocodering, getijden, kaarten, abonnementen, optionele feedback
+- **INTERNET** — weer, geocodering, getijden, kaarten en offline kaartdownloads, de Pro-aankoop, Radar, Google Drive-back-up, en optionele diagnostiek en feedback
 - **ACCESS_NETWORK_STATE** — offline-status detecteren voordat netwerkoproepen worden gedaan
-- **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS** — voorkomen dat het systeem de GPS-tracker beëindigt tijdens lange sessies
-- **POST_NOTIFICATIONS** — GPS-trackingmelding
-- **VIBRATE** — grenswaarschuwingen van de perimeterbewaking
+- **REQUEST_IGNORE_BATTERY_OPTIMIZATIONS** — Android vragen de GPS-tracker tijdens lange sessies, of het delen via Radar terwijl het scherm uit is, niet te stoppen. Android toont hiervoor een eigen melding, en u kunt weigeren
+- **POST_NOTIFICATIONS** — de GPS-trackingmelding en waarschuwingen van de perimeterbewaking
+- **VIBRATE** — grenswaarschuwingen van de perimeterbewaking en de aanraakfeedback van de App
+- **com.android.vending.BILLING** — de eenmalige Pro-aankoop via Google Play
+- **WAKE_LOCK** — gedeclareerd door bibliotheken die de App gebruikt (Google Play Services, Firebase, de achtergrondtaakplanner van Android) om korte achtergrondtaken af te ronden
+- **USE_BIOMETRIC / USE_FINGERPRINT** — gedeclareerd door een bibliotheek die de App bevat; de App zelf vraagt nooit om uw vingerafdruk of gezicht
+- **ACCESS_ADSERVICES_ATTRIBUTION** — gedeclareerd door de Firebase Analytics-bibliotheek van Google; de App toont geen advertenties, en de machtiging voor de advertentie-ID (AD_ID) is uit de App verwijderd
+- **Install referrer (BIND_GET_INSTALL_REFERRER_SERVICE)** en **READ_GSERVICES** — gedeclareerd door Google-bibliotheken die de App gebruikt (Firebase, Google Play Services)
 
 U kunt elke toestemming op elk moment intrekken via de Android-instellingen.
 
@@ -295,8 +301,7 @@ Wij kunnen dit Privacybeleid bijwerken om wijzigingen in functionaliteit of toep
 - [Firebase (Analytics en Crashlytics — alleen opt-in)](https://firebase.google.com/support/privacy)
 - [RevenueCat](https://www.revenuecat.com/privacy)
 - [Open-Meteo](https://open-meteo.com/en/terms)
-- [OpenStreetMap](https://wiki.osmfoundation.org/wiki/Privacy_Policy)
-- [OpenTopoMap](https://opentopomap.org/about)
+- [USGS The National Map](https://www.usgs.gov/privacy-policies) (offline kaartdownloads in de Verenigde Staten)
 - [Esri/ArcGIS](https://www.esri.com/en-us/privacy/overview)
 - [eHarta / geo-spatial.org](https://www.geo-spatial.org)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/) (proxy voor historische-kaarttegels)

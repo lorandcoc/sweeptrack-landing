@@ -5,7 +5,7 @@ const SLUG = "detecting-as-a-group-with-radar";
 const TITLE = "Detecting as a Group: Live Positions with Radar";
 const DESCRIPTION =
   "Radar puts your whole detecting group on one live map inside SweepTrack Pro, with distance to every member, shared waypoints, an SOS, and a shared base point.";
-const IMAGE = "/screenshots/radar.jpg";
+const IMAGE = "/screenshots/radar.webp";
 const PUBLISHED = "2026-06-24";
 
 export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });

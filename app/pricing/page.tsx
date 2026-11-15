@@ -11,7 +11,7 @@ import Badge from "@/components/Badge";
 const URL = "https://sweeptrack.pro/pricing";
 const TITLE = "Pricing: Free vs Pro | SweepTrack Pro Metal Detecting App";
 const DESCRIPTION =
-  "SweepTrack Pro is free to start. Pro unlocks unlimited sessions, the full find record, Finds Intelligence, map overlays, offline maps, Radar hosting, and every export format. A limited Founder's Lifetime is available too. Android.";
+  "SweepTrack Pro is free to start. Pro unlocks unlimited sessions, the full find record, Finds Intelligence, map overlays, offline maps, Radar hosting, and every export format. Pro is a $39.99 one-time purchase for lifetime access. Android.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -41,8 +41,9 @@ export default function PricingPage() {
       <main style={accentStyle("green")}>
         <PageHero badges={<Badge tone="free">Tracking is free</Badge>} title="What SweepTrack Pro costs">
           <p>
-            Tracking is free for good. Pro unlocks the map layers, the full find record, the forecast, and backups, and
-            there is a one-time Founder&apos;s Lifetime option for the first 1,000 buyers.
+            Tracking is free for good. Pro is a one-time purchase for lifetime access to the map layers,
+            the full find record, the forecast, backups, and every other Pro feature. The price in your
+            local currency is shown in Google Play.
           </p>
         </PageHero>
         <PricingTable heading={false} />

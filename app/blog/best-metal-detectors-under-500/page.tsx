@@ -5,7 +5,7 @@ import BlogPostFrame from "@/components/BlogPostFrame";
 const SLUG = "best-metal-detectors-under-500";
 const TITLE = "Best Metal Detectors Under $500 in 2026: 9 Picks Compared";
 const DESCRIPTION = "Nine metal detectors under $500 compared on price, frequency and waterproofing, with current US prices and the best pick for parks, beaches and farm fields.";
-const IMAGE = "/screenshots/history.jpg";
+const IMAGE = "/screenshots/history.webp";
 const PUBLISHED = "2026-01-17";
 const UPDATED = "2026-09-29";
 

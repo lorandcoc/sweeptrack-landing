@@ -4,7 +4,7 @@ import BlogPostFrame from "@/components/BlogPostFrame";
 const SLUG = "logging-finds-photo-video-audio";
 const TITLE = "Logging Finds with Photos, Videos, and Audio Notes";
 const DESCRIPTION = "Log metal detecting finds with GPS location, type, depth, value, weight, notes, photos, videos, and audio in SweepTrack Pro, with a one-tap Quick Drop to classify later.";
-const IMAGE = "/screenshots/stats.jpg";
+const IMAGE = "/screenshots/find-detail.webp";
 const PUBLISHED = "2026-03-03";
 
 export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });

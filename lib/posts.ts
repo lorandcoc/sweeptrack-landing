@@ -50,7 +50,7 @@ export const POSTS: readonly PostMeta[] = [
   { slug: "detecting-forecast-guide", title: "Detecting Forecast: Plan Every Session by the Numbers", publishedDate: "2026-02-13", category: "tutorials" },
   { slug: "setting-up-perimeter-guard", title: "Setting Up Perimeter Guard: Stay Within Your Permitted Zone", publishedDate: "2026-03-27", category: "tutorials" },
   { slug: "using-the-permission-vault", title: "Using the Permission Vault to Manage Landowner Permissions", publishedDate: "2026-04-08", category: "tutorials" },
-  { slug: "downloading-offline-maps", title: "Downloading Offline Maps for Metal Detecting Without Cell Service", publishedDate: "2026-02-16", category: "tutorials" },
+  { slug: "downloading-offline-maps", title: "Downloading Offline Maps for Metal Detecting Without Cell Service", publishedDate: "2026-02-16", updatedDate: "2026-11-15", category: "tutorials" },
   { slug: "using-track-overlay", title: "Using Track Overlay to See Where You Already Walked", publishedDate: "2026-04-11", category: "tutorials" },
   { slug: "cloud-backup-google-drive", title: "Cloud Backup: Never Lose Your Detecting Data", publishedDate: "2026-02-07", category: "tutorials" },
   { slug: "night-vision-mode", title: "Night Vision Mode for Dawn and Dusk Detecting", publishedDate: "2026-03-21", category: "tutorials" },

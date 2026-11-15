@@ -4,7 +4,7 @@ import BlogPostFrame from "@/components/BlogPostFrame";
 const SLUG = "understanding-session-statistics";
 const TITLE = "Understanding Your Session Statistics";
 const DESCRIPTION = "Read your metal detecting statistics: weekly, monthly, or yearly totals; sessions, finds per session, active days, treasure rate, top locations, top sessions, and weather insights.";
-const IMAGE = "/screenshots/stats.jpg";
+const IMAGE = "/screenshots/stats.webp";
 const PUBLISHED = "2026-04-02";
 
 export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });

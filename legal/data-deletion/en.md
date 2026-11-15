@@ -4,7 +4,7 @@
 **Operated by:** Coc Lorand-Adrian P.F.A., trading as "Loriba"
 **Contact:** [support@sweeptrack.pro](mailto:support@sweeptrack.pro)
 
-Last updated: July 3, 2026
+Last updated: November 15, 2026
 
 ---
 
@@ -35,15 +35,15 @@ If you enabled Google Drive backup, encrypted or unencrypted ZIP archives of you
 
 ### 2.2 Firebase Analytics + Crashlytics (only if you opted in)
 
-Both SDKs are off by default. They only collect data after you explicitly opt in at first run or in Settings → Privacy → Diagnostics.
+Both SDKs are off by default. They only collect data after you explicitly opt in at first run or in Settings → Diagnostics.
 
 - **Analytics events** logged by your install are aggregate and non-identifying (see the Privacy Policy §3.3). Once collected they cannot be individually targeted for deletion because there is no personal identifier to query against. **They auto-delete from Google's systems after Firebase's standard retention period.**
 - **Crashlytics reports** include device model, OS version, app version, and coordinate-scrubbed stack traces. Email us at the address below to request deletion of crash reports associated with your install.
-- **To opt out going forward**, open the App → Settings → Privacy → Diagnostics → turn off the toggle. No new events or crashes will be sent.
+- **To opt out going forward**, open the App → Settings → Diagnostics → turn off the toggle. No new events or crashes will be sent.
 
-### 2.3 RevenueCat subscription data (only if you purchased)
+### 2.3 RevenueCat purchase data (only if you purchased)
 
-If you bought a subscription or the Founder's Lifetime, RevenueCat holds an anonymous app user ID (a random identifier like `$RCAnonymousID:...`) tied to your purchase. Google Play also holds purchase receipts under its own retention policy.
+If you purchased Pro, RevenueCat holds an anonymous app user ID (a random identifier like `$RCAnonymousID:...`) tied to your purchase. Google Play also holds purchase receipts under its own retention policy.
 
 - Email us at the address below to request deletion of the RevenueCat record. Because that ID is anonymous and is **not** displayed anywhere in the App, include your **Google Play order number** (e.g. `GPA.XXXX-XXXX-XXXX-XXXXX`, found in your Play Store purchase-confirmation email) so we can locate the right record. **Note:** purchase receipts held by Google Play cannot be deleted by us — Google's standard retention applies to those for tax, refund-eligibility, and fraud-prevention reasons.
 
@@ -91,7 +91,7 @@ If you signed up for the SweepTrack Pro waitlist on this website by entering you
 
 ## 6. Verification
 
-If a deletion request is ambiguous (e.g. multiple installs, multiple Google accounts), we may ask you to confirm by replying from the email address tied to the data. For a subscription or purchase deletion, the Google Play order number from your Play Store purchase-confirmation email lets us locate the matching RevenueCat record. We will not require any document or credential beyond what is necessary to confirm the request.
+If a deletion request is ambiguous (e.g. multiple installs, multiple Google accounts), we may ask you to confirm by replying from the email address tied to the data. For a purchase deletion, the Google Play order number from your Play Store purchase-confirmation email lets us locate the matching RevenueCat record. We will not require any document or credential beyond what is necessary to confirm the request.
 
 ## 7. Related documents
 
