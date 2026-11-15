@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: homeLanguages },
     })),
     { url: `${BASE}/radar`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/whats-new`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/overlays`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/clubs`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/coverage`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 },
