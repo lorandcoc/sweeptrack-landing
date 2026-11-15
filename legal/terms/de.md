@@ -121,8 +121,8 @@ Die App stellt Netzwerkanforderungen an die folgenden Drittanbieterdienste nur z
 - **Open-Meteo** — Wetterdaten (Ihre Position, auf etwa 100 m gerundet) und, wenn Sie das Höhenprofil einer Sitzung öffnen, die Punkte ihres Tracks
 - **NOAA** — Gezeitenvorhersagen, US-Küstenstationen (Stations-ID gesendet, keine persönlichen Informationen)
 - **Kartenkacheldienste** — USGS The National Map (Offline-Karten-Downloads in den USA), Esri/ArcGIS (die historische topografische Karte der USA und das Satellitenbild in einem Genehmigungsschreiben) sowie ein von uns auf Cloudflare betriebener Proxy für rumänische historische Karten von geo-spatial.org (eHarta); jede Kachelanfrage verrät den ungefähren Bereich der Karte
-- **Firebase Realtime Database** (Google) — das Live-Gruppen-Backend, nur während Sie eine Radar-Gruppe erstellen oder ihr beitreten (siehe §6.2 und Datenschutzerklärung §3.5)
-- **RevenueCat** — Pro-Kaufverifizierung (anonyme App-Benutzer-ID, keine persönlichen Informationen)
+- **Firebase Realtime Database** (Google) — das Live-Gruppen-Backend, während Sie eine Radar-Gruppe erstellen oder ihr beitreten (siehe §6.2 und Datenschutzerklärung §3.5), und in der kostenlosen Version eine monatliche Zählung der Sitzungen, die Sie starten, unter derselben Geräte-ID wie bei RevenueCat (Datenschutzerklärung §3.3)
+- **RevenueCat** — Pro-Kaufverifizierung (die Android-ID Ihres Geräts für diese App, auf dem SweepTrack-Pro-Bildschirm als Support-ID angezeigt; kein Name, keine E-Mail-Adresse)
 
 ### 6.4 Diagnose-Telemetrie — nur Opt-in (App)
 

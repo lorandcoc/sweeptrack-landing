@@ -121,8 +121,8 @@ Uygulama, yalnızca işlevsellik amaçları için aşağıdaki üçüncü taraf 
 - **Open-Meteo** — Hava durumu verileri (yaklaşık 100 m'ye yuvarlanmış konumunuz) ve bir oturumun yükseklik profilini açtığınızda o oturumun yolunun noktaları
 - **NOAA** — Gelgit tahminleri, ABD kıyı istasyonları (istasyon kimliği gönderilir, kişisel bilgi yok)
 - **Harita parçası hizmetleri** — USGS The National Map (ABD'de çevrimdışı harita indirmeleri), Esri/ArcGIS (ABD'nin tarihi topografik haritası ve izin mektubundaki uydu görüntüsü) ve geo-spatial.org (eHarta) kaynaklı Romanya tarihi haritaları için Cloudflare üzerinde işlettiğimiz bir proxy; her parça isteği haritanın yaklaşık alanını ortaya çıkarır
-- **Firebase Realtime Database** (Google) — Canlı Grup arka ucu, yalnızca bir Radar grubu oluşturduğunuzda veya katıldığınızda (bkz. §6.2 ve Gizlilik Politikası §3.5)
-- **RevenueCat** — Pro satın alım doğrulaması (anonim uygulama kullanıcı kimliği, kişisel bilgi yok)
+- **Firebase Realtime Database** (Google) — Canlı Grup arka ucu, bir Radar grubu oluşturduğunuzda veya katıldığınızda (bkz. §6.2 ve Gizlilik Politikası §3.5) ve ücretsiz sürümde, başlattığınız oturumların aylık sayısı, RevenueCat ile aynı cihaz kimliği altında (Gizlilik Politikası §3.3)
+- **RevenueCat** — Pro satın alım doğrulaması (cihazınızın bu uygulamaya ait Android kimliği, SweepTrack Pro ekranında Destek kimliği olarak gösterilir; ad veya e-posta yok)
 
 ### 6.4 Tanılama Telemetrisi — yalnızca opt-in (Uygulama)
 

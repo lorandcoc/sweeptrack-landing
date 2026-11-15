@@ -121,8 +121,8 @@ Appen foretager netværksanmodninger til følgende tredjepartstjenester kun til 
 - **Open-Meteo** — Vejrdata (din position afrundet til ca. 100 m) og, når du åbner en sessions højdeprofil, punkterne på sessionens rute
 - **NOAA** — Tidevandsudsigter, amerikanske kyststationer (station-ID sendt, ingen personlige oplysninger)
 - **Kortflisetjenester** — USGS The National Map (offline kortdownloads i USA), Esri/ArcGIS (det historiske topografiske kort over USA og satellitbilledet i et tilladelsesbrev) og en proxy, som vi driver på Cloudflare, til rumænske historiske kort fra geo-spatial.org (eHarta); hver anmodning om en flise afslører kortets omtrentlige område
-- **Firebase Realtime Database** (Google) — backend til Live gruppe, kun mens du opretter eller tilslutter dig en Radar-gruppe (se §6.2 og privatlivspolitik §3.5)
-- **RevenueCat** — Verifikation af Pro-køb (anonym app-bruger-ID, ingen personlige oplysninger)
+- **Firebase Realtime Database** (Google) — backend til Live gruppe, mens du opretter eller tilslutter dig en Radar-gruppe (se §6.2 og privatlivspolitik §3.5), og i den gratis version en månedlig optælling af de sessioner, du starter, under samme enheds-id som hos RevenueCat (privatlivspolitik §3.3)
+- **RevenueCat** — Verifikation af Pro-køb (din enheds Android-id for denne app, vist som Support-id på SweepTrack Pro-skærmen; intet navn eller e-mail)
 
 ### 6.4 Diagnostisk telemetri — kun opt-in (App)
 

@@ -121,8 +121,8 @@ L'Application effectue des requêtes réseau aux services tiers suivants à des 
 - **Open-Meteo** — Données météo (votre position arrondie à environ 100 m) et, lorsque vous ouvrez le profil d'altitude d'une session, les points du parcours de cette session
 - **NOAA** — Prédictions de marées, stations côtières américaines (ID de station envoyé, aucune information personnelle)
 - **Services de tuiles cartographiques** — USGS The National Map (téléchargements de cartes hors ligne aux États-Unis), Esri/ArcGIS (la carte topographique historique des États-Unis et l'image satellite d'une lettre d'autorisation) et un proxy que nous exploitons sur Cloudflare pour les cartes historiques roumaines de geo-spatial.org (eHarta) ; chaque requête de tuile révèle la zone approximative de la carte
-- **Firebase Realtime Database** (Google) — le backend du groupe en direct, uniquement lorsque vous créez ou rejoignez un groupe Radar (voir §6.2 et Politique de Confidentialité §3.5)
-- **RevenueCat** — Vérification de l'achat Pro (ID utilisateur d'application anonyme, aucune information personnelle)
+- **Firebase Realtime Database** (Google) — le backend du groupe en direct, lorsque vous créez ou rejoignez un groupe Radar (voir §6.2 et Politique de Confidentialité §3.5), et, dans la version gratuite, un décompte mensuel des sessions que vous démarrez, sous le même identifiant d'appareil que pour RevenueCat (Politique de Confidentialité §3.3)
+- **RevenueCat** — Vérification de l'achat Pro (l'Android ID de votre appareil pour cette application, affiché comme ID d'assistance sur l'écran SweepTrack Pro ; ni nom ni e-mail)
 
 ### 6.4 Télémétrie de diagnostic — opt-in uniquement (Application)
 

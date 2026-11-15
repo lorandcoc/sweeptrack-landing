@@ -1,5 +1,5 @@
 /**
- * Launch / early-access email sender (Resend).
+ * Launch email sender (Resend): SweepTrack Pro is on Google Play.
  *
  * Reuses the template in app/api/notify-waitlist/launchEmail.ts so the test and
  * the real broadcast are byte-identical to what you reviewed.
@@ -7,13 +7,16 @@
  * Usage (run from the sweeptrack-landing/ root):
  *
  *   # one test send to yourself
- *   npx tsx scripts/sendLaunchEmail.ts --test lorand.83@gmail.com --link "https://play.google.com/apps/internaltest/XXXX"
+ *   npx tsx scripts/sendLaunchEmail.ts --test you@example.com
  *
  *   # send to specific addresses, comma-separated (needs a verified-domain sender)
- *   npx tsx scripts/sendLaunchEmail.ts --emails "a@x.com,b@y.com" --link "https://play.google.com/apps/internaltest/XXXX"
+ *   npx tsx scripts/sendLaunchEmail.ts --emails "a@x.com,b@y.com"
  *
  *   # real batch send to a list (one email per line in recipients.txt)
- *   npx tsx scripts/sendLaunchEmail.ts --file recipients.txt --link "https://play.google.com/apps/internaltest/XXXX"
+ *   npx tsx scripts/sendLaunchEmail.ts --file recipients.txt
+ *
+ * The button links to the Play listing (PLAY_URL, tagged utm_campaign=launch-email so
+ * Play Console shows the installs it brought). --link "<url>" overrides it.
  *
  * Requires RESEND_API_KEY. The script auto-loads it from .env.local if present,
  * otherwise reads it from the shell environment. RESEND_FROM_EMAIL is optional
@@ -22,6 +25,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { Resend } from "resend";
 import { LAUNCH_SUBJECT, LAUNCH_BODY, LAUNCH_BODY_HTML } from "../app/api/notify-waitlist/launchEmail";
+import { PLAY_URL } from "../lib/playStore";
 
 // ── Minimal .env.local loader (no dotenv dependency) ──────────────────────────
 // Only sets vars that aren't already present in the real environment.
@@ -67,11 +71,9 @@ async function main() {
     process.exit(1);
   }
 
-  const link = arg("link");
-  if (!link) {
-    console.error('✗ --link is required (the Play internal-test opt-in URL). Pass --link "https://play.google.com/apps/internaltest/XXXX".');
-    process.exit(1);
-  }
+  const link =
+    arg("link") ||
+    `${PLAY_URL}&referrer=${encodeURIComponent("utm_source=waitlist&utm_medium=email&utm_campaign=launch-email")}`;
 
   const testTo = arg("test");
   const file = arg("file");
@@ -109,12 +111,12 @@ async function main() {
     process.exit(1);
   }
 
-  const html = LAUNCH_BODY_HTML.replaceAll("{{OPT_IN_LINK}}", link);
-  const text = LAUNCH_BODY.replaceAll("{{OPT_IN_LINK}}", link);
+  const html = LAUNCH_BODY_HTML.replaceAll("{{PLAY_LINK}}", link);
+  const text = LAUNCH_BODY.replaceAll("{{PLAY_LINK}}", link);
   const resend = new Resend(apiKey);
 
   console.log(`→ Sending "${LAUNCH_SUBJECT}" from ${FROM_EMAIL}`);
-  console.log(`→ Opt-in link: ${link}`);
+  console.log(`→ Play link: ${link}`);
   console.log(`→ ${recipients.length} recipient(s)${testTo ? " (TEST)" : ""}\n`);
 
   let ok = 0;

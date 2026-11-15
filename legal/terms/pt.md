@@ -121,8 +121,8 @@ A Aplicação faz pedidos de rede aos seguintes serviços de terceiros apenas pa
 - **Open-Meteo** — Dados meteorológicos (a sua posição arredondada a cerca de 100 m) e, quando abre o perfil de elevação de uma sessão, os pontos do percurso dessa sessão
 - **NOAA** — Previsões de marés, estações costeiras dos EUA (ID da estação enviado, nenhuma informação pessoal)
 - **Serviços de blocos de mapa** — USGS The National Map (descargas de mapas offline nos Estados Unidos), Esri/ArcGIS (o mapa topográfico histórico dos EUA e a imagem de satélite numa carta de permissão) e um proxy que operamos na Cloudflare para mapas históricos romenos de geo-spatial.org (eHarta); cada pedido de bloco revela a área aproximada do mapa
-- **Firebase Realtime Database** (Google) — o backend do Grupo em Tempo Real, apenas enquanto cria ou adere a um grupo Radar (consulte §6.2 e a Política de Privacidade §3.5)
-- **RevenueCat** — Verificação da compra do Pro (ID de utilizador anónimo da aplicação, nenhuma informação pessoal)
+- **Firebase Realtime Database** (Google) — o backend do Grupo em Tempo Real, enquanto cria ou adere a um grupo Radar (consulte §6.2 e a Política de Privacidade §3.5), e, na versão gratuita, uma contagem mensal das sessões que inicia, sob o mesmo ID do dispositivo usado pelo RevenueCat (Política de Privacidade §3.3)
+- **RevenueCat** — Verificação da compra do Pro (o Android ID do seu dispositivo para esta aplicação, mostrado como ID de suporte no ecrã SweepTrack Pro; sem nome nem email)
 
 ### 6.4 Telemetria de diagnóstico — apenas opt-in (Aplicação)
 

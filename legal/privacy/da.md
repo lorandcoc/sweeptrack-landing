@@ -77,7 +77,9 @@ Følgende data sendes til tredjeparts API'er for realtidsfunktionalitet og **gem
 
 **Google Sign-In og Google Drive (valgfrit):** Hvis du aktiverer Google Drive-sikkerhedskopiering, gemmes din Google-kontos e-mailadresse lokalt for at identificere den autentificerede konto. Sikkerhedskopieringsdata uploades til din egen Google Drive-konto. Vi har ikke adgang til din Google Drive.
 
-**RevenueCat (Pro-køb):** En anonym, tilfældigt genereret app-bruger-identifikator bruges til at verificere og gendanne dit engangskøb af Pro foretaget via Google Play. Ingen personlige oplysninger deles. Underlagt [RevenueCats privatlivspolitik](https://www.revenuecat.com/privacy).
+**RevenueCat (Pro-køb):** For at verificere og gendanne dit engangskøb af Pro foretaget via Google Play identificerer Appen sig over for RevenueCat med din enheds Android-id for denne app, med præfikset `device:`. Appen viser det på SweepTrack Pro-skærmen som **Support-id** (tryk for at kopiere), så du kan oplyse det til os. Det forbliver det samme, når du geninstallerer Appen eller rydder dens data, og ændres, når telefonen nulstilles til fabriksindstillingerne. Det er ikke dit navn, din e-mailadresse eller din Google-konto. Hvis telefonen ikke stiller et Android-id til rådighed, bruges i stedet et tilfældigt id genereret af RevenueCat. Underlagt [RevenueCats privatlivspolitik](https://www.revenuecat.com/privacy).
+
+**Månedlig optælling af gratis sessioner (Firebase Realtime Database):** Så længe du bruger den gratis version, lægger hver session, du starter, én til en tæller for den aktuelle måned, som opbevares i vores Firebase Realtime Database under det samme Android-id. Tælleren er ét tal pr. måned: ingen placering, ingen tidspunkter, intet indhold. Den holder den gratis versions månedlige sessionsgrænse på plads, når Appens data ryddes. Med Pro skrives der intet. For at nå databasen logger Appen ind med Firebase Anonymous Authentication (se Afsnit 3.5). Hvis du vil have tælleren slettet, så send os en e-mail med dit Support-id.
 
 **Firebase Analytics og Crashlytics (Valgfrit — deaktiveret som standard):** To Google Firebase-SDK'er er integreret i Appen, men **begge forbliver inaktive, indtil du udtrykkeligt giver samtykke** — enten via samtykkeprompten ved første opstart eller i **Indstillinger → Diagnostik**. Indtil du giver samtykke, sendes der ingen hændelser, og der uploades ingen nedbrudsrapporter. Du kan til enhver tid tilbagekalde samtykket; tilbagekaldelsen træder i kraft fra næste hændelse. Debug-builds aktiverer aldrig Crashlytics.
 
@@ -92,10 +94,10 @@ Begge tjenester er underlagt [Googles privatlivspolitik](https://policies.google
 
 ### 3.4 Data, som Appen IKKE indsamler
 
-- **Appen** indsamler ikke dit navn, telefonnummer eller andre personlige identifikatorer — bortset fra en e-mailadresse, du valgfrit indtaster, når du indsender feedback i appen (se Afsnit 3.3)
+- **Appen** indsamler ikke dit navn eller telefonnummer. De identifikatorer, den bruger, er det enheds-id, der er beskrevet under RevenueCat (som også er nøglen til den månedlige optælling af gratis sessioner), det anonyme Firebase-id for Radar-backend'en og en e-mailadresse, kun hvis du indtaster en, når du indsender feedback i appen (se Afsnit 3.3 og 3.5)
 - **Appen** bruger ikke analyse eller fejlrapportering, medmindre du udtrykkeligt giver samtykke (se Firebase-afsnittet ovenfor; deaktiveret som standard og kan til enhver tid tilbagekaldes i Indstillinger → Diagnostik)
 - **Appen** bruger ikke annonceframeworks eller reklame-identifikatorer
-- **Appen** sporer ikke brugsmønstre, sessionsfrekvens eller funktionsanvendelse
+- **Appen** sporer ikke brugsmønstre eller funktionsanvendelse, bortset fra det månedlige antal sessioner startet i den gratis version (Afsnit 3.3) og, kun hvis du giver samtykke, de analysehændelser, der er nævnt ovenfor
 - **Appen** opretter ikke brugerprofiler eller adfærdsmæssige fingeraftryk
 - **Appen** sælger, udlejer eller bytter ikke dine data og deler dem kun, hvor du selv iværksætter det: realtids-API-opkaldene i Afsnit 3.2, valgfri Google Drive-sikkerhedskopiering, opt-in Firebase-diagnostik, valgfri deling af live-placering i en gruppe (Afsnit 3.5) og feedback, du vælger at indsende (Afsnit 3.3)
 - **Appen** driver ingen servere, der gemmer dine gemte detekteringsdata (sessioner, fund, boksindgange) — med én undtagelse, du kontrollerer: den valgfrie live-gruppe-funktion (Afsnit 3.5) deler din live-placering med en gruppe, du opretter eller deltager i, via Googles Firebase Realtime Database, mens du er i den gruppe. Bortset fra live-gruppe er det eneste indhold, der når en server, vi driver, feedback, du vælger at indsende (Afsnit 3.3)

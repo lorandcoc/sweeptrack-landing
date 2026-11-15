@@ -121,8 +121,8 @@ Az Alkalmazás hálózati kéréseket küld a következő harmadik féltől szá
 - **Open-Meteo** — Időjárási adatok (az Ön kb. 100 m-re kerekített pozíciója), valamint egy munkamenet nyomvonalának pontjai, amikor megnyitja annak magassági profilját
 - **NOAA** — Árapály-előrejelzések, amerikai parti állomások (állomás-azonosító küldve, nincs személyes információ)
 - **Térképcsempe-szolgáltatások** — USGS The National Map (offline térképletöltések az Egyesült Államokban), Esri/ArcGIS (az USA történelmi topográfiai térképe és egy engedélykérő levél műholdképe), valamint egy általunk a Cloudflare-en üzemeltetett proxy a geo-spatial.org (eHarta) román történelmi térképeihez; minden csempekérés felfedi a térkép hozzávetőleges területét
-- **Firebase Realtime Database** (Google) — az Élő csoport háttere, kizárólag amíg Ön Radar csoportot hoz létre vagy csatlakozik ahhoz (lásd §6.2 és Adatvédelmi szabályzat §3.5)
-- **RevenueCat** — Pro-vásárlás ellenőrzése (anonim alkalmazás-felhasználó azonosító, nincs személyes információ)
+- **Firebase Realtime Database** (Google) — az Élő csoport háttere, amíg Ön Radar csoportot hoz létre vagy csatlakozik ahhoz (lásd §6.2 és Adatvédelmi szabályzat §3.5), valamint az ingyenes verzióban az Ön által elindított munkamenetek havi száma, ugyanazon eszközazonosító alatt, mint a RevenueCat esetében (Adatvédelmi szabályzat §3.3)
+- **RevenueCat** — Pro-vásárlás ellenőrzése (az Ön eszközének erre az alkalmazásra vonatkozó Android-azonosítója, amely a SweepTrack Pro képernyőn Támogatási azonosítóként jelenik meg; név vagy e-mail nélkül)
 
 ### 6.4 Diagnosztikai telemetria — csak hozzájárulással (Alkalmazás)
 
