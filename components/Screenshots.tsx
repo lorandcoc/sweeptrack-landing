@@ -3,11 +3,11 @@
 import Image from "next/image";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 
-/* Native Android captures from the November 15, 2026 screenshot set. */
+/* Native Android captures from the November 15 and 25, 2026 screenshot sets. */
 const SHOTS = [
   { src: "/screenshots/tracking.webp", altKey: "screenshots.alt_livemap", labelKey: "screenshots.shot_livemap", capKey: "screenshots.cap_livemap" },
   { src: "/screenshots/radar.webp", altKey: "screenshots.alt_livegroup", labelKey: "screenshots.shot_livegroup", capKey: "screenshots.cap_livegroup" },
-  { src: "/screenshots/forecast.webp", altKey: "screenshots.alt_forecast", labelKey: "screenshots.shot_forecast", capKey: "screenshots.cap_forecast" },
+  { src: "/screenshots/historical-map.webp", altKey: "mapcompare.alt_historical", labelKey: "screenshots.shot_oldmap", capKey: "screenshots.cap_oldmap" },
   { src: "/screenshots/measure.webp", altKey: "screenshots.alt_measure", labelKey: "screenshots.shot_measure", capKey: "screenshots.cap_measure" },
   { src: "/screenshots/permission-vault.webp", altKey: "screenshots.alt_permission", labelKey: "screenshots.shot_permission", capKey: "screenshots.cap_permission" },
   { src: "/screenshots/waypoints.webp", altKey: "screenshots.alt_waypoints", labelKey: "screenshots.shot_waypoints", capKey: "screenshots.cap_waypoints" },

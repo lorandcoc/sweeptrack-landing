@@ -111,7 +111,7 @@ const jsonLdGraph = [
     screenshot: [
       "https://sweeptrack.pro/screenshots/tracking.webp",
       "https://sweeptrack.pro/screenshots/offline-maps.webp",
-      "https://sweeptrack.pro/screenshots/forecast.webp",
+      "https://sweeptrack.pro/screenshots/historical-map.webp",
       "https://sweeptrack.pro/screenshots/permission-vault.webp",
       "https://sweeptrack.pro/screenshots/measure.webp",
       "https://sweeptrack.pro/screenshots/history.webp",

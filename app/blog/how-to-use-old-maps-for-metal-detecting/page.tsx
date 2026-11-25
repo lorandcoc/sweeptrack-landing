@@ -39,7 +39,7 @@ export default function Post() {
           <figure>
             <MapCompareStage className="aspect-square sm:aspect-[4/3]" />
             <figcaption>
-              Drag to compare an old USGS topo map in the app&apos;s Old Map layer with today&apos;s satellite view of the same farmland in Maryland. On an old topo, each small black square is a building. Check each one against what stands there now.
+              Drag to compare an old USGS topo map in the app&apos;s Old Map layer, at full opacity, with today&apos;s satellite view of the same ground on the north edge of Chestertown, Maryland. The topo shows a landing strip, a rail line and farmhouses along the highway. On an old topo, each small black square is a building. Check each one against what stands there now.
             </figcaption>
           </figure>
 

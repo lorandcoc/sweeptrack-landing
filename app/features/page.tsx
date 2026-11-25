@@ -4,14 +4,14 @@ import Footer from "@/components/Footer";
 import GooglePlayButton from "@/components/GooglePlayButton";
 import FeaturesAll from "@/components/FeaturesAll";
 import Screenshots from "@/components/Screenshots";
-import { FeatureShot, PageHero, PageSection } from "@/components/PageSection";
+import { PageHero } from "@/components/PageSection";
 import { I18nProvider } from "@/lib/i18n";
 import { getDictionary } from "@/lib/getDictionary";
 
 const URL = "https://sweeptrack.pro/features";
 const TITLE = "Every Feature in the SweepTrack Pro Metal Detecting App | SweepTrack Pro";
 const DESCRIPTION =
-  "The full toolkit in SweepTrack 2.0: GPS tracking, map overlays, Finds Intelligence, the Detecting Forecast, offline maps for the US, Radar, the Permission Vault and 45 smaller tools, with Free and Pro marked.";
+  "The full toolkit in SweepTrack 2.0: GPS tracking, the Old Map layer, map overlays, Finds Intelligence, offline maps for the US, Radar, the Permission Vault and 45 smaller tools, with Free and Pro marked.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -40,19 +40,8 @@ export default function FeaturesPage() {
       <Header />
       <main>
         <PageHero title="Every tool in the metal detecting app" actions={<GooglePlayButton />} note="Android only.">
-          <p>The forecast first, then the 45 smaller tools in version 2.0, grouped by where you use them. The big ones have their own pages.</p>
+          <p>The 45 smaller tools in version 2.0, grouped by where you use them. The big ones have their own pages.</p>
         </PageHero>
-
-        <PageSection>
-          <FeatureShot
-            title={dict["spotlight.forecast_title"]}
-            desc={dict["spotlight.forecast_desc"]}
-            bullets={["b1", "b2", "b3", "b4"].map((b) => dict[`spotlight.forecast_${b}`])}
-            src="/screenshots/forecast.webp"
-            alt={dict["screenshots.alt_forecast"]}
-            tier="Free"
-          />
-        </PageSection>
 
         <FeaturesAll />
         <Screenshots />

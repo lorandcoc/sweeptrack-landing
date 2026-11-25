@@ -1,18 +1,19 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import forecastShot from "@/public/screenshots/forecast.webp";
+import waypointsShot from "@/public/screenshots/waypoints.webp";
 import measureShot from "@/public/screenshots/measure.webp";
 import historyShot from "@/public/screenshots/history.webp";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 
 /*
  * One detecting trip in three steps, each shown with the actual app screen
- * you'd be looking at: the forecast before you go, the map in the field, and
- * your session history afterwards.
+ * you'd be looking at: the waypoints you marked off the Old Map before you go,
+ * the map in the field, and your session history afterwards. The forecast is
+ * deliberately not featured here (owner's call, 2026-11-25).
  */
 const STEPS: { n: 1 | 2 | 3; shot: StaticImageData; alt: TranslationKey }[] = [
-  { n: 1, shot: forecastShot, alt: "screenshots.alt_forecast" },
+  { n: 1, shot: waypointsShot, alt: "screenshots.alt_waypoints" },
   { n: 2, shot: measureShot, alt: "screenshots.alt_measure" },
   { n: 3, shot: historyShot, alt: "screenshots.alt_history" },
 ];

@@ -7,11 +7,14 @@ import Reveal from "./Reveal";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 
 /*
- * Old map vs today. Both images are real screens from the app over the same
- * ground: the Old Map layer (USGS topo) and the satellite base map. The satellite
- * covers the left of the divider. --mcx-pos (0–100) drives both the clip and
- * the handle in CSS. Drag, click or tap anywhere on the stage, or use the
- * arrow keys on the handle.
+ * Old map vs today. Both images are real screens from the app, one camera over
+ * the north edge of Chestertown, Maryland: the Old Map layer (USGS topo) at 100%
+ * opacity, then the satellite base map. The topo shows a landing strip, the Penn
+ * Central line and farmhouses; the satellite shows what stands there now. Pick
+ * ground that changed, and keep the zoom near the topo's native z15, or the two
+ * halves look alike. The satellite covers the left of the divider. --mcx-pos
+ * (0–100) drives both the clip and the handle in CSS. Drag, click or tap
+ * anywhere on the stage, or use the arrow keys on the handle.
  */
 export function MapCompareStage({ className = "aspect-[4/5] md:aspect-square" }: { className?: string }) {
   const [pos, setPos] = useState(50);
@@ -116,7 +119,7 @@ export function MapCompareStage({ className = "aspect-[4/5] md:aspect-square" }:
 
       <div className="mcx-clip absolute inset-0">
         <Image
-          src="/screenshots/perimeter-guard.webp"
+          src="/screenshots/historical-map-satellite.webp"
           alt={t("mapcompare.alt_modern")}
           fill
           sizes="(max-width: 768px) 100vw, 680px"
