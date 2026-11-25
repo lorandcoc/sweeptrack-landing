@@ -32,7 +32,7 @@ export default function GooglePlayButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2.5 ${padClass} rounded-lg bg-accent text-[#050510] font-semibold hover:bg-accent-dim transition-colors ${className}`}
+      className={`press inline-flex items-center justify-center gap-2.5 ${padClass} rounded-lg bg-accent text-on-accent font-semibold hover:bg-accent-dim ${className}`}
     >
       {/* Play "triangle" glyph — monochrome to sit on the accent fill. */}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

@@ -51,12 +51,12 @@ export default function FAQ() {
       />
       <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 md:gap-16">
         <div>
-          <h2 className="font-display st-h2">{t("faq.heading")}</h2>
+          <h2 className="accent-rule font-display st-h2">{t("faq.heading")}</h2>
           <p className="mt-5 text-muted leading-relaxed max-w-sm">
             {outroBefore}
             <a
               href={`mailto:${SUPPORT_EMAIL}`}
-              className="text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-foreground transition-colors"
+              className="text-foreground underline decoration-outline underline-offset-4 hover:decoration-foreground transition-colors"
             >
               {SUPPORT_EMAIL}
             </a>

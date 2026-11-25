@@ -81,8 +81,8 @@ export default function Header() {
     <header
       className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#050510]/95 backdrop-blur-md border-b border-white/[0.08]"
-          : "bg-[#050510] border-b border-transparent"
+          ? "bg-background/95 backdrop-blur-md border-b border-hairline"
+          : "bg-background border-b border-transparent"
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -106,10 +106,10 @@ export default function Header() {
               href={link.href}
               onClick={scrollToHash}
               aria-current={isActive(link.href) ? "page" : undefined}
-              className={`rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
+              className={`relative rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
                 isActive(link.href)
-                  ? "bg-[var(--st-accent-faint)] text-accent"
-                  : "text-muted hover:bg-white/[0.05] hover:text-foreground"
+                  ? "text-foreground after:absolute after:inset-x-3 after:-bottom-px after:h-[2px] after:rounded-[1px] after:bg-accent after:content-['']"
+                  : "text-muted hover:text-foreground"
               }`}
             >
               {link.label}
@@ -122,7 +122,7 @@ export default function Header() {
             href={playUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-3 text-sm font-semibold px-4 py-2 rounded-lg bg-accent text-[#050510] whitespace-nowrap hover:bg-accent-dim transition-colors"
+            className="press ml-3 text-sm font-semibold px-4 py-2 rounded-lg bg-accent text-on-accent whitespace-nowrap hover:bg-accent-dim"
           >
             {t("cta.google_play")}
           </a>
@@ -150,8 +150,8 @@ export default function Header() {
       <div
         id="mobile-nav"
         className={`xl:hidden overflow-hidden transition-all duration-300 ${
-          menuOpen ? "max-h-[520px] border-t border-white/5" : "max-h-0"
-        } bg-[#050510]/95 backdrop-blur-xl`}
+          menuOpen ? "max-h-[520px] border-t border-hairline" : "max-h-0"
+        } bg-background/95 backdrop-blur-xl`}
       >
         <nav className="flex flex-col px-6 py-4 gap-2">
           {navLinks.map((link) => (
@@ -159,8 +159,8 @@ export default function Header() {
               key={link.href}
               href={link.href}
               aria-current={isActive(link.href) ? "page" : undefined}
-              className={`-mx-3 rounded-lg px-3 py-2 transition-colors ${
-                isActive(link.href) ? "bg-[var(--st-accent-faint)] text-accent" : "text-muted hover:text-foreground"
+              className={`-mx-3 border-l-[3px] px-3 py-2 transition-colors ${
+                isActive(link.href) ? "border-accent text-foreground" : "border-transparent text-muted hover:text-foreground"
               }`}
               onClick={(e) => {
                 setMenuOpen(false);
@@ -170,14 +170,14 @@ export default function Header() {
               {link.label}
             </a>
           ))}
-          <div className="pt-1 border-t border-white/5">
+          <div className="pt-1 border-t border-hairline">
             <LanguageToggle />
           </div>
           <a
             href={playUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold px-4 py-2.5 rounded-lg bg-accent text-[#050510] text-center hover:bg-accent-dim transition-colors"
+            className="font-semibold px-4 py-2.5 rounded-lg bg-accent text-on-accent text-center hover:bg-accent-dim transition-colors"
             onClick={() => setMenuOpen(false)}
           >
             {t("cta.google_play")}

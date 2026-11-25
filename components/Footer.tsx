@@ -41,7 +41,7 @@ export default function Footer() {
   const { t } = useI18n();
   return (
     <>
-    <footer className="border-t border-white/5 pt-14 pb-24 sm:pb-8 overflow-hidden">
+    <footer className="border-t border-hairline pt-14 pb-24 sm:pb-8 overflow-hidden">
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid md:grid-cols-3 gap-6 md:gap-10 mb-12">
           {/* Brand + Description */}
@@ -68,7 +68,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-muted hover:text-foreground hover:border-white/25 transition-colors"
+                  className="w-9 h-9 rounded-lg border border-hairline flex items-center justify-center text-muted hover:text-foreground hover:border-white/25 transition-colors"
                 >
                   {s.icon}
                 </a>
@@ -96,7 +96,7 @@ export default function Footer() {
         {/* Bottom bar */}
         {/* Links wrap as whole words (two rows on a phone), copyright under them on
             small screens and to the left from sm up. */}
-        <div className="border-t border-white/5 pt-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
+        <div className="border-t border-hairline pt-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted">&copy; {new Date().getFullYear()} SweepTrack Pro</p>
           <div className="flex flex-wrap justify-center sm:justify-end gap-x-5 gap-y-2.5 text-xs text-muted">
             <a href="/trust" className="whitespace-nowrap hover:text-foreground transition-colors">{t("footer.trust")}</a>

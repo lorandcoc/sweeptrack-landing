@@ -99,7 +99,7 @@ export default function RadarRedirect({
         alignItems: "center",
         justifyContent: "center",
         gap: 16,
-        background: "#050510",
+        background: "#090E0B",
         color: "#E8E8F0",
         fontFamily:
           "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif",

@@ -65,7 +65,7 @@ export default function BlogPostFrame({
 
         <div className="post-body mt-10">{children}</div>
 
-        <aside className="mt-16 border-t border-white/10 pt-8">
+        <aside className="mt-16 border-t border-hairline pt-8">
           <p className="text-lg leading-relaxed text-muted">
             <strong className="font-semibold text-foreground">SweepTrack Pro</strong> {t("blog.cta_card_text")}{" "}
             <Link
@@ -85,9 +85,9 @@ export default function BlogPostFrame({
             <h2 id="related-guides" className="font-display text-xl">
               {t("blog.related_guides")}
             </h2>
-            <ul className="mt-4 border-t border-white/10">
+            <ul className="mt-4 border-t border-hairline">
               {relatedGuides.map((g) => (
-                <li key={g.href} className="border-b border-white/10">
+                <li key={g.href} className="border-b border-hairline">
                   <Link
                     href={g.href}
                     className="group flex items-baseline justify-between gap-6 py-4 text-foreground/90 hover:text-foreground transition-colors"

@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { PageHero, PageSection } from "@/components/PageSection";
+import Badge from "@/components/Badge";
 import { I18nProvider } from "@/lib/i18n";
 import { getDictionary, isLocale, type LocaleCode } from "@/lib/getDictionary";
 
@@ -51,16 +52,12 @@ const FIXED: Item[] = [
 
 function List({ items }: { items: Item[] }) {
   return (
-    <ul className="max-w-3xl divide-y divide-[color:var(--border,rgba(255,255,255,0.1))] border-y border-[color:var(--border,rgba(255,255,255,0.1))]">
+    <ul className="rows max-w-3xl border-y border-hairline">
       {items.map((it) => (
         <li key={it.title} className="py-5">
-          <h3 className="font-semibold text-lg">
+          <h3 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-semibold text-lg">
             {it.title}
-            {it.pro && (
-              <span className="ml-2 align-middle rounded border border-current px-1.5 py-0.5 text-xs font-medium text-[color:var(--st-gold,#FFC53D)]">
-                Pro
-              </span>
-            )}
+            {it.pro && <Badge tone="premium">Pro</Badge>}
           </h3>
           <p className="mt-1 text-muted leading-relaxed [text-wrap:pretty]">{it.body}</p>
         </li>

@@ -10,7 +10,7 @@ export default function OGImage() {
     (
       <div
         style={{
-          background: "#050510",
+          background: "#090E0B",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -36,7 +36,7 @@ export default function OGImage() {
           style={{
             fontSize: "64px",
             fontWeight: 700,
-            color: "#E8E8F0",
+            color: "#EAEEEC",
             lineHeight: 1.1,
             letterSpacing: "-0.02em",
             marginBottom: "16px",
@@ -64,15 +64,15 @@ export default function OGImage() {
             flexWrap: "wrap",
           }}
         >
-          {["GPS Tracking", "Historical Maps", "Offline Maps", "Permission Vault", "Cloud Backup"].map(
+          {["GPS Tracking", "Old Maps", "Radar", "Permission Vault", "Finds Intelligence"].map(
             (f) => (
               <div
                 key={f}
                 style={{
                   fontSize: "18px",
-                  color: "#8888AA",
+                  color: "#9FADA5",
                   padding: "8px 16px",
-                  border: "1px solid rgba(255,255,255,0.1)",
+                  border: "1px solid #2A362F",
                   borderRadius: "8px",
                 }}
               >
@@ -88,7 +88,7 @@ export default function OGImage() {
             bottom: "40px",
             right: "80px",
             fontSize: "16px",
-            color: "#8888AA",
+            color: "#9FADA5",
           }}
         >
           sweeptrack.pro &middot; by Loriba

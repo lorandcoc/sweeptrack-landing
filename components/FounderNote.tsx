@@ -10,7 +10,7 @@ export default function FounderNote() {
   return (
     <section className="st-rule py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 md:gap-16">
-        <h2 className="font-display st-h2">{t("foundernote.heading")}</h2>
+        <h2 className="accent-rule font-display st-h2">{t("foundernote.heading")}</h2>
         <div className="max-w-2xl">
           <blockquote className="text-lg md:text-xl leading-relaxed text-foreground/90 [text-wrap:pretty]">
             <p>{t("foundernote.quote")}</p>
@@ -22,7 +22,7 @@ export default function FounderNote() {
               href="https://lorand.cc/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-white/30 underline-offset-4 hover:text-foreground hover:decoration-foreground transition-colors"
+              className="underline decoration-outline underline-offset-4 hover:text-foreground hover:decoration-foreground transition-colors"
             >
               lorand.cc
             </a>

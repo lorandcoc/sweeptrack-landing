@@ -2,64 +2,38 @@
 
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
-import { ArrowRight, BarChart3, Map as MapIcon, Radio, Route, ShieldCheck } from "lucide-react";
-import overlayImg from "@/public/screenshots/custom-overlay.webp";
+import { ArrowRight } from "lucide-react";
 import trackImg from "@/public/screenshots/tracking.webp";
+import overlayImg from "@/public/screenshots/custom-overlay.webp";
+import findsImg from "@/public/screenshots/finds-intelligence.webp";
+import radarImg from "@/public/screenshots/radar.webp";
+import vaultImg from "@/public/screenshots/permission-vault.webp";
+import Badge from "./Badge";
 import Reveal from "./Reveal";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 
 /*
- * The homepage feature hierarchy, after the old-map comparison:
- *   two large image cards: tracking and map overlays;
- *   three cards: Finds Intelligence, Radar, permissions;
- *   every other tool as a chip strip linking to /features.
- * Each feature keeps one colour across the site (lib/accent.ts). Badges follow
- * the Free / Pro split in components/PricingTable.tsx.
+ * The homepage feature hierarchy, after the old-map comparison: the five big
+ * areas of the app as rows of a spec sheet, each with the real screen, then
+ * every other tool as one plain line linking to /features. Tags follow the
+ * Free / Pro split in components/PricingTable.tsx (and the app's paywall).
  */
-type Accent = { color: string; faint: string; edge: string };
-const GOLD: Accent = { color: "var(--st-gold)", faint: "var(--st-gold-faint)", edge: "var(--st-gold-edge)" };
-const GREEN: Accent = { color: "var(--accent)", faint: "var(--st-accent-faint)", edge: "var(--st-accent-edge)" };
-const CYAN: Accent = { color: "var(--st-cyan)", faint: "var(--st-cyan-faint)", edge: "var(--st-cyan-edge)" };
-const SKY: Accent = { color: "var(--st-sky)", faint: "var(--st-sky-faint)", edge: "var(--st-sky-edge)" };
-const ORANGE: Accent = { color: "var(--st-orange)", faint: "var(--st-orange-faint)", edge: "var(--st-orange-edge)" };
-
-type Card = {
-  key: "overlays" | "coverage" | "finds" | "radar" | "permissions";
+type Row = {
+  key: "coverage" | "overlays" | "finds" | "radar" | "permissions";
   href: string;
-  accent: Accent;
-  icon: ReactNode;
+  shot: StaticImageData;
+  alt: TranslationKey;
   /** One key, or two joined with " · " (a tier and its limit). */
-  badge: TranslationKey[];
-  premium: boolean;
-  image?: { src: StaticImageData; alt: TranslationKey; position?: string };
+  tag: TranslationKey[];
+  pro: boolean;
 };
 
-const BIG: Card[] = [
-  {
-    key: "coverage",
-    href: "/coverage",
-    accent: GREEN,
-    icon: <Route size={20} />,
-    badge: ["bento.badge_free_track"],
-    premium: false,
-    image: { src: trackImg, alt: "screenshots.alt_livemap", position: "center 47%" },
-  },
-  {
-    key: "overlays",
-    href: "/overlays",
-    accent: GOLD,
-    icon: <MapIcon size={20} />,
-    badge: ["pricing.pro_label"],
-    premium: true,
-    image: { src: overlayImg, alt: "featuresall.sec_mapoverlay_title", position: "center 47%" },
-  },
-];
-
-const MID: Card[] = [
-  { key: "finds", href: "/finds-intelligence", accent: CYAN, icon: <BarChart3 size={20} />, badge: ["pricing.pro_label"], premium: true },
-  { key: "radar", href: "/radar", accent: SKY, icon: <Radio size={20} />, badge: ["radar.pill"], premium: false },
-  { key: "permissions", href: "/permissions", accent: ORANGE, icon: <ShieldCheck size={20} />, badge: ["pricing.free_label", "pricing.feat_vault_free"], premium: false },
+const ROWS: Row[] = [
+  { key: "coverage", href: "/coverage", shot: trackImg, alt: "screenshots.alt_livemap", tag: ["bento.badge_free_track"], pro: false },
+  { key: "overlays", href: "/overlays", shot: overlayImg, alt: "featuresall.sec_mapoverlay_title", tag: ["pricing.pro_label"], pro: true },
+  { key: "finds", href: "/finds-intelligence", shot: findsImg, alt: "featuresall.sec_findsintel_title", tag: ["pricing.pro_label"], pro: true },
+  { key: "radar", href: "/radar", shot: radarImg, alt: "screenshots.alt_livegroup", tag: ["radar.pill"], pro: false },
+  { key: "permissions", href: "/permissions", shot: vaultImg, alt: "screenshots.alt_permission", tag: ["pricing.free_label", "pricing.feat_vault_free"], pro: false },
 ];
 
 const TOOLS: TranslationKey[] = [
@@ -69,6 +43,8 @@ const TOOLS: TranslationKey[] = [
   "featuretag.forecast",
   "featuretag.tide",
   "featuretag.waypoints",
+  "featuretag.measure",
+  "featuretag.presets",
   "featuretag.compare",
   "featuretag.heatmap",
   "featuretag.nightvision",
@@ -76,69 +52,39 @@ const TOOLS: TranslationKey[] = [
   "featuretag.languages",
 ];
 
-/* Like components/Badge.tsx, but free to wrap: "Free to join · Pro to host"
- * runs to two lines in the longer locales. */
-function TierBadge({ label, premium }: { label: string; premium: boolean }) {
-  const tone = premium
-    ? "text-[var(--st-gold)] bg-[var(--st-gold-faint)] border-[var(--st-gold-edge)]"
-    : "text-accent bg-[var(--st-accent-faint)] border-[var(--st-accent-edge)]";
-  return (
-    <span className={`rounded-2xl border px-2.5 py-0.5 text-right text-[11px] font-bold uppercase leading-snug tracking-wider ${tone}`}>
-      {label}
-    </span>
-  );
-}
-
-function FeatureCard({ card, big }: { card: Card; big?: boolean }) {
+function FeatureRow({ row }: { row: Row }) {
   const { t } = useI18n();
-  const vars = { "--c-edge": card.accent.edge, "--c-glow": card.accent.color } as CSSProperties;
   return (
-    <Link
-      href={card.href}
-      style={vars}
-      className="fcard group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a18]"
-    >
-      {card.image && (
-        <div className="relative h-48 md:h-56 overflow-hidden">
+    <article className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-5 gap-y-5 py-8 sm:grid-cols-[120px_minmax(0,1fr)] md:grid-cols-[140px_minmax(0,1fr)_minmax(0,300px)] md:gap-x-10 md:py-10">
+      <Link href={row.href} className="block self-start" tabIndex={-1} aria-hidden="true">
+        <div className="phone-frame phone-frame--small">
           <Image
-            src={card.image.src}
-            alt={t(card.image.alt)}
-            fill
-            sizes="(max-width: 768px) 100vw, 560px"
-            className="fcard-img object-cover"
-            style={{ objectPosition: card.image.position }}
+            src={row.shot}
+            alt={t(row.alt)}
+            className="block w-full h-auto"
+            placeholder="blur"
+            sizes="(max-width: 640px) 88px, 140px"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a18] via-[#0a0a18]/20 to-transparent" />
         </div>
-      )}
-      <div className={`flex flex-1 flex-col ${big ? "p-7" : "p-6"}`}>
-        <div className="flex items-center justify-between gap-3">
-          <span
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border"
-            style={{ color: card.accent.color, background: card.accent.faint, borderColor: card.accent.edge }}
-          >
-            {card.icon}
-          </span>
-          <TierBadge label={card.badge.map((k) => t(k)).join(" · ")} premium={card.premium} />
-        </div>
-        <h3 className={`mt-5 font-display leading-tight ${big ? "text-[1.9rem]" : "text-2xl"}`}>
-          {t(`outcomes.${card.key}_title` as TranslationKey)}
+      </Link>
+      <div className="min-w-0">
+        <Badge tone={row.pro ? "premium" : "free"}>{row.tag.map((k) => t(k)).join(" · ")}</Badge>
+        <h3 className="mt-3 font-display text-2xl leading-tight md:text-[1.75rem]">
+          <Link href={row.href} className="group inline-flex items-baseline gap-2 hover:text-accent">
+            {t(`outcomes.${row.key}_title` as TranslationKey)}
+            <ArrowRight size={18} className="shrink-0 self-center text-muted transition-colors group-hover:text-accent" aria-hidden="true" />
+          </Link>
         </h3>
-        <p className="mt-3 text-muted leading-relaxed">{t(`outcomes.${card.key}_desc` as TranslationKey)}</p>
-        <ul className="mt-5 space-y-2 text-[15px] text-foreground/85 leading-snug">
-          {(["b1", "b2", "b3", "b4"] as const).slice(0, big ? 4 : 3).map((b) => (
-            <li key={b} className="flex gap-3">
-              <span className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: card.accent.color }} aria-hidden="true" />
-              {t(`outcomes.${card.key}_${b}` as TranslationKey)}
-            </li>
-          ))}
-        </ul>
-        <span className="mt-auto pt-6 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: card.accent.color }}>
-          {t("featuresall.learn_more")}
-          <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-        </span>
+        <p className="mt-3 max-w-xl text-muted leading-relaxed [text-wrap:pretty]">{t(`outcomes.${row.key}_desc` as TranslationKey)}</p>
       </div>
-    </Link>
+      <ul className="rows col-span-2 border-y border-hairline text-[15px] leading-snug text-foreground/90 md:col-span-1 md:self-start">
+        {(["b1", "b2", "b3", "b4"] as const).map((b) => (
+          <li key={b} className="py-2.5">
+            {t(`outcomes.${row.key}_${b}` as TranslationKey)}
+          </li>
+        ))}
+      </ul>
+    </article>
   );
 }
 
@@ -148,47 +94,29 @@ export default function FeatureBento() {
     <section id="outcomes" className="st-rule py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-6">
         <Reveal>
-          <h2 className="font-display st-h2 max-w-2xl">{t("outcomes.heading")}</h2>
-          <p className="mt-4 text-lg text-muted max-w-2xl leading-relaxed">{t("features.description")}</p>
+          <h2 className="accent-rule font-display st-h2 max-w-2xl">{t("outcomes.heading")}</h2>
+          <p className="mt-5 text-lg text-muted max-w-2xl leading-relaxed">{t("features.description")}</p>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {BIG.map((c, i) => (
-            <Reveal key={c.key} delay={i * 120}>
-              <FeatureCard card={c} big />
+        <div className="rows mt-10 border-b border-hairline">
+          {ROWS.map((row) => (
+            <Reveal key={row.key}>
+              <FeatureRow row={row} />
             </Reveal>
           ))}
         </div>
 
-        <div className="mt-5 grid gap-5 md:grid-cols-3">
-          {MID.map((c, i) => (
-            <Reveal key={c.key} delay={i * 120}>
-              <FeatureCard card={c} />
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal className="mt-5">
-          <Link
-            href="/features"
-            className="fcard group flex flex-col gap-5 rounded-2xl border border-white/10 bg-[#0a0a18] p-6 md:flex-row md:items-center md:justify-between"
-            style={{ "--c-edge": "rgba(255,255,255,0.25)", "--c-glow": "rgba(255,255,255,0.25)" } as CSSProperties}
-          >
-            <div className="md:max-w-xs">
-              <h3 className="font-display text-2xl leading-tight">{t("outcomes.more_title")}</h3>
-              <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                {t("outcomes.more_link")}
-                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-              </span>
-            </div>
-            <ul className="flex flex-wrap gap-2 md:justify-end">
-              {TOOLS.map((k) => (
-                <li key={k} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-foreground/85">
-                  {t(k)}
-                </li>
-              ))}
-            </ul>
-          </Link>
+        <Reveal>
+          <div className="grid gap-4 py-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-baseline md:gap-10">
+            <p className="text-[15px] leading-relaxed text-muted">
+              <span className="mr-2 font-semibold text-foreground">{t("outcomes.more_title")}:</span>
+              {TOOLS.map((k) => t(k)).join(" · ")}
+            </p>
+            <Link href="/features" className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-accent hover:underline underline-offset-4">
+              {t("outcomes.more_link")}
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </Reveal>
       </div>
     </section>

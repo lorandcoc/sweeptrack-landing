@@ -35,7 +35,7 @@ export default function Hero() {
             <a
               href="#outcomes"
               onClick={scrollToHash}
-              className="text-foreground underline decoration-white/30 underline-offset-[5px] hover:decoration-foreground transition-colors"
+              className="text-foreground underline decoration-outline underline-offset-[5px] hover:decoration-foreground transition-colors"
             >
               {t("hero.cta_secondary")}
             </a>

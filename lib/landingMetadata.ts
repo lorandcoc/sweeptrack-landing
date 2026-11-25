@@ -22,13 +22,13 @@ const OG_LOCALE: Record<LocaleCode, string> = {
 };
 
 const SHARED_DESCRIPTION =
-  "Metal detecting app for Android. GPS tracking, USGS historical and import-your-own map overlays, Finds Intelligence, offline maps, Waypoints, Radar live group positioning, Permission Vault, and Detecting Forecast. Free download, ad-free.";
+  "Metal detecting app for Android. GPS tracking, old USGS topo maps and your own map overlays, Finds Intelligence, offline maps for the US, Waypoints, Radar live group positioning, the Permission Vault and the Detecting Forecast. Free download, no ads.";
 
 const SHARED_OG_DESCRIPTION =
-  "Metal detecting app for Android. GPS tracking, USGS historical and custom map overlays, Finds Intelligence, offline maps, Waypoints, Radar live group positioning, Permission Vault, and Cloud Backup. Free download, ad-free.";
+  "Metal detecting app for Android. GPS tracking, old USGS topo maps and your own map overlays, Finds Intelligence, offline maps for the US, Waypoints, Radar live group positioning, the Permission Vault and Cloud Backup. Free download, no ads.";
 
 const SHARED_TWITTER_DESCRIPTION =
-  "GPS tracking, USGS Historical Topo overlay, offline maps, Waypoints, Radar live group positioning, Perimeter Guard, Permission Vault, and Detecting Forecast. Android, ad-free.";
+  "GPS tracking, old USGS topo maps, offline maps for the US, Waypoints, Radar live group positioning, Perimeter Guard, the Permission Vault and the Detecting Forecast. Android, no ads.";
 
 const SHARED_TITLE = "Metal Detecting App for Android | SweepTrack Pro";
 

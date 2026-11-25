@@ -105,7 +105,7 @@ export default function LanguageToggle() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-foreground border border-white/[0.06] hover:border-white/[0.12] transition-colors"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-foreground border border-hairline hover:border-white/[0.12] transition-colors"
         aria-label={t("language.aria_label")}
         aria-expanded={open}
       >
@@ -126,7 +126,7 @@ export default function LanguageToggle() {
 
       {/* Desktop: inline dropdown */}
       {open && (
-        <div className="hidden md:block absolute right-0 top-full mt-1.5 w-44 rounded-xl border border-white/[0.08] bg-[#0A0A1A]/95 backdrop-blur-xl shadow-2xl z-50 py-1 max-h-[320px] overflow-y-auto overscroll-contain">
+        <div className="hidden md:block absolute right-0 top-full mt-1.5 w-44 rounded-[10px] border border-hairline bg-surface z-50 py-1 max-h-[320px] overflow-y-auto overscroll-contain">
           {LOCALES.map((l) => localeButton(l, () => pick(l.code)))}
         </div>
       )}
@@ -140,14 +140,14 @@ export default function LanguageToggle() {
           aria-modal="true"
         >
           <div
-            className="w-full max-h-[80vh] rounded-t-2xl border-t border-x border-white/[0.08] bg-[#0A0A1A] shadow-2xl flex flex-col"
+            className="w-full max-h-[80vh] rounded-t-[10px] border-t border-x border-hairline bg-surface flex flex-col"
             onClick={(e) => e.stopPropagation()}
             style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
           >
             {/* Drag handle + title */}
             <div className="flex flex-col items-center pt-2 pb-1 shrink-0">
               <div className="w-10 h-1 rounded-full bg-white/15 mb-2" />
-              <div className="text-xs font-semibold uppercase tracking-wider text-muted px-4 pb-1.5">
+              <div className="st-label px-4 pb-1.5">
                 {t("language.sheet_heading")}
               </div>
             </div>

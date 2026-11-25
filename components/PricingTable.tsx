@@ -1,200 +1,167 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Crown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { useSitePlayUrl } from "./GooglePlayButton";
+import Badge from "./Badge";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 
-type FeatureRow = {
-  key: string;
-  free: boolean | "string";
-  freeKey?: TranslationKey;
-  pro: boolean | "string";
-  proKey?: TranslationKey;
-};
-
-type FeatureGroup = {
-  labelKey: TranslationKey;
-  rows: FeatureRow[];
-};
-
-/**
- * Full comparison table, grouped for scanability.
- * Free/Pro splits come from:
- *  - SubscriptionService.kt constants: FREE_VAULT_ENTRY_LIMIT=1
- *  - PaywallScreen.kt features list (the in-app Premium highlight list)
- *  - HomeScreenLayers.kt `gate(...)` wrappers for map overlays
- *
- * Rows with string values use freeKey/proKey for translated values.
- * Boolean rows (true/false) render checkmarks/dashes directly.
+/*
+ * Free vs Pro, read off the 2.0 app rather than written for the site:
+ *  - the limits come from SubscriptionService.kt (FREE_SESSIONS_PER_MONTH = 10,
+ *    FREE_WAYPOINT_LIMIT = 5, FREE_VAULT_ENTRY_LIMIT = 1, FREE_PRESET_LIMIT = 1;
+ *    the presets roster holds 10, DetectorRepository.MAX_SLOTS) and are the
+ *    same four rows as the app's own "What you get" table (PaywallScreen.kt);
+ *  - every other split is checked where the app checks it (the paywall's
+ *    feature list and the gates at the point of use). Map overlays have no
+ *    free allowance (FREE_OVERLAY_LIMIT = 0). Session export, JSON included,
+ *    is Pro; waypoint export is free. The forecast is free for today and
+ *    tomorrow, Pro for seven days.
+ * Pro is one Google Play purchase. Keep pricing.pro_price, pro_sublabel and
+ * faq.a8 in step across all 14 dictionaries and the homepage JSON-LD offer.
  */
+type Cell = boolean | TranslationKey;
+type FeatureRow = { key: string; free: Cell; pro: Cell };
+type FeatureGroup = { labelKey: TranslationKey; rows: FeatureRow[] };
+
+const v = (k: string) => `pricing.feat_${k}` as TranslationKey;
+
 const groups: FeatureGroup[] = [
   {
-    labelKey: "pricing.group_map",
+    labelKey: "pricing.group_limits",
     rows: [
-      { key: "gps", free: "string", freeKey: "pricing.feat_gps_free", pro: "string", proKey: "pricing.feat_gps_pro" },
-      { key: "offline", free: false, pro: true },
-      { key: "historicalmap", free: false, pro: true },
-      { key: "track", free: false, pro: true },
-      { key: "heatmap", free: false, pro: true },
+      { key: "sessions", free: v("sessions_free"), pro: v("sessions_pro") },
+      { key: "waypoints", free: v("waypoints_free"), pro: v("waypoints_pro") },
+      { key: "vault", free: v("vault_free"), pro: v("vault_pro") },
+      { key: "presets", free: v("presets_free"), pro: v("presets_pro") },
     ],
   },
   {
-    labelKey: "pricing.group_field",
+    labelKey: "pricing.group_map",
     rows: [
-      { key: "perimeter", free: false, pro: true },
+      { key: "gps", free: true, pro: true },
+      { key: "basemaps", free: true, pro: true },
       { key: "compass", free: true, pro: true },
       { key: "ruler", free: true, pro: true },
-      // Back-to-Start (Road Back) was free; now gated alongside Heatmap / Guard / Tracks.
+      { key: "locationsearch", free: true, pro: true },
+      { key: "measure", free: v("measure_free"), pro: v("measure_pro") },
+      { key: "historicalmap", free: false, pro: true },
+      { key: "mapoverlay", free: false, pro: true },
+      { key: "offline", free: false, pro: true },
+      { key: "heatmap", free: false, pro: true },
+      { key: "track", free: false, pro: true },
       { key: "backtostart", free: false, pro: true },
-      { key: "hud", free: true, pro: true },
-      { key: "units", free: true, pro: true },
-      // Measure: live readout / drop / undo / clear are free; Save-to-Library,
-      // Share, and Convert-to-Guard route to the paywall (HomeScreenLayers).
-      { key: "measure", free: "string", freeKey: "pricing.feat_measure_free", pro: "string", proKey: "pricing.feat_measure_pro" },
+      { key: "perimeter", free: false, pro: true },
+      { key: "nightvision", free: false, pro: true },
     ],
   },
   {
     labelKey: "pricing.group_finds",
     rows: [
-      // Pro 2.0 split: free find logging is basic (type, name, notes, 1 photo).
-      // The rich record fields (depth, value, weight, signal/VDI, soil, audio,
-      // video, multi-photo) are Pro.
       { key: "findtypes", free: true, pro: true },
       { key: "pindrop", free: true, pro: true },
-      { key: "photo", free: true, pro: true }, // 1 photo free; multi-photo is Pro
+      { key: "photo", free: v("photo_free"), pro: v("photo_pro") },
       { key: "depth", free: false, pro: true },
       { key: "audio", free: false, pro: true },
-      { key: "findsintel", free: false, pro: true }, // NEW · Finds Intelligence dashboard
-      { key: "gallery", free: true, pro: true },
       { key: "findsearch", free: true, pro: true },
-      { key: "editfinds", free: true, pro: true },
-    ],
-  },
-  {
-    labelKey: "pricing.group_research",
-    rows: [
-      // Forecast: free shows today + tomorrow (2 days); premium shows full 7-day.
-      { key: "forecast", free: "string", freeKey: "pricing.feat_forecast_free", pro: "string", proKey: "pricing.feat_forecast_pro" },
-      // Tides are Pro in 2.0.
-      { key: "tidetable", free: false, pro: true },
-      // Waypoints — personal saved map pins (11 categories). 2.0 caps free at 5; Pro is unlimited.
-      { key: "waypoints", free: "string", freeKey: "pricing.feat_waypoints_free", pro: "string", proKey: "pricing.feat_waypoints_pro" },
-      // Map Overlays — import your own map/aerial and align it. Pro-only (SubscriptionService FREE_OVERLAY_LIMIT = 0); unlimited with Pro.
-      { key: "mapoverlay", free: false, pro: true },
-      { key: "locationsearch", free: true, pro: true },
+      { key: "gallery", free: true, pro: true },
+      { key: "findsheatmap", free: false, pro: true },
+      { key: "findsintel", free: false, pro: true },
     ],
   },
   {
     labelKey: "pricing.group_sessions",
     rows: [
-      { key: "sessions", free: "string", freeKey: "pricing.feat_sessions_free", pro: "string", proKey: "pricing.feat_sessions_pro" },
-      { key: "finds", free: "string", freeKey: "pricing.feat_finds_free", pro: "string", proKey: "pricing.feat_finds_pro" },
-      // Comparison is premium (full-screen gated). Merge, batch actions,
-      // elevation, stats, summary score are all free.
-      { key: "sessioncompare", free: false, pro: true },
-      { key: "sessionmerge", free: true, pro: true },
-      { key: "batchactions", free: true, pro: true },
-      { key: "elevation", free: true, pro: true },
-      // Basic lifetime totals stay free; advanced stats (trends, deltas, top sites, insights) are Pro.
-      { key: "advancedstats", free: false, pro: true },
       { key: "summaryscore", free: true, pro: true },
+      { key: "elevation", free: true, pro: true },
+      { key: "sessionmerge", free: true, pro: true },
       { key: "sharecard", free: true, pro: true },
-      { key: "weathersnapshot", free: true, pro: true },
-      { key: "autonamed", free: true, pro: true },
+      { key: "careerstats", free: true, pro: true },
+      { key: "advancedstats", free: false, pro: true },
+      { key: "sessioncompare", free: false, pro: true },
+      { key: "export", free: false, pro: true },
+      { key: "waypointexport", free: true, pro: true },
+    ],
+  },
+  {
+    labelKey: "pricing.group_research",
+    rows: [
+      { key: "forecast", free: v("forecast_free"), pro: v("forecast_pro") },
+      { key: "tidetable", free: false, pro: true },
+      { key: "permitreminder", free: true, pro: true },
+      { key: "permissionletter", free: false, pro: true },
     ],
   },
   {
     labelKey: "pricing.group_safety",
     rows: [
-      { key: "cloudbackup", free: false, pro: true },
-      // Export — Pro 2.0 re-tier: all formats (JSON/GPX/KML/CSV) are Pro; free tier has no export.
-      { key: "export", free: "string", freeKey: "pricing.feat_export_free", pro: "string", proKey: "pricing.feat_export_pro" },
-      // Permissions — calendar reminder works on any vault entry (free), PDF letter is premium.
-      { key: "permitreminder", free: true, pro: true },
-      { key: "permissionletter", free: false, pro: true },
-      { key: "vault", free: "string", freeKey: "pricing.feat_vault_free", pro: "string", proKey: "pricing.feat_vault_pro" },
-      // Radar (live group positioning) — joining a group is free for everyone; creating/hosting
-      // a group is premium (HomeGroupLayer.kt:732,739 — canCreate routes to paywall when not
-      // entitled). Internal keys kept as livegroup_* (no behavior change).
       { key: "livegroup_join", free: true, pro: true },
       { key: "livegroup_host", free: false, pro: true },
+      { key: "cloudbackup", free: false, pro: true },
     ],
   },
   {
     labelKey: "pricing.group_polish",
     rows: [
-      { key: "themes", free: "string", freeKey: "pricing.feat_themes_free", pro: "string", proKey: "pricing.feat_themes_pro" },
-      { key: "nightvision", free: false, pro: true },
+      { key: "themes", free: v("themes_free"), pro: v("themes_pro") },
+      { key: "displaymodes", free: true, pro: true },
       { key: "languages", free: true, pro: true },
-      { key: "onboarding", free: true, pro: true },
-      { key: "aboutfeedback", free: true, pro: true },
+      { key: "founder", free: false, pro: true },
     ],
   },
 ];
 
-/* Collapsed view: the ~10 rows that matter most to a detectorist deciding
- * between Free and Pro. Leads with the Pro 2.0 split (sessions, finds) and the
- * two newest Pro features, then the rest of the paid tools. */
+/* Collapsed view: the four limits, then the Pro tools people ask about first. */
 const highlightKeys = [
-  "sessions",
-  "finds",
-  "findsintel",
-  "mapoverlay",
-  "historicalmap",
-  "perimeter",
-  "forecast",
-  "tidetable",
-  "export",
-  "cloudbackup",
+  "sessions", "waypoints", "vault", "presets",
+  "depth", "findsintel", "historicalmap", "mapoverlay", "offline", "perimeter", "forecast", "cloudbackup",
 ];
 
 const allRows = groups.flatMap((g) => g.rows);
 const rowByKey = new Map(allRows.map((r) => [r.key, r]));
-const highlightRows = highlightKeys
-  .map((k) => rowByKey.get(k))
-  .filter((r): r is FeatureRow => Boolean(r));
+const highlightRows = highlightKeys.map((k) => rowByKey.get(k)).filter((r): r is FeatureRow => Boolean(r));
 const totalCount = allRows.length;
 
-function Cell({ value }: { value: boolean | string }) {
-  if (value === true) return <span className="text-accent">&#10003;</span>;
-  if (value === false) return <span className="text-white/25">&ndash;</span>;
-  return <span className="text-xs text-muted">{value}</span>;
+function CellValue({ value, pro }: { value: Cell; pro: boolean }) {
+  const { t } = useI18n();
+  if (value === true)
+    return <Check size={17} className="inline-block" style={{ color: pro ? "var(--gold)" : "var(--accent)" }} aria-label="✓" />;
+  if (value === false) return <span className="text-outline" aria-label="–">&ndash;</span>;
+  return <span className="readout text-sm text-foreground/90">{t(value)}</span>;
 }
 
-/* Free and lifetime Pro share their feature labels and limits with the
- * comparison table. The Pro purchase also includes the in-app Founder badge.
- * Keep pricing.pro_price in every dictionary and the homepage offer in sync.
- */
 type PlanItem = { label: TranslationKey; value?: TranslationKey };
 
+const LIMITS: { label: TranslationKey; free: TranslationKey; pro: TranslationKey }[] = [
+  { label: "pricing.feat_sessions", free: "pricing.feat_sessions_free", pro: "pricing.feat_sessions_pro" },
+  { label: "pricing.feat_waypoints", free: "pricing.feat_waypoints_free", pro: "pricing.feat_waypoints_pro" },
+  { label: "pricing.feat_vault", free: "pricing.feat_vault_free", pro: "pricing.feat_vault_pro" },
+  { label: "pricing.feat_presets", free: "pricing.feat_presets_free", pro: "pricing.feat_presets_pro" },
+];
+
 const FREE_ITEMS: PlanItem[] = [
-  { label: "pricing.feat_gps", value: "pricing.feat_gps_free" },
-  { label: "pricing.feat_sessions", value: "pricing.feat_sessions_free" },
-  { label: "pricing.feat_finds", value: "pricing.feat_finds_free" },
-  { label: "featuretag.waypoints", value: "pricing.feat_waypoints_free" },
-  { label: "pricing.feat_vault", value: "pricing.feat_vault_free" },
+  { label: "pricing.plan_free_finds" },
+  { label: "pricing.feat_forecast", value: "pricing.feat_forecast_free" },
   { label: "pricing.feat_livegroup_join" },
 ];
 const PRO_ITEMS: PlanItem[] = [
-  { label: "pricing.feat_sessions", value: "pricing.feat_sessions_pro" },
-  { label: "pricing.feat_finds", value: "pricing.feat_finds_pro" },
+  { label: "pricing.plan_findrecord" },
   { label: "pricing.feat_findsintel" },
-  { label: "pricing.feat_mapoverlay" },
-  { label: "pricing.feat_historicalmap" },
+  { label: "pricing.plan_maps" },
   { label: "pricing.feat_offline" },
   { label: "pricing.feat_perimeter" },
   { label: "pricing.feat_cloudbackup" },
   { label: "pricing.feat_livegroup_host" },
+  { label: "pricing.feat_founder" },
 ];
 
 function PlanList({ items, color }: { items: PlanItem[]; color: string }) {
   const { t } = useI18n();
   return (
-    <ul className="mt-7 mb-8 space-y-3 text-[15px] text-foreground/90 leading-snug">
+    <ul className="mt-5 space-y-2.5 text-[15px] text-foreground/90 leading-snug">
       {items.map((item) => (
         <li key={item.label} className="flex gap-3">
-          <Check size={18} className="mt-0.5 shrink-0" style={{ color }} aria-hidden="true" />
+          <Check size={17} className="mt-0.5 shrink-0" style={{ color }} aria-hidden="true" />
           <span>
             {t(item.label)}
             {item.value && <span className="text-muted"> · {t(item.value)}</span>}
@@ -205,39 +172,54 @@ function PlanList({ items, color }: { items: PlanItem[]; color: string }) {
   );
 }
 
+function LimitRows({ side }: { side: "free" | "pro" }) {
+  const { t } = useI18n();
+  return (
+    <dl className="rows mt-6 border-y border-hairline">
+      {LIMITS.map((l) => (
+        <div key={l.label} className="flex items-baseline justify-between gap-4 py-2.5">
+          <dt className="text-[15px] text-foreground/90">{t(l.label)}</dt>
+          <dd className={`readout text-[15px] ${side === "pro" ? "text-foreground" : "text-muted"}`}>{t(l[side])}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function PlanCards() {
   const { t } = useI18n();
   const playUrl = useSitePlayUrl();
-  const btn = "inline-flex w-full items-center justify-center rounded-xl px-6 py-3.5 font-semibold transition-colors";
+  const btn = "press inline-flex min-h-12 w-full items-center justify-center rounded-lg px-6 py-3 font-semibold";
 
   return (
-    <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2 md:items-stretch">
-      <div className="flex flex-col rounded-2xl border border-white/10 bg-[#0a0a18] p-7 md:mt-8">
-        <div className="text-sm font-semibold uppercase tracking-wider text-muted">{t("pricing.free_label")}</div>
-        <div className="mt-5 font-mono text-5xl font-semibold tracking-tight">{t("pricing.free_price")}</div>
-        <div className="mt-1.5 text-sm text-muted">{t("pricing.free_sublabel")}</div>
+    <div className="grid max-w-4xl gap-5 md:grid-cols-2 md:items-stretch">
+      <div className="panel flex flex-col p-6 sm:p-7">
+        <h3 className="st-label">{t("pricing.free_label")}</h3>
+        <div className="readout mt-5 text-5xl font-semibold">{t("pricing.free_price")}</div>
+        <p className="mt-2 text-sm text-muted">{t("pricing.free_sublabel")}</p>
+        <LimitRows side="free" />
         <PlanList items={FREE_ITEMS} color="var(--accent)" />
-        <a href={playUrl} target="_blank" rel="noopener noreferrer" className={`${btn} mt-auto border border-white/20 text-foreground hover:border-white/40`}>
-          {t("pricing.cta_free")}
-        </a>
+        <div className="mt-auto pt-8">
+          <a href={playUrl} target="_blank" rel="noopener noreferrer" className={`${btn} border border-outline text-foreground hover:border-foreground`}>
+            {t("pricing.cta_free")}
+          </a>
+        </div>
       </div>
 
-      <div className="founder-card flex flex-col rounded-2xl bg-gradient-to-b from-[#1c1608] to-[#0f0c06] p-7">
-        <div>
-          <span className="inline-flex rounded-full bg-[var(--st-gold)] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1a1405]">
-            {t("pricing.pro_frequency")}
-          </span>
+      <div className="panel flex flex-col p-6 sm:p-7 !border-[var(--st-gold-edge)]">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="st-label st-label--gold">{t("pricing.pro_label")}</h3>
+          <Badge tone="premium">{t("pricing.pro_frequency")}</Badge>
         </div>
-        <div className="mt-5 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-[var(--st-gold)]">
-          <Crown size={16} aria-hidden="true" />
-          {t("pricing.pro_label")}
+        <div className="readout mt-5 text-5xl font-semibold">{t("pricing.pro_price")}</div>
+        <p className="mt-2 text-sm text-muted">{t("pricing.pro_sublabel")}</p>
+        <LimitRows side="pro" />
+        <PlanList items={PRO_ITEMS} color="var(--gold)" />
+        <div className="mt-auto pt-8">
+          <a href={playUrl} target="_blank" rel="noopener noreferrer" className={`${btn} bg-[var(--gold)] text-[#1a1405] hover:brightness-105`}>
+            {t("pricing.cta_pro")}
+          </a>
         </div>
-        <div className="mt-4 font-mono text-5xl font-semibold tracking-tight">{t("pricing.pro_price")}</div>
-        <div className="mt-1.5 text-sm text-muted">{t("pricing.pro_sublabel")}</div>
-        <PlanList items={PRO_ITEMS} color="var(--st-gold)" />
-        <a href={playUrl} target="_blank" rel="noopener noreferrer" className={`${btn} mt-auto bg-[var(--st-gold)] text-[#1a1405] hover:brightness-110`}>
-          {t("pricing.cta_pro")}
-        </a>
       </div>
     </div>
   );
@@ -247,22 +229,14 @@ export default function PricingTable({ heading = true }: { heading?: boolean }) 
   const { t } = useI18n();
   const [expanded, setExpanded] = useState(false);
 
-  function resolveValue(row: FeatureRow, side: "free" | "pro"): boolean | string {
-    const val = row[side];
-    const key = side === "free" ? row.freeKey : row.proKey;
-    if (val === "string" && key) return t(key);
-    return val as boolean;
-  }
+  const grid = "grid grid-cols-[minmax(0,1fr)_84px_84px] sm:grid-cols-[minmax(0,1fr)_130px_130px] items-baseline gap-x-2";
 
   function renderRow(f: FeatureRow) {
     return (
-      <div
-        key={f.key}
-        className="grid grid-cols-[1fr_76px_76px] sm:grid-cols-[1fr_120px_120px] items-baseline px-4 sm:px-5 py-3 border-t border-white/[0.06]"
-      >
-        <div className="text-sm text-foreground/85">{t(`pricing.feat_${f.key}` as TranslationKey)}</div>
-        <div className="text-center"><Cell value={resolveValue(f, "free")} /></div>
-        <div className="text-center"><Cell value={resolveValue(f, "pro")} /></div>
+      <div key={f.key} className={`${grid} px-4 sm:px-5 py-2.5 border-t border-hairline`}>
+        <div className="text-[15px] text-foreground/90">{t(`pricing.feat_${f.key}` as TranslationKey)}</div>
+        <div className="text-center"><CellValue value={f.free} pro={false} /></div>
+        <div className="text-center"><CellValue value={f.pro} pro /></div>
       </div>
     );
   }
@@ -270,25 +244,24 @@ export default function PricingTable({ heading = true }: { heading?: boolean }) 
   return (
     <section id="pricing" className={heading ? "st-rule py-20 md:py-28" : "pb-20 md:pb-28"}>
       <div className="max-w-6xl mx-auto px-6">
-        {heading && <h2 className="font-display st-h2 mb-10 md:mb-14">{t("pricing.heading")}</h2>}
+        {heading && <h2 className="accent-rule font-display st-h2 mb-10 md:mb-14">{t("pricing.heading")}</h2>}
 
         <PlanCards />
 
         <div className="max-w-4xl mt-16 md:mt-20">
           <h3 className="font-display text-2xl md:text-3xl mb-6">{t("pricing.compare_heading")}</h3>
-          {/* Feature comparison */}
-          <div className="rounded-xl border border-white/10 overflow-hidden">
-            <div className="grid grid-cols-[1fr_76px_76px] sm:grid-cols-[1fr_120px_120px] px-4 sm:px-5 py-3 bg-white/[0.03] text-sm font-semibold">
+          <div className="panel overflow-hidden">
+            <div className={`${grid} px-4 sm:px-5 py-2.5 bg-surface-variant text-sm font-semibold`}>
               <div className="text-muted">{t("pricing.col_feature")}</div>
               <div className="text-center text-muted">{t("pricing.col_free")}</div>
-              <div className="text-center text-accent">{t("pricing.col_pro")}</div>
+              <div className="text-center text-[var(--gold-ink)]">{t("pricing.col_pro")}</div>
             </div>
 
             {expanded
               ? groups.map((g) => (
                   <div key={g.labelKey}>
-                    <div className="px-4 sm:px-5 pt-6 pb-2 border-t border-white/10 text-sm font-semibold text-foreground">
-                      {t(g.labelKey)}
+                    <div className="border-t border-hairline px-4 sm:px-5 pt-6 pb-2.5">
+                      <span className="st-label">{t(g.labelKey)}</span>
                     </div>
                     {g.rows.map((f) => renderRow(f))}
                   </div>
@@ -297,24 +270,11 @@ export default function PricingTable({ heading = true }: { heading?: boolean }) 
 
             <button
               onClick={() => setExpanded((e) => !e)}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3.5 text-sm font-semibold text-foreground hover:bg-white/[0.03] transition-colors border-t border-white/10"
+              className="press w-full flex items-center justify-center gap-2 px-4 py-3.5 text-sm font-semibold text-foreground hover:bg-surface-variant border-t border-hairline"
               aria-expanded={expanded}
             >
               {expanded ? t("pricing.show_less") : t("pricing.show_all").replace("{count}", String(totalCount))}
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className={`transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
-                aria-hidden
-              >
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
+              <ChevronDown size={16} className={`transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
             </button>
           </div>
         </div>

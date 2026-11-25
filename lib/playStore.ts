@@ -96,7 +96,7 @@ export function radarInviteReferrerUrl(
 }
 
 /**
- * Radar hunt codes: 8 chars from a 32-symbol Crockford-style alphabet (no
+ * Radar invite codes: 8 chars from a 32-symbol Crockford-style alphabet (no
  * I/L/O/U). Mirrors the app's `GroupCode` object exactly — same alphabet, same
  * look-alike mapping — so a code that the app would accept is exactly the code
  * this site deep-links.

@@ -2,7 +2,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import MapCompareSlider from "@/components/MapCompareSlider";
 import FeatureBento from "@/components/FeatureBento";
-import StatsBand from "@/components/StatsBand";
 import Reveal from "@/components/Reveal";
 import HowItWorks from "@/components/HowItWorks";
 import FounderNote from "@/components/FounderNote";
@@ -21,7 +20,7 @@ const jsonLdGraph = [
     url: "https://sweeptrack.pro",
     publisher: { "@id": "https://sweeptrack.pro/#org" },
     description:
-      "Metal detecting app for Android. GPS tracking, USGS historical topographic overlays, offline maps, Waypoints, Radar live group positioning, Permission Vault, Detecting Forecast, and 45+ field tools.",
+      "Metal detecting app for Android: GPS session tracking, find logging, an Old Map layer, your own map overlays, offline USGS maps for the US, Radar live group positioning, the Permission Vault, Perimeter Guard, a detecting forecast and Google Drive backup.",
     potentialAction: {
       "@type": "SearchAction",
       target: "https://sweeptrack.pro/features",
@@ -61,7 +60,7 @@ const jsonLdGraph = [
       "Metal Detector GPS App",
     ],
     description:
-      "Metal detecting GPS app with USGS historical topographic map overlay, custom import-your-own map overlays, Finds Intelligence dashboard, offline maps (USGS Imagery and USGS Topo, US only), track overlay, perimeter guard, Waypoints, Radar live group positioning, permission vault, detecting forecast, NOAA tide tables, and Google Drive backup.",
+      "Metal detecting GPS app for Android. Record each session on the satellite map and see the ground you covered, log finds where they came up, read your finds with Finds Intelligence, lay old USGS topo maps or your own scanned maps over the live map, detect as a group with Radar, and keep landowner permissions in the Permission Vault.",
     offers: [
       {
         "@type": "Offer",
@@ -71,7 +70,7 @@ const jsonLdGraph = [
         availability: "https://schema.org/InStock",
         priceValidUntil: "2027-12-31",
         description:
-          "Core GPS tracking, 10 sessions/month, basic find logging, 5 waypoints, 1 Permission Vault entry, 3 themes",
+          "GPS tracking, 10 sessions a month, finds with a type, name, notes and a photo, 5 waypoints, 1 Permission Vault entry, 1 detector preset, joining Radar groups, the forecast for today and tomorrow, 3 color themes",
       },
       {
         "@type": "Offer",
@@ -79,34 +78,32 @@ const jsonLdGraph = [
         priceCurrency: "USD",
         name: "Pro Lifetime",
         availability: "https://schema.org/InStock",
-        description: "One-time purchase for lifetime access to all Pro features, including the in-app Founder badge. Local pricing is shown in Google Play.",
+        description: "One-time purchase for lifetime access to every Pro feature, with the in-app Founder badge. No subscription. Google Play shows the price in local currency.",
       },
     ],
     featureList: [
-      "GPS tracking with 3 base map types (Street, Satellite, Terrain) plus a one-tap USGS Historical Topographic base-map layer covering the US and Romania (Pro)",
-      "Measure tool: distance polylines with per-segment labels, or closed-polygon area in hectares/acres using spherical geometry; save to library or convert to Perimeter Guard with one tap",
-      "Offline maps from USGS Imagery and USGS Topo, available for download in the United States",
-      "Track overlay loads past sessions on the live map with color-coded paths",
-      "Perimeter guard with draw-on-map boundary and leave-zone alerts",
-      "Permission vault with 4 status colors, boundary drawing, expiry reminders, and a permission letter generator",
-      "Detecting Forecast: 0-100 Detecting Score with 7-day outlook, soil moisture, wind, temperature, humidity, and tips",
-      "NOAA tide table with 3, 7, or 14 day ranges from the nearest station",
-      "Google Drive backup and restore of sessions, finds, permissions, and settings",
-      "Find logging: free basic record (type, name, notes, 1 photo); Pro full record with value, 0-40 cm depth, weight, signal/VDI, soil type, video, audio notes, and multiple photos",
-      "Finds Intelligence dashboard (Pro): finds-per-hour, best time of day, breakdowns by detector and site, total collection value over time, and a value-weighted hot-zone map of your most productive ground",
-      "Custom map overlays (Pro): import your own scanned map, parcel sketch, or aerial photo and align it on the live satellite map by drag, pinch, and rotate; precision control-point alignment fits the image with an accuracy readout in meters (Pro feature, unlimited imports)",
-      "Quick pin drop for instant find marking",
-      "Coverage heatmap overlay",
-      "Session comparison: overlay (with blend slider) or split view, 2 to 5 sessions",
-      "Elevation profile per session",
-      "Personal Waypoints: drop, name, categorize (11 categories), and navigate to saved map pins; export to GPX, KML, or CSV (5 free, unlimited with Pro)",
-      "Radar live group positioning from a button on the home map: see your whole detecting group on one live map (join free, host with Pro) with shared waypoints, pings, base point, SOS, and a leave-before-dark countdown",
-      "Night vision red-on-black mode for low-light detecting at dawn and dusk (Pro)",
-      "On-screen compass with return-bearing arrow and 10 cm / 4 in calibrated ruler",
-      "Export sessions as GPX, KML, CSV, or SweepTrack JSON",
-      "9 color themes: 3 free (Steel, Copper, Tactical), 6 more with Pro, plus free High Contrast and Daylight modes",
+      "GPS session tracking on Satellite, Normal and Terrain maps, with time, distance, speed, finds, altitude, heading, accuracy and top speed on screen",
+      "Autosave every minute, with an offer to resume a session after the app was stopped",
+      "Old Map layer (Pro): old USGS topographic maps in the US and three historical series in Romania, with an opacity slider",
+      "Map overlays (Pro): import a scanned map, plat or aerial photo, align it by hand or with control points, with the fit error in meters",
+      "Offline maps (Pro): USGS imagery and USGS topo downloads, United States only",
+      "Past tracks on the live map, up to seven at once, and a coverage heatmap of the current session (Pro)",
+      "Session comparison of 2 to 4 sessions, overlaid with a blend slider or side by side (Pro)",
+      "Find logging: type, name, notes and a photo free; depth, value, weight, VDI, signal strength, soil type, audio, video and up to 5 photos with Pro",
+      "Finds Intelligence (Pro): finds per hour, best time of day, breakdowns by type, detector and site, collection value by month, and a hot-zone map",
+      "Detector presets: 60 models from 12 brands or a custom machine, with your own notes; each find records the detector used",
+      "Waypoints in 11 categories with distance, bearing, navigation and GPX, KML or CSV export (5 free, unlimited with Pro)",
+      "Radar live group map: join free with an 8-character code or QR, start a group with Pro; shared Dig, Find, Rally point and Hazard pins, a base, quick messages, a guide arrow, SOS and a daylight countdown",
+      "Permission Vault with status, dates, landowner signature and calendar reminders; boundary drawing, a request or thank-you letter PDF and Perimeter Guard with Pro",
+      "Perimeter Guard (Pro): warnings at 15, 8 and 3 m from the boundary and an alarm outside it",
+      "Measure tool for distance and area in hectares or acres",
+      "Detecting Forecast with a 0 to 100 conditions index from soil moisture, wind, temperature and rain; 7 days with Pro",
+      "U.S. tide table from NOAA stations, 3, 7 or 14 days (Pro)",
+      "Session export to SweepTrack JSON, GPX, KML or CSV (Pro)",
+      "Google Drive backup with optional AES-256 passphrase encryption and a daily auto-backup (Pro)",
+      "Night Vision red display (Pro), 9 color themes (3 free), Daylight and High Contrast modes",
       "14 languages: English, Romanian, German, Spanish, French, Italian, Portuguese, Dutch, Polish, Russian, Danish, Swedish, Turkish, Hungarian",
-      "Ad-free: no ads and no advertising trackers; crash and usage diagnostics are opt-in and anonymized",
+      "No ads and no advertising trackers; crash and usage diagnostics are opt-in",
     ],
     url: "https://sweeptrack.pro",
     downloadUrl: "https://play.google.com/store/apps/details?id=com.sweeptrack.native",
@@ -121,29 +118,6 @@ const jsonLdGraph = [
     ],
     inLanguage: ["en", "ro", "de", "es", "fr", "it", "pt", "nl", "pl", "ru", "da", "sv", "tr", "hu"],
     publisher: { "@id": "https://sweeptrack.pro/#org" },
-    author: { "@id": "https://sweeptrack.pro/#org" },
-  },
-  {
-    "@type": "SoftwareApplication",
-    "@id": "https://sweeptrack.pro/radar#app",
-    name: "SweepTrack Radar",
-    alternateName: ["Radar", "live group positioning", "Metal Detecting Group Tracker"],
-    applicationCategory: "UtilitiesApplication",
-    applicationSubCategory: "Metal Detecting",
-    operatingSystem: "Android",
-    description:
-      "Free live group-positioning companion app for SweepTrack Pro. See everyone on a detecting trip on one shared map in real time, no account needed. Join free with a code or QR. Radar Premium adds hosting, faster updates, and GPX track export. A SweepTrack Pro purchase includes Radar Premium.",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-      name: "Free",
-      availability: "https://schema.org/PreOrder",
-      priceValidUntil: "2027-12-31",
-      description:
-        "Join unlimited groups free with the live map, SOS, shared base point, shared waypoints, pings, and guide arrows. Radar Premium unlocks hosting, faster 10–15s updates, unlimited saved spots, and GPX track export.",
-    },
-    url: "https://sweeptrack.pro/radar",
     author: { "@id": "https://sweeptrack.pro/#org" },
   },
   {
@@ -188,7 +162,6 @@ export default function LandingPage() {
       <Header />
       <main>
         <Hero />
-        <StatsBand />
         <MapCompareSlider />
         <FeatureBento />
         <Reveal>

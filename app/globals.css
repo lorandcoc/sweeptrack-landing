@@ -1,39 +1,55 @@
 @import "tailwindcss";
 
+/*
+ * The app's own palette. SweepTrack 2.0 is "a field instrument with an
+ * identity": flat panels on a ground tinted with the theme's accent, 1px
+ * hairlines, the accent kept for actions, live values and one short rule.
+ * These are the Tactical theme's dark tones, computed with the app's tone()
+ * (ui/theme/Color.kt, darkTones): placed by luminance, so the contrast pairs
+ * match the app's ThemeContrastTest. The violet-black ground the site had
+ * before is the look the app dropped as "a generated dashboard".
+ */
 :root {
-  --background: #050510;
-  --surface: #0C0C1C;
-  --surface-variant: #13132A;
-  --foreground: #E8E8F0;
-  --muted: #B0B0CC;
-  --accent: #00FF6A;
+  --background: #090E0B;      /* page ground */
+  --surface: #111814;         /* panel */
+  --surface-variant: #1A231E; /* inset plate */
+  --foreground: #EAEEEC;      /* ink, ~16:1 on the ground */
+  --muted: #9FADA5;           /* secondary text, ~8:1 */
+  --hairline: #2A362F;        /* dividers and panel edges */
+  --outline: #67796F;         /* edges of controls, 3:1 */
+  --accent: #00FF6A;          /* Tactical */
   --accent-dim: #00CC55;
-  --accent-glow: rgba(0, 255, 106, 0.15);
+  --on-accent: #090E0B;
+  --gold: #FFD700;            /* the app's gold: Pro, Founder */
+  --gold-ink: #FFD54A;
+  --warning: #FFB833;
+  --danger: #FF4D5E;
 
-  /* ── SweepTrack Pro design system tokens ── */
-  --st-accent: #00FF6A;
-  --st-accent-dim: #00CC55;
-  --st-accent-faint: rgba(0,255,106,0.08);
-  --st-accent-edge: rgba(0,255,106,0.25);
-  --st-amber: #FFB000;
-  --st-amber-faint: rgba(255,176,0,0.10);
-  --st-amber-edge: rgba(255,176,0,0.25);
-  --st-cyan: #00DDFF;
-  --st-cyan-faint: rgba(0,221,255,0.10);
-  --st-cyan-edge: rgba(0,221,255,0.25);
-  --st-orange: #FF6B4A;
-  --st-orange-faint: rgba(255,107,74,0.10);
-  --st-orange-edge: rgba(255,107,74,0.25);
+  /* Older names still read by some components and the blog. */
+  --accent-glow: rgba(0, 255, 106, 0.15);
+  --st-accent: var(--accent);
+  --st-accent-dim: var(--accent-dim);
+  --st-accent-faint: rgba(0, 255, 106, 0.07);
+  --st-accent-edge: rgba(0, 255, 106, 0.45);
+  --st-amber: var(--warning);
+  --st-amber-faint: rgba(255, 184, 51, 0.10);
+  --st-amber-edge: rgba(255, 184, 51, 0.40);
+  --st-cyan: #00CCFF;
+  --st-cyan-faint: rgba(0, 204, 255, 0.10);
+  --st-cyan-edge: rgba(0, 204, 255, 0.40);
+  --st-orange: #FF7A45;
+  --st-orange-faint: rgba(255, 122, 69, 0.10);
+  --st-orange-edge: rgba(255, 122, 69, 0.40);
   --st-blue: #4285F4;
-  --st-bg: #050510;
-  --st-bg-elev: #0A0A18;
-  --st-surface: #0E0E1F;
-  --st-text: #FFFFFF;
-  --st-text-50: rgba(255,255,255,0.50);
-  --st-text-35: rgba(255,255,255,0.35);
-  --st-hairline: rgba(255,255,255,0.06);
-  --st-hairline-strong: rgba(255,255,255,0.12);
-  --st-on-accent: #050510;
+  --st-bg: var(--background);
+  --st-bg-elev: var(--surface);
+  --st-surface: var(--surface);
+  --st-text: var(--foreground);
+  --st-text-50: rgba(234, 238, 236, 0.55);
+  --st-text-35: rgba(234, 238, 236, 0.38);
+  --st-hairline: var(--hairline);
+  --st-hairline-strong: #364539;
+  --st-on-accent: var(--on-accent);
   --st-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --st-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -44,9 +60,13 @@
   --color-surface: var(--surface);
   --color-surface-variant: var(--surface-variant);
   --color-muted: var(--muted);
+  --color-hairline: var(--hairline);
+  --color-outline: var(--outline);
   --color-accent: var(--accent);
   --color-accent-dim: var(--accent-dim);
   --color-accent-glow: var(--accent-glow);
+  --color-on-accent: var(--on-accent);
+  --color-gold: var(--gold);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-display);
@@ -96,34 +116,24 @@ body {
 
 /* Hairline between major sections, like the rules on a printed map sheet. */
 .st-rule {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--hairline);
 }
-
-/* The `reveal`/`visible` classes on the Spotlight demos carry no styles of
-   their own: their `visible` flag starts a demo animation when it scrolls
-   into view. The scroll reveal itself is `.rv` (components/Reveal.tsx), at
-   the end of this file. */
 
 /* ── Phone mockup frame ── */
 .phone-frame {
   position: relative;
-  border-radius: 22px;
+  border-radius: 20px;
   overflow: hidden;
   background: #000;
-  box-shadow:
-    0 25px 80px rgba(0, 0, 0, 0.6),
-    0 0 0 1.5px rgba(255, 255, 255, 0.12),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--st-hairline-strong);
 }
 
-
-/* Smaller screenshots (the trip steps). */
+/* Smaller screenshots (the trip steps, the card crops). */
 .phone-frame--small {
   border-radius: 12px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 @media (min-width: 768px) {
-  .phone-frame--small { border-radius: 18px; }
+  .phone-frame--small { border-radius: 16px; }
 }
 
 /* ── Reduced motion ── */
@@ -190,10 +200,10 @@ details:focus-visible > summary {
 
 /* ── FAQ (native <details>) styles ── */
 .faq-list details {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--hairline);
   padding-block: 18px;
 }
-.faq-list details:first-child { border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.faq-list details:first-child { border-top: 1px solid var(--hairline); }
 .faq-list summary {
   list-style: none;
   cursor: pointer;
@@ -389,933 +399,6 @@ details:focus-visible > summary {
   }
 }
 
-/* ════════════════════════════════════════════════════════════════════
-   Radar section (RadarSection.tsx) — rgx2- namespace.
-   The live-map child (RadarGroupDemo / rgx-) owns its own styles.
-   ════════════════════════════════════════════════════════════════════ */
-
-/* Centerpiece stage — frames the live group-map demo */
-.rgx2-stage {
-  max-width: 720px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* ── Two-app join diagram ── */
-.rgx2-diagram {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.5rem;
-}
-@media (min-width: 768px) {
-  .rgx2-diagram {
-    flex-direction: row;
-    align-items: stretch;
-    gap: 0;
-  }
-}
-
-.rgx2-node {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.55rem;
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-/* Phone glyph carrying an app's tag + title */
-.rgx2-phone {
-  position: relative;
-  width: 100%;
-  max-width: 260px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 1.4rem 1rem 1.1rem;
-  border-radius: 18px;
-  background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    0 1px 8px rgba(0, 0, 0, 0.5),
-    inset 0 0 0 1px color-mix(in srgb, var(--rgx2-tint, #00FF6A) 8%, transparent);
-  transition: border-color 0.3s var(--st-ease);
-}
-.rgx2-phone:hover {
-  border-color: color-mix(in srgb, var(--rgx2-tint, #00FF6A) 32%, transparent);
-}
-.rgx2-phone__notch {
-  width: 34px;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-}
-.rgx2-phone__tag {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  white-space: nowrap;
-}
-.rgx2-phone__title {
-  font-weight: 700;
-  font-size: 0.95rem;
-  line-height: 1.2;
-  color: #fff;
-  text-align: center;
-}
-.rgx2-phone__pings {
-  display: flex;
-  gap: 0.4rem;
-  margin-top: 0.1rem;
-}
-.rgx2-phone__pings i {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  display: block;
-  box-shadow: 0 0 8px currentColor;
-  animation: rgx2-blip 2.4s var(--st-ease) infinite;
-}
-.rgx2-phone__pings i:nth-child(2) { animation-delay: 0.4s; }
-.rgx2-phone__pings i:nth-child(3) { animation-delay: 0.8s; }
-@keyframes rgx2-blip {
-  0%, 60%, 100% { opacity: 0.45; transform: scale(1); }
-  30% { opacity: 1; transform: scale(1.25); }
-}
-
-.rgx2-node__cap {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--muted);
-  text-align: center;
-}
-
-/* Connector between the two apps — arrow + dashed join-code pill */
-.rgx2-link {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  flex: 0 0 auto;
-  padding: 0.5rem 0.25rem;
-}
-@media (min-width: 768px) {
-  .rgx2-link {
-    padding: 0 1.25rem;
-    align-self: flex-start;
-    margin-top: 2.6rem;
-  }
-}
-.rgx2-link__arrow {
-  color: var(--st-accent-edge);
-  display: flex;
-}
-/* Vertical (mobile) arrow → rotate the horizontal glyph */
-.rgx2-link__arrow svg {
-  width: 30px;
-  height: auto;
-  transform: rotate(90deg);
-}
-@media (min-width: 768px) {
-  .rgx2-link__arrow svg {
-    width: 64px;
-    transform: none;
-  }
-}
-.rgx2-code {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--accent);
-  padding: 0.4rem 0.85rem;
-  border-radius: 12px;
-  border: 1px dashed var(--st-accent-edge);
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
-  white-space: nowrap;
-}
-.rgx2-code__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
-  animation: rgx2-pulse 2s var(--st-ease) infinite;
-}
-@keyframes rgx2-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-.rgx2-link__cap {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-align: center;
-}
-
-/* ── Tuck-away long descriptions ── */
-.rgx2-notes {
-  display: grid;
-  gap: 0.6rem;
-}
-@media (min-width: 640px) {
-  .rgx2-notes { grid-template-columns: 1fr 1fr; }
-}
-.rgx2-note {
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(255, 255, 255, 0.02);
-  overflow: hidden;
-}
-.rgx2-note__sum {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.85rem 1rem;
-  font-weight: 600;
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.92);
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-}
-.rgx2-note__sum::-webkit-details-marker { display: none; }
-.rgx2-note__key {
-  width: 9px;
-  height: 9px;
-  border-radius: 3px;
-  flex: 0 0 auto;
-  background: var(--rgx2-tint, var(--accent));
-  box-shadow: 0 0 8px color-mix(in srgb, var(--rgx2-tint, var(--accent)) 60%, transparent);
-}
-.rgx2-note__chev {
-  margin-left: auto;
-  color: var(--muted);
-  flex: 0 0 auto;
-  transition: transform 0.25s var(--st-ease);
-}
-.rgx2-note[open] .rgx2-note__chev { transform: rotate(180deg); }
-.rgx2-note__body {
-  padding: 0 1rem 0.95rem;
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: var(--muted);
-  animation: rgx2-note-open 0.35s var(--st-ease-out);
-}
-@keyframes rgx2-note-open {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ── Four pillar rows — compact icon + title + desc, single line ── */
-.rgx2-pillars {
-  display: grid;
-  gap: 0.6rem;
-}
-@media (min-width: 640px) {
-  .rgx2-pillars { grid-template-columns: 1fr 1fr; }
-}
-.rgx2-pillar {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: start;
-  column-gap: 0.8rem;
-  row-gap: 0.15rem;
-  padding: 0.85rem 1rem;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  transition: border-color 0.25s var(--st-ease);
-}
-.rgx2-pillar:hover { border-color: rgba(255, 255, 255, 0.12); }
-.rgx2-pillar__ic {
-  grid-row: 1 / span 2;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
-  flex: 0 0 auto;
-}
-.rgx2-pillar__title {
-  font-weight: 600;
-  font-size: 0.875rem;
-  line-height: 1.25;
-  color: rgba(255, 255, 255, 0.92);
-}
-.rgx2-pillar__desc {
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-/* ── Reduced motion — drop to static end states ── */
-@media (prefers-reduced-motion: reduce) {
-  .rgx2-phone__pings i { animation: none; opacity: 1; transform: none; }
-  .rgx2-code__dot { animation: none; }
-  .rgx2-note__body { animation: none; }
-  .rgx2-note__chev { transition: none; }
-}
-
-/* ════════════════════════════════════════════════════════════════════
-   SpotlightPerimeter — "Perimeter Guard" live boundary demo (spx-*)
-   10s loop: dot sweeps the field, drifts toward the east edge, the zone
-   chip escalates SAFE → CAUTION → WARNING → TURN BACK, the edge flashes,
-   then it retreats and resets. Timeline starts when .spx-on lands on the
-   wrapper (added by the IntersectionObserver / useReveal).
-   Motion is transform / opacity / stroke-dashoffset / offset-distance only.
-   ════════════════════════════════════════════════════════════════════ */
-
-/* Demo panel shell */
-.spx-demo {
-  border: 1px solid var(--st-hairline);
-  background:
-    radial-gradient(120% 90% at 70% 18%, rgba(0,255,106,0.05), transparent 60%),
-    linear-gradient(160deg, #0A0A18 0%, #050510 100%);
-  box-shadow:
-    0 24px 60px rgba(0,0,0,0.5),
-    inset 0 1px 0 rgba(255,255,255,0.04);
-}
-.spx-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* HUD micro-text (scale bar label, coordinates) */
-.spx-microtext text {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 9px;
-  letter-spacing: 0.06em;
-  fill: var(--st-text-50);
-}
-
-/* ── Boundary line: a calm idle "march" of the dashed outline ── */
-.spx-bound {
-  stroke-dasharray: 7 5;
-  animation: spx-bound-march 6s linear infinite;
-}
-@keyframes spx-bound-march {
-  to { stroke-dashoffset: -24; }
-}
-
-/* ── The painted track behind the dot draws itself across the cycle ── */
-/* pathLength is normalised to 100; dasharray/​offset start fully hidden. */
-.spx-track {
-  stroke-dashoffset: 100;
-  opacity: 0;
-}
-.spx-on .spx-track {
-  animation: spx-track-paint 10s var(--st-ease) infinite;
-}
-@keyframes spx-track-paint {
-  0%   { stroke-dashoffset: 100; opacity: 0; }
-  6%   { opacity: 1; }
-  62%  { stroke-dashoffset: 0;   opacity: 1; }   /* fully painted at the far edge */
-  80%  { stroke-dashoffset: 0;   opacity: 1; }
-  100% { stroke-dashoffset: 100; opacity: 0; }   /* retreat: track fades back */
-}
-
-/* ── The edge segment that flashes red when the dot reaches TURN BACK ── */
-.spx-edge {
-  opacity: 0;
-}
-.spx-on .spx-edge {
-  animation: spx-edge-flash 10s var(--st-ease) infinite;
-}
-@keyframes spx-edge-flash {
-  0%, 58%   { opacity: 0; }
-  62%       { opacity: 1; }
-  66%       { opacity: 0.25; }
-  70%       { opacity: 1; }
-  74%       { opacity: 0.25; }
-  78%       { opacity: 1; }
-  84%, 100% { opacity: 0; }
-}
-
-/* ── The detectorist dot travels WALK_PATH via offset-path ── */
-.spx-dot {
-  offset-distance: 0%;
-  offset-rotate: 0deg;
-}
-.spx-on .spx-dot {
-  animation: spx-dot-travel 10s var(--st-ease-out) infinite;
-}
-@keyframes spx-dot-travel {
-  0%   { offset-distance: 0%; }
-  58%  { offset-distance: 86%; }   /* approaching the east edge */
-  62%  { offset-distance: 92%; }   /* TURN BACK reached */
-  66%  { offset-distance: 92%; }   /* hesitates at the edge */
-  82%  { offset-distance: 100%; }  /* retreats back along the route */
-  100% { offset-distance: 100%; }
-}
-/* Browsers without offset-path: keep the dot at a sensible resting spot. */
-@supports not (offset-path: path("M0 0")) {
-  .spx-dot { transform: translate(200px, 150px); }
-  .spx-on .spx-dot { animation: none; }
-}
-
-/* Dot glow halo + bright core */
-.spx-dotGlow {
-  fill: rgba(0,255,106,0.22);
-  filter: blur(2px);
-}
-.spx-on .spx-dotGlow {
-  animation: spx-dot-breathe 2.2s var(--st-ease) infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-@keyframes spx-dot-breathe {
-  0%, 100% { opacity: 0.55; transform: scale(0.9); }
-  50%      { opacity: 1;    transform: scale(1.25); }
-}
-.spx-dotCore {
-  fill: var(--st-accent);
-  stroke: #050510;
-  stroke-width: 1.2;
-}
-
-/* ── Haptic arcs radiating from the dot — two staggered rings ── */
-/* Hidden by default; each tone lights only during its phase. */
-.spx-arcs { opacity: 0; }
-.spx-arc {
-  fill: none;
-  stroke-width: 1.6;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.spx-arcs--warn   .spx-arc { stroke: var(--st-amber); }
-.spx-arcs--danger .spx-arc { stroke: #FF4D4D; }
-
-/* WARNING phase pulses the amber arcs; TURN BACK pulses the red arcs. */
-.spx-on .spx-arcs--warn {
-  animation: spx-arcs-warn 10s var(--st-ease) infinite;
-}
-.spx-on .spx-arcs--danger {
-  animation: spx-arcs-danger 10s var(--st-ease) infinite;
-}
-.spx-on .spx-arcs--warn .spx-arc {
-  animation: spx-arc-radiate 1.1s var(--st-ease-out) infinite;
-}
-.spx-on .spx-arcs--danger .spx-arc {
-  animation: spx-arc-radiate 0.7s var(--st-ease-out) infinite;
-}
-.spx-on .spx-arc--2 { animation-delay: 0.35s; }
-
-/* Gate visibility per phase (warn ≈ 40–58%, danger ≈ 60–80%). */
-@keyframes spx-arcs-warn {
-  0%, 38%   { opacity: 0; }
-  42%, 56%  { opacity: 1; }
-  60%, 100% { opacity: 0; }
-}
-@keyframes spx-arcs-danger {
-  0%, 58%   { opacity: 0; }
-  62%, 80%  { opacity: 1; }
-  84%, 100% { opacity: 0; }
-}
-/* Each arc expands + fades, the haptic "tap". */
-@keyframes spx-arc-radiate {
-  0%   { transform: scale(0.5); opacity: 0.9; }
-  100% { transform: scale(2.2); opacity: 0; }
-}
-
-/* ── Zone chip stack — exactly one visible per phase, top-right ── */
-.spx-chips {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 4;
-  pointer-events: none;
-}
-.spx-chip {
-  position: absolute;
-  top: 0;
-  right: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: rgba(5,5,16,0.82);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--st-hairline);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--st-text);
-  opacity: 0;
-}
-.spx-chip__dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--st-accent);
-  box-shadow: 0 0 8px currentColor;
-  flex-shrink: 0;
-}
-.spx-chip__dist {
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  color: var(--st-text-50);
-}
-/* Per-zone accent colours */
-.spx-chip--safe    { color: var(--st-accent); border-color: var(--st-accent-edge); }
-.spx-chip--safe    .spx-chip__dot { background: var(--st-accent); color: var(--st-accent); }
-.spx-chip--caution { color: var(--st-amber);  border-color: var(--st-amber-edge); }
-.spx-chip--caution .spx-chip__dot { background: var(--st-amber); color: var(--st-amber); }
-.spx-chip--warning { color: var(--st-orange); border-color: var(--st-orange-edge); }
-.spx-chip--warning .spx-chip__dot { background: var(--st-orange); color: var(--st-orange); }
-.spx-chip--danger  { color: #FF4D4D; border-color: rgba(255,77,77,0.35); }
-.spx-chip--danger  .spx-chip__dot { background: #FF4D4D; color: #FF4D4D; }
-
-/* Each chip is shown only during its slice of the 10s loop (swapin/out). */
-.spx-on .spx-chip--safe    { animation: spx-chip-safe    10s var(--st-ease) infinite; }
-.spx-on .spx-chip--caution { animation: spx-chip-caution 10s var(--st-ease) infinite; }
-.spx-on .spx-chip--warning { animation: spx-chip-warning 10s var(--st-ease) infinite; }
-.spx-on .spx-chip--danger  { animation: spx-chip-danger  10s var(--st-ease) infinite; }
-
-@keyframes spx-chip-safe {
-  0%        { opacity: 0; transform: translateY(-6px); }
-  3%, 36%   { opacity: 1; transform: translateY(0); }
-  40%       { opacity: 0; transform: translateY(-6px); }
-  /* returns to SAFE as the dot retreats */
-  86%       { opacity: 0; transform: translateY(-6px); }
-  90%, 100% { opacity: 1; transform: translateY(0); }
-}
-@keyframes spx-chip-caution {
-  0%, 38%   { opacity: 0; transform: translateY(-6px); }
-  42%, 56%  { opacity: 1; transform: translateY(0); }
-  60%, 100% { opacity: 0; transform: translateY(-6px); }
-}
-@keyframes spx-chip-warning {
-  0%, 58%   { opacity: 0; transform: translateY(-6px); }
-  62%, 70%  { opacity: 1; transform: translateY(0); }
-  74%, 100% { opacity: 0; transform: translateY(-6px); }
-}
-@keyframes spx-chip-danger {
-  0%, 72%   { opacity: 0; transform: translateY(-6px); }
-  76%, 84%  { opacity: 1; transform: translateY(0); }
-  88%, 100% { opacity: 0; transform: translateY(-6px); }
-}
-
-/* ── Reduced motion: freeze on a clear, meaningful end state ── */
-@media (prefers-reduced-motion: reduce) {
-  .spx-bound { animation: none; }
-  .spx-on .spx-track {
-    animation: none;
-    stroke-dashoffset: 0;   /* show the full painted route */
-    opacity: 1;
-  }
-  .spx-on .spx-edge { animation: none; opacity: 0; }
-  .spx-on .spx-dot {
-    animation: none;
-    offset-distance: 58%;   /* rest near the east edge, inside the field */
-  }
-  .spx-on .spx-dotGlow { animation: none; opacity: 0.7; }
-  .spx-on .spx-arcs,
-  .spx-on .spx-arcs--warn,
-  .spx-on .spx-arcs--danger,
-  .spx-on .spx-arc { animation: none; opacity: 0; }
-  /* Keep just the SAFE chip visible, static. */
-  .spx-on .spx-chip { animation: none; }
-  .spx-on .spx-chip--safe { opacity: 1; transform: none; }
-}
-
-/* ════════════════════════════════════════════════════════════════════
-   SpotlightVault — "Permission Vault" signing ceremony (svx-*)
-   Plays once when .svx-play lands on the wrapper: the A4 letter settles
-   in, the signature draws itself, the APPROVED stamp thumps down, and the
-   two result chips rise. useReveal unobserves after first intersection,
-   so a single forwards-filling run is correct.
-   ════════════════════════════════════════════════════════════════════ */
-
-/* The dark stage the bright letter sits on */
-.svx-stage {
-  position: relative;
-  border-radius: 1rem;
-  border: 1px solid var(--st-hairline);
-  background:
-    radial-gradient(120% 80% at 50% 0%, rgba(0,255,106,0.05), transparent 55%),
-    linear-gradient(160deg, #0A0A18 0%, #050510 100%);
-  box-shadow:
-    0 24px 60px rgba(0,0,0,0.5),
-    inset 0 1px 0 rgba(255,255,255,0.04);
-  overflow: hidden;
-}
-
-/* ── The A4 permission letter — the one bright object ── */
-.svx-paper {
-  border-radius: 6px;
-  background: #FCFBF7;
-  color: #15203A;
-  box-shadow:
-    0 18px 40px rgba(0,0,0,0.45),
-    0 2px 6px rgba(0,0,0,0.3),
-    inset 0 0 0 1px rgba(21,32,58,0.06);
-}
-/* Settle-in: lift, fade and ease onto the stage. */
-.svx-doc {
-  opacity: 0;
-  transform: translateY(18px) scale(0.97);
-}
-.svx-play .svx-doc {
-  animation: svx-doc-settle 0.9s var(--st-ease-out) forwards;
-}
-@keyframes svx-doc-settle {
-  0%   { opacity: 0; transform: translateY(18px) scale(0.97); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-/* ── The landowner's signature draws itself ── */
-/* pathLength normalised to 1; dash hides the stroke, then reveals it. */
-.svx-sig {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-.svx-play .svx-sig {
-  animation: svx-sig-draw 1.5s var(--st-ease) 0.9s forwards;
-}
-@keyframes svx-sig-draw {
-  to { stroke-dashoffset: 0; }
-}
-
-/* ── APPROVED stamp thumps down after the signature ── */
-.svx-stamp {
-  position: absolute;
-  top: -2%;
-  right: 4%;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 12px;
-  border: 2.5px solid #11823F;
-  border-radius: 5px;
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 700;
-  font-size: clamp(11px, 3.4vw, 15px);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #11823F;
-  background: rgba(0,200,90,0.06);
-  /* slight tilt, as if hand-stamped */
-  transform: rotate(-11deg) scale(2.4);
-  transform-origin: center;
-  opacity: 0;
-}
-.svx-play .svx-stamp {
-  animation: svx-stamp-thump 0.55s var(--st-ease) 2.5s forwards;
-}
-@keyframes svx-stamp-thump {
-  0%   { opacity: 0; transform: rotate(-11deg) scale(2.4); }
-  60%  { opacity: 1; transform: rotate(-11deg) scale(0.92); }
-  80%  { transform: rotate(-11deg) scale(1.05); }
-  100% { opacity: 1; transform: rotate(-11deg) scale(1); }
-}
-
-/* ── Result chips rise after the stamp lands ── */
-.svx-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--st-accent-edge);
-  background: var(--st-accent-faint);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--st-accent);
-  opacity: 0;
-  transform: translateY(10px);
-}
-.svx-chip svg { flex-shrink: 0; }
-.svx-chip--expiry {
-  border-color: var(--st-amber-edge);
-  background: var(--st-amber-faint);
-  color: var(--st-amber);
-}
-.svx-play .svx-chip--sign {
-  animation: svx-chip-rise 0.55s var(--st-ease-out) 3.0s forwards;
-}
-.svx-play .svx-chip--expiry {
-  animation: svx-chip-rise 0.55s var(--st-ease-out) 3.2s forwards;
-}
-@keyframes svx-chip-rise {
-  0%   { opacity: 0; transform: translateY(10px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-/* ── Reduced motion: show the finished, signed + approved end state ── */
-@media (prefers-reduced-motion: reduce) {
-  .svx-doc { opacity: 1; transform: none; }
-  .svx-play .svx-doc { animation: none; }
-  .svx-sig { stroke-dashoffset: 0; }
-  .svx-play .svx-sig { animation: none; }
-  .svx-stamp { opacity: 1; transform: rotate(-11deg) scale(1); }
-  .svx-play .svx-stamp { animation: none; }
-  .svx-chip { opacity: 1; transform: none; }
-  .svx-play .svx-chip--sign,
-  .svx-play .svx-chip--expiry { animation: none; }
-}
-
-/* ════════════════════════════════════════════════════════════════════
-   SpotlightForecast (sfx-) · SpotlightEngine (sex-)
-   Score-dial and dual-track demos.
-   transform / opacity / stroke-dashoffset only · reduced-motion → end state.
-   ════════════════════════════════════════════════════════════════════ */
-
-/* ───────────────────── SpotlightForecast · sfx- ───────────────────── */
-
-.sfx-panel {
-  --sfx-arc-len: 251.33;          /* π × r80 semicircle path length        */
-  --sfx-arc-target: 20.1;         /* len × (1 − 92/100) → final dashoffset  */
-  --sfx-go-pos: 100.5;            /* len × (1 − 60/100) → GO threshold off  */
-}
-
-/* Dial layout: SVG sits in flow, centre readout overlaps its lower middle */
-.sfx-dial {
-  position: relative;
-  max-width: 280px;
-  margin-inline: auto;
-}
-.sfx-dial__center {
-  position: absolute;
-  left: 50%;
-  bottom: 6%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  text-align: center;
-  pointer-events: none;
-}
-.sfx-dial__num {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 700;
-  font-size: clamp(34px, 7vw, 46px);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-feature-settings: "tnum" 1;
-  color: var(--st-text);
-  transition: color 0.5s var(--st-ease);
-}
-.sfx-go .sfx-dial__num {
-  color: var(--st-accent);
-  text-shadow: 0 0 22px rgba(0, 255, 106, 0.45);
-}
-
-/* Two stacked arcs share the same path. Both start fully retracted
-   (dashoffset = full length) and fill to the 92-score position once the
-   panel reveals. The grey arc is the resting fill; the green arc fades
-   over it when the score crosses the GO threshold (.sfx-go). */
-.sfx-dial__arc,
-.sfx-dial__arc-go {
-  stroke-dasharray: var(--sfx-arc-len);
-  stroke-dashoffset: var(--sfx-arc-len);
-}
-.sfx-dial__arc {
-  stroke: rgba(255, 255, 255, 0.30);
-}
-.sfx-dial__arc-go {
-  stroke: var(--st-accent);
-  opacity: 0;
-  filter: drop-shadow(0 0 6px rgba(0, 255, 106, 0.5));
-  transition: opacity 0.6s var(--st-ease);
-}
-/* Draw both to the score position, timed to match the JS count-up (~2.2s) */
-.sfx-on .sfx-dial__arc {
-  animation: sfx-arc-fill 2.2s var(--st-ease) forwards;
-}
-.sfx-on .sfx-dial__arc-go {
-  animation: sfx-arc-fill 2.2s var(--st-ease) forwards;
-}
-.sfx-go .sfx-dial__arc-go { opacity: 1; }
-.sfx-go .sfx-dial__arc    { opacity: 0.35; } /* let green read on top */
-
-@keyframes sfx-arc-fill {
-  from { stroke-dashoffset: var(--sfx-arc-len); }
-  to   { stroke-dashoffset: var(--sfx-arc-target); }
-}
-
-/* Verdict row — GO chip stamps in, permit glyphs rise just after */
-.sfx-go-chip {
-  animation: sfx-stamp 0.5s var(--st-ease-out) both;
-}
-.sfx-permit {
-  animation: sfx-chip-rise 0.5s var(--st-ease-out) 0.12s both;
-}
-@keyframes sfx-stamp {
-  0%   { opacity: 0; transform: scale(1.35); }
-  60%  { opacity: 1; transform: scale(0.96); }
-  100% { opacity: 1; transform: scale(1); }
-}
-@keyframes sfx-chip-rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Factor bars — three-column grid: label · track · readout */
-.sfx-factors {
-  display: grid;
-  grid-template-columns: minmax(78px, auto) 1fr minmax(40px, auto);
-  align-items: center;
-  column-gap: 14px;
-  row-gap: 14px;
-}
-.sfx-bar__track {
-  position: relative;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-  overflow: hidden;
-}
-.sfx-bar__fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--st-accent-dim), var(--st-accent));
-  box-shadow: 0 0 10px rgba(0, 255, 106, 0.4);
-  transform-origin: left center;
-  /* inline width is the target; grow from zero via scaleX */
-  transform: scaleX(0);
-}
-.sfx-on .sfx-bar__fill {
-  animation: sfx-bar-grow 0.9s var(--st-ease-out) both;
-}
-@keyframes sfx-bar-grow {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sfx-dial__arc,
-  .sfx-dial__arc-go {
-    animation: none !important;
-    stroke-dashoffset: var(--sfx-arc-target);
-  }
-  .sfx-dial__arc-go { opacity: 1; }
-  .sfx-dial__arc    { opacity: 0.35; }
-  .sfx-dial__num    { color: var(--st-accent); }
-  .sfx-go-chip,
-  .sfx-permit {
-    animation: none !important;
-    opacity: 1;
-    transform: none;
-  }
-  .sfx-bar__fill {
-    animation: none !important;
-    transform: scaleX(1);
-  }
-}
-
-/* ───────────────────── SpotlightEngine · sex- ─────────────────────── */
-/*
- * Both halves draw the same way: every <path pathLength={1}> is normalised
- * to a 0–1 dash space, so dasharray/offset of 1 = whole path. Paths start
- * fully retracted (offset 1) and draw to 0. The serpentine is one path;
- * the raw recording is six sequenced segments whose draw windows are
- * staggered down a shared 6s timeline, then a 3s hold, looped.
- */
-.sex-path {
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-.sex-raw {
-  stroke: #FF6B6B;
-  filter: drop-shadow(0 0 3px rgba(255, 92, 92, 0.35));
-}
-.sex-raw-dim {                       /* teleport jumps — dimmer, dashed */
-  stroke: rgba(255, 107, 107, 0.45);
-  stroke-width: 1.5;
-  stroke-dasharray: 0.012;           /* dotted look within 0–1 dash space */
-  stroke-dashoffset: 0;
-  opacity: 0;
-}
-.sex-clean {
-  stroke: var(--st-accent);
-  stroke-width: 2.5;
-  filter: drop-shadow(0 0 4px rgba(0, 255, 106, 0.45));
-}
-
-/* The total cycle = 9s (6s draw window + 3s hold). Each solid raw segment
-   draws inside its own slice of that window; the two teleport dashes just
-   fade in at their moment. The clean lane draws across the full window. */
-.sex-run .sex-path { animation-duration: 9s; animation-iteration-count: infinite; }
-
-.sex-run .sex-k  { animation-name: sex-draw; animation-timing-function: linear; animation-delay: 0s;    /* 0–0.6s   */ }
-.sex-run .sex-a  { animation-name: sex-draw; animation-timing-function: linear; animation-delay: 0.6s;  /* knot→A   */ }
-.sex-run .sex-t1 { animation-name: sex-jump; animation-timing-function: linear; animation-delay: 2.0s;  /* teleport */ }
-.sex-run .sex-b  { animation-name: sex-draw; animation-timing-function: linear; animation-delay: 2.2s;  /* A→B      */ }
-.sex-run .sex-t2 { animation-name: sex-jump; animation-timing-function: linear; animation-delay: 3.8s;  /* teleport */ }
-.sex-run .sex-c  { animation-name: sex-draw; animation-timing-function: linear; animation-delay: 4.0s;  /* B→C      */ }
-.sex-run .sex-cl { animation-name: sex-draw-clean; animation-timing-function: var(--st-ease-out); animation-delay: 0s; }
-
-/*
- * sex-draw — a segment's draw window is short, then it stays drawn through
- * the hold and resets at the very end of the 9s cycle. Tuned per-segment
- * via animation-delay above; the shape of the keyframes keeps each line
- * visible once drawn until the loop restarts.
- */
-@keyframes sex-draw {
-  0%   { stroke-dashoffset: 1; }
-  18%  { stroke-dashoffset: 0; }   /* drawn ~1.6s after its delay         */
-  92%  { stroke-dashoffset: 0; }   /* hold                                */
-  100% { stroke-dashoffset: 1; }   /* retract for the next cycle          */
-}
-/* Clean serpentine — one smooth draw across the window, held, then reset */
-@keyframes sex-draw-clean {
-  0%   { stroke-dashoffset: 1; }
-  62%  { stroke-dashoffset: 0; }   /* ~5.6s draw                          */
-  93%  { stroke-dashoffset: 0; }   /* hold                                */
-  100% { stroke-dashoffset: 1; }
-}
-/* Teleport dashes — no draw, just blink into view at their moment */
-@keyframes sex-jump {
-  0%, 100% { opacity: 0; }
-  3%       { opacity: 1; }
-  90%      { opacity: 1; }
-  95%      { opacity: 0; }
-}
-
-.sex-readout {
-  letter-spacing: 0.01em;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sex-run .sex-path,
-  .sex-path {
-    animation: none !important;
-    stroke-dashoffset: 0;          /* show the full recorded track        */
-  }
-  .sex-raw-dim {
-    opacity: 1;
-    stroke-dashoffset: 0;
-  }
-}
-
 /* ============================================================
    MapCompareSlider — mcx-  (satellite/historical divider compare)
    --mcx-pos (0–100) is the single source of truth: it drives the
@@ -1358,7 +441,7 @@ details:focus-visible > summary {
   margin: -18px 0 0 -18px;
   border-radius: 999px;
   background: var(--accent);
-  color: #050510;
+  color: var(--on-accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1376,652 +459,44 @@ details:focus-visible > summary {
   bottom: 12px;
   z-index: 2;
   padding: 3px 8px;
-  border-radius: 6px;
-  background: rgba(5, 5, 16, 0.8);
+  border-radius: 8px;
+  background: rgba(9, 14, 11, 0.88);
   color: #fff;
   font-size: 12px;
   font-weight: 500;
   pointer-events: none;
 }
 
-/* ============================================================
-   RadarGroupDemo — rgx-  (15s self-running live group map)
-   Animated elements carry .rgx-anim and declare their keyframe
-   (--rgx-anim) + phase (--rgx-delay) inline. They only play once
-   the container has .rgx-live (scrolled into view). All motion is
-   transform / opacity / offset-distance — main-thread-free.
-   ============================================================ */
-
-.rgx-map {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 640 / 440;
-  border-radius: 18px;
-  overflow: hidden;
-  background:
-    radial-gradient(120% 90% at 30% 20%, rgba(0, 255, 106, 0.05), transparent 60%),
-    linear-gradient(160deg, #0A0A18 0%, #050510 100%);
-  border: 1px solid var(--st-hairline);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02), 0 24px 64px rgba(0, 0, 0, 0.5);
-}
-.rgx-map svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* Shared timeline driver. Before .rgx-live every animated element sits
-   at its keyframe's intended start (held by animation-fill-mode:both
-   on the live state); pre-live we simply keep them invisible/idle so
-   the choreography reads as a single coordinated start. */
-.rgx-anim {
-  animation-duration: 15s;
-  animation-iteration-count: infinite;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-  animation-play-state: paused;
-  animation-name: none;
-}
-.rgx-live .rgx-anim {
-  animation-name: var(--rgx-anim);
-  animation-delay: var(--rgx-delay, 0s);
-  animation-play-state: running;
-}
-
-/* ── Ping blooms — three expanding amber rings per waypoint ──
-   The 15s loop holds the ring collapsed/invisible except for the
-   brief window after its delay. */
-.rgx-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0;
-}
-@keyframes rgx-ping {
-  0%   { transform: scale(0.18); opacity: 0; }
-  2%   { transform: scale(0.2);  opacity: 0.85; }
-  12%  { transform: scale(1);    opacity: 0; }
-  100% { transform: scale(1);    opacity: 0; }
-}
-/* SOS — sharper, brighter red double-pulse. */
-@keyframes rgx-sos {
-  0%   { transform: scale(0.2);  opacity: 0; }
-  2%   { transform: scale(0.24); opacity: 0.95; }
-  10%  { transform: scale(1.05); opacity: 0; }
-  100% { transform: scale(1.05); opacity: 0; }
-}
-
-/* ── Members — gliding on looping offset-paths ──
-   Each member rides its own motion path; convergence toward the SOS
-   point at t≈9s is baked into the path geometry. offset-rotate keeps
-   plain dots upright; the "you" wedge turns to its heading. */
-.rgx-mem {
-  offset-rotate: 0deg;
-  offset-distance: 0%;
-}
-.rgx-mem--you {
-  offset-rotate: auto;
-}
-
-/* Per-member paths (viewBox 0 0 640 440). offset-anchor centers the
-   group on the path. The single shared keyframe just runs distance
-   0→100%; the differing geometry lives in offset-path. */
-@keyframes rgx-travel {
-  to { offset-distance: 100%; }
-}
-.rgx-mem--cyan {
-  offset-path: path("M150 110 C 280 70 400 120 505 205 C 470 250 480 300 460 318 C 360 360 220 320 160 240 C 120 180 120 140 150 110 Z");
-}
-.rgx-mem--amber {
-  offset-path: path("M520 150 C 560 220 540 300 460 318 C 420 326 380 300 360 260 C 330 200 360 140 430 120 C 470 110 505 120 520 150 Z");
-}
-.rgx-mem--violet {
-  offset-path: path("M300 260 C 360 300 430 320 460 318 C 470 318 470 318 466 320 C 430 360 340 360 280 320 C 230 286 240 250 300 260 Z");
-}
-.rgx-mem--you {
-  offset-path: path("M120 360 C 200 320 300 300 380 280 C 440 264 470 300 460 318 C 420 360 300 380 200 392 C 140 398 90 388 120 360 Z");
-}
-
-/* @supports fallback for engines without offset-path: drift the groups
-   with a gentle translate so the demo still feels alive rather than
-   sitting frozen at the path origin. */
-@supports not (offset-path: path("M0 0 L1 1")) {
-  .rgx-mem { offset-distance: unset; }
-  @keyframes rgx-travel {
-    0%   { transform: translate(0, 0); }
-    25%  { transform: translate(40px, -24px); }
-    50%  { transform: translate(0, 28px); }
-    75%  { transform: translate(-32px, 6px); }
-    100% { transform: translate(0, 0); }
-  }
-}
-
-/* ── Chips (HUD labels + floating ping/SOS callouts) ── */
-.rgx-chip {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(5, 5, 16, 0.8);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--st-hairline);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--st-text);
-  white-space: nowrap;
-  z-index: 4;
-}
-
-/* Static HUD chips */
-.rgx-chip--day   { top: 14px; right: 14px; color: var(--st-text-50); }
-.rgx-chip--base {
-  transform: translate(-50%, -50%);
-  color: var(--st-accent);
-  border-color: var(--st-accent-edge);
-  background: rgba(5, 5, 16, 0.7);
-}
-
-/* Floating ping / SOS chips — placed inline, lifted on a timed cue */
-.rgx-float {
-  transform: translate(-50%, -50%);
-  opacity: 0;
-}
-.rgx-chip--ping { border-color: var(--st-amber-edge); color: var(--st-amber); }
-.rgx-chip--sos  { border-color: rgba(255, 92, 92, 0.45); color: #FF8B8B; }
-
-/* Ping chip rises into place just after its bloom, holds, fades. */
-@keyframes rgx-chip-rise {
-  0%   { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); }
-  3%   { opacity: 1; transform: translate(-50%, -50%); }
-  20%  { opacity: 1; transform: translate(-50%, -50%); }
-  26%  { opacity: 0; transform: translate(-50%, calc(-50% - 6px)); }
-  100% { opacity: 0; transform: translate(-50%, calc(-50% - 6px)); }
-}
-/* SOS chip drops in below the violet member during the alert window. */
-@keyframes rgx-chip-sos {
-  0%   { opacity: 0; transform: translate(-50%, calc(-50% - 8px)); }
-  3%   { opacity: 1; transform: translate(-50%, -50%); }
-  30%  { opacity: 1; transform: translate(-50%, -50%); }
-  36%  { opacity: 0; transform: translate(-50%, calc(-50% + 6px)); }
-  100% { opacity: 0; transform: translate(-50%, calc(-50% + 6px)); }
-}
-
-/* ── HUD micro-labels — scale bar + coordinates ── */
-.rgx-coords {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  color: var(--st-text-50);
-  z-index: 4;
-}
-.rgx-scale {
-  display: inline-block;
-  width: 34px;
-  height: 6px;
-  border: 1px solid var(--st-text-35);
-  border-top: none;
-  border-radius: 0 0 1px 1px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  /* Static meaningful end state: hold the map populated and calm.
-     Members rest along their paths, blooms/chips settle visible so
-     the story (pings dropped, SOS raised) still reads, but nothing
-     moves while it is being read. */
-  .rgx-live .rgx-anim,
-  .rgx-anim {
-    animation: none !important;
-  }
-  .rgx-mem { offset-distance: 35%; }
-  .rgx-mem--violet { offset-distance: 50%; }
-  .rgx-mem--you { offset-distance: 20%; }
-  .rgx-ring { opacity: 0.5; }
-  .rgx-float { opacity: 1; transform: translate(-50%, -50%); }
-}
-
-/* ════════════════════════════════════════════════════════════════════
-   Pro 2.0 spotlights — SpotlightFindsIntel (sfi-) · SpotlightMapOverlay (smo-)
-   Hot-zone scatter + own-map alignment demos.
-   transform / opacity only · reduced-motion → end state.
-   ════════════════════════════════════════════════════════════════════ */
-
-/* ───────────────────── SpotlightFindsIntel · sfi- ───────────────────── */
-.sfi-map {
-  position: relative;
-  height: 152px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse 38% 50% at 72% 34%, rgba(255, 176, 0, 0.14), transparent 60%),
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 100% 25%,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 20% 100%,
-    linear-gradient(160deg, rgba(0, 221, 255, 0.05), rgba(5, 5, 16, 0.25));
-}
-@media (min-width: 768px) { .sfi-map { height: 172px; } }
-
-.sfi-find {
-  position: absolute;
-  width: 7px; height: 7px;
-  margin: -3.5px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
-  opacity: 0;
-  transform: scale(0);
-}
-.sfi-find--gold {
-  width: 9px; height: 9px;
-  margin: -4.5px;
-  background: var(--st-amber);
-  box-shadow: 0 0 10px rgba(255, 176, 0, 0.7);
-}
-.sfi-on .sfi-find { animation: sfi-pop 0.5s var(--st-ease-out) both; }
-@keyframes sfi-pop {
-  from { opacity: 0; transform: scale(0); }
-  60%  { opacity: 1; transform: scale(1.25); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-.sfi-hot {
-  position: absolute;
-  width: 90px; height: 90px;
-  margin: -45px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 176, 0, 0.7);
-  background: radial-gradient(circle, rgba(255, 176, 0, 0.16), transparent 65%);
-  opacity: 0;
-  transform: scale(0.4);
-}
-.sfi-on .sfi-hot {
-  animation:
-    sfi-hot-in 0.7s var(--st-ease-out) 0.95s both,
-    sfi-hot-pulse 2.4s var(--st-ease) 1.7s infinite;
-}
-@keyframes sfi-hot-in {
-  from { opacity: 0; transform: scale(0.4); }
-  to   { opacity: 1; transform: scale(1); }
-}
-@keyframes sfi-hot-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 176, 0, 0); }
-  50%      { box-shadow: 0 0 0 7px rgba(255, 176, 0, 0.10); }
-}
-.sfi-hot__label {
-  position: absolute;
-  left: 50%; top: 100%;
-  transform: translate(-50%, 5px);
-  white-space: nowrap;
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--st-amber);
-  background: rgba(5, 5, 16, 0.8);
-  border: 1px solid var(--st-amber-edge);
-  border-radius: 6px;
-  padding: 2px 6px;
-}
-
-.sfi-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 16px;
-}
-.sfi-metric {
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.02);
-  padding: 10px 6px;
-  text-align: center;
-  opacity: 0;
-  transform: translateY(8px);
-}
-.sfi-on .sfi-metric { animation: sfi-rise 0.5s var(--st-ease-out) both; }
-@keyframes sfi-rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: none; }
-}
-.sfi-metric__val {
-  display: block;
-  font-size: 17px;
-  line-height: 1.1;
-  color: var(--st-text);
-  letter-spacing: -0.01em;
-}
-.sfi-metric__label {
-  display: block;
-  margin-top: 4px;
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
-}
-.sfi-value {
-  font-size: clamp(22px, 5vw, 28px);
-  color: var(--st-accent);
-  text-shadow: 0 0 18px rgba(0, 255, 106, 0.35);
-  letter-spacing: -0.01em;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sfi-find { animation: none !important; opacity: 1; transform: scale(1); }
-  .sfi-hot { animation: none !important; opacity: 1; transform: scale(1); }
-  .sfi-metric { animation: none !important; opacity: 1; transform: none; }
-}
-
-/* ───────────────────── SpotlightMapOverlay · smo- ───────────────────── */
-.smo-stage {
-  position: relative;
-  height: 200px;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-@media (min-width: 768px) { .smo-stage { height: 224px; } }
-
-.smo-base {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(120% 90% at 25% 20%, rgba(40, 90, 60, 0.55), transparent 60%),
-    radial-gradient(120% 90% at 80% 85%, rgba(30, 60, 90, 0.5), transparent 60%),
-    #0b1f1a;
-}
-.smo-base::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.5;
-  background-image:
-    linear-gradient(90deg, transparent 49.5%, rgba(255, 255, 255, 0.06) 50%, transparent 50.5%),
-    linear-gradient(0deg, transparent 49.5%, rgba(255, 255, 255, 0.05) 50%, transparent 50.5%);
-  background-size: 60% 100%, 100% 55%;
-  background-repeat: no-repeat;
-}
-
-.smo-overlay {
-  position: absolute;
-  left: 18%; top: 15%;
-  width: 64%; height: 68%;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 200, 120, 0.55);
-  background:
-    repeating-linear-gradient(45deg, transparent 0 8px, rgba(150, 110, 50, 0.12) 8px 9px),
-    linear-gradient(160deg, rgba(214, 184, 130, 0.85), rgba(176, 140, 96, 0.78));
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-  transform: translate(14px, -10px) rotate(-7deg) scale(1.12);
-  opacity: 0.92;
-}
-.smo-on .smo-overlay { animation: smo-align 2.2s var(--st-ease-out) 0.2s both; }
-@keyframes smo-align {
-  from { transform: translate(14px, -10px) rotate(-7deg) scale(1.12); opacity: 0.92; }
-  to   { transform: translate(0, 0) rotate(0) scale(1); opacity: 0.6; }
-}
-
-/* Gesture affordance — the overlay is positioned by hand (drag to move,
-   pinch to scale, twist to rotate). No corner drag-handles exist in-app,
-   so the demo shows a free-move glyph, not grab points. */
-.smo-gesture {
-  position: absolute;
-  left: 6px; top: 6px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px; height: 22px;
-  border-radius: 999px;
-  color: rgba(255, 255, 255, 0.9);
-  background: rgba(5, 5, 16, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  opacity: 0;
-}
-.smo-on .smo-gesture { animation: smo-fade 0.5s var(--st-ease-out) 1.8s both; }
-
-.smo-tag {
-  position: absolute;
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 2px 6px;
-  border-radius: 5px;
-  white-space: nowrap;
-}
-.smo-tag--base {
-  left: 8px; bottom: 8px;
-  color: rgba(255, 255, 255, 0.75);
-  background: rgba(5, 5, 16, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-.smo-tag--your {
-  left: 50%; top: 50%;
-  transform: translate(-50%, -50%);
-  color: #2a1c08;
-  background: rgba(255, 210, 140, 0.92);
-  border: 1px solid rgba(150, 110, 50, 0.5);
-  opacity: 0;
-}
-.smo-on .smo-tag--your { animation: smo-fade 0.5s var(--st-ease-out) 1.8s both; }
-@keyframes smo-fade { from { opacity: 0; } to { opacity: 1; } }
-
-.smo-caption {
-  position: absolute;
-  right: 8px; top: 8px;
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--st-accent);
-  background: rgba(5, 5, 16, 0.7);
-  border: 1px solid var(--st-accent-edge);
-  border-radius: 5px;
-  padding: 2px 6px;
-}
-
-.smo-opacity__track {
-  position: relative;
-  flex: 1;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-}
-.smo-opacity__fill {
-  height: 100%;
-  width: 65%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--st-accent-dim), var(--st-accent));
-  box-shadow: 0 0 10px rgba(0, 255, 106, 0.4);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-.smo-on .smo-opacity__fill { animation: smo-bar 0.9s var(--st-ease-out) 1.2s both; }
-@keyframes smo-bar {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .smo-overlay { animation: none !important; transform: none; opacity: 0.6; }
-  .smo-gesture { animation: none !important; opacity: 1; }
-  .smo-tag--your { animation: none !important; opacity: 1; }
-  .smo-opacity__fill { animation: none !important; transform: scaleX(1); }
-}
-
-/* ─────────────────── SpotlightPrecisionAlign · spa- ─────────────────── */
-.spa-stage {
-  position: relative;
-  height: 200px;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-@media (min-width: 768px) { .spa-stage { height: 224px; } }
-
-.spa-base {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(120% 90% at 25% 20%, rgba(40, 90, 60, 0.5), transparent 60%),
-    radial-gradient(120% 90% at 80% 85%, rgba(30, 60, 90, 0.5), transparent 60%),
-    #0b1f1a;
-}
-.spa-base::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.4;
-  background-image:
-    linear-gradient(90deg, transparent 49.5%, rgba(255, 255, 255, 0.05) 50%, transparent 50.5%),
-    linear-gradient(0deg, transparent 49.5%, rgba(255, 255, 255, 0.05) 50%, transparent 50.5%);
-  background-size: 33% 100%, 100% 33%;
-}
-
-.spa-overlay {
-  position: absolute;
-  left: 16%; top: 14%;
-  width: 68%; height: 70%;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 200, 120, 0.55);
-  background:
-    repeating-linear-gradient(45deg, transparent 0 8px, rgba(150, 110, 50, 0.12) 8px 9px),
-    linear-gradient(160deg, rgba(214, 184, 130, 0.82), rgba(176, 140, 96, 0.75));
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-  transform: translate(18px, -12px) rotate(-6deg) scale(1.12);
-  opacity: 0.9;
-}
-.spa-on .spa-overlay { animation: spa-align 2.2s var(--st-ease-out) 0.2s both; }
-@keyframes spa-align {
-  from { transform: translate(18px, -12px) rotate(-6deg) scale(1.12); opacity: 0.9; }
-  to   { transform: translate(0, 0) rotate(0) scale(1); opacity: 0.78; }
-}
-
-.spa-cp {
-  position: absolute;
-  width: 12px; height: 12px;
-  margin: -6px 0 0 -6px;
-  border-radius: 50%;
-}
-.spa-cp--tgt {
-  background: rgba(0, 255, 106, 0.9);
-  box-shadow: 0 0 9px rgba(0, 255, 106, 0.7);
-  border: 2px solid #06210f;
-}
-.spa-cp--src {
-  background: rgba(255, 180, 90, 0.95);
-  box-shadow: 0 0 9px rgba(255, 170, 70, 0.7);
-  border: 2px solid #2a1c08;
-}
-.spa-cp--s1 { left: 28%; top: 34%; }
-.spa-cp--s2 { left: 68%; top: 70%; }
-.spa-cp--t1 { left: 35%; top: 38%; }
-.spa-cp--t2 { left: 62%; top: 63%; }
-.spa-on .spa-cp--tgt { animation: spa-pulse 1.6s ease-in-out 1.6s 2; }
-@keyframes spa-pulse {
-  0%, 100% { box-shadow: 0 0 9px rgba(0, 255, 106, 0.6); }
-  50% { box-shadow: 0 0 15px rgba(0, 255, 106, 0.95); }
-}
-
-.spa-tag {
-  position: absolute;
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 2px 6px;
-  border-radius: 5px;
-  white-space: nowrap;
-}
-.spa-tag--ground {
-  left: 8px; bottom: 8px;
-  color: rgba(255, 255, 255, 0.75);
-  background: rgba(5, 5, 16, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-.spa-tag--your {
-  left: 8px; top: 8px;
-  color: #2a1c08;
-  background: rgba(255, 210, 140, 0.92);
-  border: 1px solid rgba(150, 110, 50, 0.5);
-}
-
-.spa-locked {
-  position: absolute;
-  right: 8px; bottom: 8px;
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--st-accent);
-  background: rgba(5, 5, 16, 0.72);
-  border: 1px solid var(--st-accent-edge);
-  border-radius: 5px;
-  padding: 2px 6px;
-  opacity: 0;
-}
-.spa-on .spa-locked { animation: spa-fade 0.5s var(--st-ease-out) 2.5s both; }
-@keyframes spa-fade { from { opacity: 0; } to { opacity: 1; } }
-
-.spa-meter {
-  position: relative;
-  flex: 1;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-}
-.spa-meter__fill {
-  display: block;
-  height: 100%;
-  width: 82%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--st-accent-dim), var(--st-accent));
-  box-shadow: 0 0 10px rgba(0, 255, 106, 0.4);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-.spa-on .spa-meter__fill { animation: spa-bar 1s var(--st-ease-out) 2.4s both; }
-@keyframes spa-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-.spa-rms { opacity: 0; }
-.spa-on .spa-rms { animation: spa-fade 0.5s var(--st-ease-out) 2.6s both; }
-
-@media (prefers-reduced-motion: reduce) {
-  .spa-overlay { animation: none !important; transform: translate(0, 0) rotate(0) scale(1); opacity: 0.78; }
-  .spa-cp--tgt { animation: none !important; }
-  .spa-locked { animation: none !important; opacity: 1; }
-  .spa-meter__fill { animation: none !important; transform: scaleX(1); }
-  .spa-rms { animation: none !important; opacity: 1; }
-}
-
 /* ══════════════════════════════════════════════════════════════════════
-   Redesign (2026-09-30), carried over from ro.sweeptrack.pro: a colour per
-   feature, highlighted pricing, and motion that reveals content. Every
-   animation below stops under prefers-reduced-motion, and revealed content
-   stays visible when scripting is off.
+   SweepTrack 2.0 look (2026-11-25). The app's field-instrument system on
+   the web: flat panels with a 1px hairline, sentence-case tags, the accent
+   kept for actions, live values and one short rule, gold only for Pro.
+   No gradients, glows or lifting cards (the app bans them as the marks of a
+   generated dashboard). Motion is a short reveal and controls that give
+   under the pointer; all of it stops under prefers-reduced-motion, and
+   revealed content stays visible when scripting is off.
    ══════════════════════════════════════════════════════════════════════ */
 :root {
-  --st-red: #FF4D5E;
+  --st-red: var(--danger);
   --st-red-faint: rgba(255, 77, 94, 0.10);
-  --st-red-edge: rgba(255, 77, 94, 0.35);
-  --st-gold: #FFC53D;
-  --st-gold-faint: rgba(255, 197, 61, 0.10);
-  --st-gold-edge: rgba(255, 197, 61, 0.40);
+  --st-red-edge: rgba(255, 77, 94, 0.45);
+  --st-gold: var(--gold);
+  --st-gold-faint: rgba(255, 215, 0, 0.07);
+  --st-gold-edge: rgba(255, 215, 0, 0.5);
   --st-sky: #5B8CFF;
   --st-sky-faint: rgba(91, 140, 255, 0.10);
-  --st-sky-edge: rgba(91, 140, 255, 0.35);
+  --st-sky-edge: rgba(91, 140, 255, 0.40);
+  --pa: var(--accent);
+  --pa-faint: var(--st-accent-faint);
+  --pa-edge: var(--st-accent-edge);
 }
 
-/* Reveal on scroll (components/Reveal.tsx toggles .rv-in). */
+/* Reveal on scroll (components/Reveal.tsx toggles .rv-in). Short, like the
+   app's Standard duration, and only a small rise. */
 .rv {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.8s var(--st-ease-out), transform 0.8s var(--st-ease-out);
+  transform: translateY(10px);
+  transition: opacity 0.45s var(--st-ease-out), transform 0.45s var(--st-ease-out);
 }
 .rv.rv-in {
   opacity: 1;
@@ -2031,74 +506,84 @@ details:focus-visible > summary {
   .rv { opacity: 1; transform: none; }
 }
 
-/* Feature cards: lift and light up in their own colour on hover. */
-.fcard {
-  transition: transform 0.35s var(--st-ease-out), border-color 0.35s ease, box-shadow 0.35s ease;
+/* A panel: the app's SolidCard. Flat surface, 1px hairline, 10px corners. */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
 }
-.fcard:hover {
-  transform: translateY(-5px);
-  border-color: var(--c-edge, rgba(255, 255, 255, 0.2));
-  box-shadow: 0 22px 60px -24px var(--c-glow, rgba(0, 0, 0, 0.6));
+/* A panel that is a link: the edge firms up on hover, nothing moves. */
+.panel-link {
+  transition: border-color 0.14s ease;
 }
-.fcard .fcard-img {
-  transition: transform 0.6s var(--st-ease-out);
+.panel-link:hover,
+.panel-link:focus-visible {
+  border-color: var(--outline);
 }
-.fcard:hover .fcard-img {
-  transform: scale(1.04);
+.panel-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-/* Soft colour wash behind a section. */
-.wash-green { background: radial-gradient(60% 70% at 15% 40%, rgba(0, 255, 106, 0.09), transparent 70%); }
-.wash-gold { background: radial-gradient(50% 60% at 80% 40%, rgba(255, 197, 61, 0.10), transparent 70%); }
+/* Controls give under the finger and spring back (the app's pressGive). */
+.press {
+  transition: transform 0.08s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
 
-/* Founder card: a slowly turning gold border, like the app's paywall card. */
-@property --founder-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-.founder-card {
-  position: relative;
-  isolation: isolate;
-}
-.founder-card::before {
+/* The accent rule: a short solid bar under a title, the app's one repeated
+   mark (ScreenHeader). */
+.accent-rule::after {
   content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(from var(--founder-angle), #FFC53D, #7A5A10 25%, #FFE7A3 50%, #7A5A10 75%, #FFC53D);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: founder-turn 7s linear infinite;
-  pointer-events: none;
-  z-index: 1;
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-top: 0.55em;
+  border-radius: 1.5px;
+  background: var(--accent);
 }
-@keyframes founder-turn {
-  to { --founder-angle: 360deg; }
+.accent-rule--gold::after {
+  background: var(--gold);
+}
+
+/* A section label: the app's SectionLabel, a 3x12 bar and sentence case. */
+.st-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--foreground);
+}
+.st-label::before {
+  content: "";
+  flex-shrink: 0;
+  width: 3px;
+  height: 12px;
+  border-radius: 1.5px;
+  background: var(--accent);
+}
+.st-label--gold::before {
+  background: var(--gold);
+}
+
+/* Hairline-divided rows, like the app's DividedColumn. */
+.rows > * + * {
+  border-top: 1px solid var(--hairline);
+}
+
+/* A number with its unit set apart, like the app's readouts. */
+.readout {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .rv { opacity: 1; transform: none; transition: none; }
-  .fcard, .fcard .fcard-img { transition: none; }
-  .fcard:hover, .fcard:hover .fcard-img { transform: none; }
-  .founder-card::before { animation: none; }
-}
-
-/* Page accent (lib/accent.ts sets these per page or per section). */
-:root {
-  --pa: var(--accent);
-  --pa-faint: var(--st-accent-faint);
-  --pa-edge: var(--st-accent-edge);
-}
-.pa-wash {
-  background:
-    radial-gradient(50% 70% at 88% 20%, color-mix(in srgb, var(--pa) 16%, transparent), transparent 70%),
-    radial-gradient(40% 50% at 5% 90%, color-mix(in srgb, var(--pa) 7%, transparent), transparent 70%);
-}
-/* Coloured glow under a phone screenshot (the .phone-frame box-shadow wins
-   over utility shadows, so the glow is a drop-shadow on a wrapper). */
-.phone-glow {
-  filter: drop-shadow(0 30px 45px color-mix(in srgb, var(--pa) 38%, transparent));
+  .press, .press:active { transition: none; transform: none; }
+  .panel-link { transition: none; }
 }

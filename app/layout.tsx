@@ -36,7 +36,7 @@ const sourceSerif = Source_Serif_4({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#050510",
+  themeColor: "#090E0B",
 };
 
 export const metadata: Metadata = {
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     template: "%s | SweepTrack Pro",
   },
   description:
-    "Metal detecting app for Android. GPS tracking, USGS historical topographic overlays, offline maps, Permission Vault, Detecting Forecast, and Cloud Backup. Free download, ad-free.",
+    "Metal detecting app for Android. GPS tracking, old USGS topo map overlays, offline maps for the US, Permission Vault, Detecting Forecast and Cloud Backup. Free download, no ads.",
   keywords: [
     // Primary searches
     "metal detecting app",

@@ -4,16 +4,14 @@ import Footer from "@/components/Footer";
 import GooglePlayButton from "@/components/GooglePlayButton";
 import FeaturesAll from "@/components/FeaturesAll";
 import Screenshots from "@/components/Screenshots";
-import SpotlightForecast from "@/components/SpotlightForecast";
-import { PageHero, PageSection } from "@/components/PageSection";
+import { FeatureShot, PageHero, PageSection } from "@/components/PageSection";
 import { I18nProvider } from "@/lib/i18n";
 import { getDictionary } from "@/lib/getDictionary";
-import { accentStyle } from "@/lib/accent";
 
 const URL = "https://sweeptrack.pro/features";
 const TITLE = "Every Feature in the SweepTrack Pro Metal Detecting App | SweepTrack Pro";
 const DESCRIPTION =
-  "The full toolkit: GPS tracking, map overlays, Finds Intelligence, the Detecting Forecast, offline maps, Radar, Permission Vault, and 45+ more tools in one Android app.";
+  "The full toolkit in SweepTrack 2.0: GPS tracking, map overlays, Finds Intelligence, the Detecting Forecast, offline maps for the US, Radar, the Permission Vault and 45 smaller tools, with Free and Pro marked.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -40,13 +38,20 @@ export default function FeaturesPage() {
     <I18nProvider initialLocale="en" initialDict={dict}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
-      <main style={accentStyle("green")}>
+      <main>
         <PageHero title="Every tool in the metal detecting app" actions={<GooglePlayButton />} note="Android only.">
-          <p>The big tools first, then the 45+ smaller ones that ship in the app today.</p>
+          <p>The forecast first, then the 45 smaller tools in version 2.0, grouped by where you use them. The big ones have their own pages.</p>
         </PageHero>
 
         <PageSection>
-          <SpotlightForecast />
+          <FeatureShot
+            title={dict["spotlight.forecast_title"]}
+            desc={dict["spotlight.forecast_desc"]}
+            bullets={["b1", "b2", "b3", "b4"].map((b) => dict[`spotlight.forecast_${b}`])}
+            src="/screenshots/forecast.webp"
+            alt={dict["screenshots.alt_forecast"]}
+            tier="Free"
+          />
         </PageSection>
 
         <FeaturesAll />

@@ -5,11 +5,10 @@ import Image from "next/image";
 import Badge from "./Badge";
 import Reveal from "./Reveal";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
-import { accentStyle } from "@/lib/accent";
 
 /*
  * Old map vs today. Both images are real screens from the app over the same
- * ground: the USGS historical layer and the satellite base map. The satellite
+ * ground: the Old Map layer (USGS topo) and the satellite base map. The satellite
  * covers the left of the divider. --mcx-pos (0–100) drives both the clip and
  * the handle in CSS. Drag, click or tap anywhere on the stage, or use the
  * arrow keys on the handle.
@@ -98,7 +97,7 @@ export function MapCompareStage({ className = "aspect-[4/5] md:aspect-square" }:
   return (
     <div
       ref={stageRef}
-      className={`mcx-stage relative w-full ${className} rounded-xl overflow-hidden cursor-ew-resize select-none border border-white/10 bg-surface`}
+      className={`mcx-stage relative w-full ${className} rounded-xl overflow-hidden cursor-ew-resize select-none border border-hairline bg-surface`}
       style={{ "--mcx-pos": pos } as CSSProperties}
       onMouseDown={(e) => {
         setDragging(true);
@@ -148,21 +147,18 @@ export function MapCompareStage({ className = "aspect-[4/5] md:aspect-square" }:
   );
 }
 
-/* Homepage section: copy on the left, the comparison stage on the right.
- * Gold is the maps colour across the site, so the section sets it as its
- * accent wherever it is placed. */
+/* Homepage section: copy on the left, the comparison stage on the right. */
 export default function MapCompareSlider() {
   const { t } = useI18n();
   return (
-    <section id="old-maps" className="st-rule relative overflow-hidden py-20 md:py-28" style={accentStyle("gold")}>
-      <div className="wash-gold pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="relative max-w-6xl mx-auto px-6 grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 md:gap-16 items-center">
+    <section id="old-maps" className="st-rule py-20 md:py-28">
+      <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 md:gap-16 items-center">
         <Reveal>
           <div className="flex flex-wrap gap-2">
             <Badge tone="premium">{t("pricing.pro_label")}</Badge>
-            <Badge tone="accent">{t("mapcompare.label_old")}</Badge>
+            <Badge tone="neutral">{t("mapcompare.label_old")}</Badge>
           </div>
-          <h2 className="mt-5 font-display text-[2.1rem] leading-[1.08] sm:text-5xl sm:leading-[1.05] [text-wrap:balance]">
+          <h2 className="accent-rule mt-5 font-display text-[2.1rem] leading-[1.08] sm:text-5xl sm:leading-[1.05] [text-wrap:balance]">
             {t("mapcompare.heading")}
           </h2>
           <p className="mt-5 text-muted text-lg leading-relaxed [text-wrap:pretty]">

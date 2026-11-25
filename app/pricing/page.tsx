@@ -5,13 +5,12 @@ import PricingTable from "@/components/PricingTable";
 import { PageHero } from "@/components/PageSection";
 import { I18nProvider } from "@/lib/i18n";
 import { getDictionary } from "@/lib/getDictionary";
-import { accentStyle } from "@/lib/accent";
 import Badge from "@/components/Badge";
 
 const URL = "https://sweeptrack.pro/pricing";
 const TITLE = "Pricing: Free vs Pro | SweepTrack Pro Metal Detecting App";
 const DESCRIPTION =
-  "SweepTrack Pro is free to start. Pro unlocks unlimited sessions, the full find record, Finds Intelligence, map overlays, offline maps, Radar hosting, and every export format. Pro is a $39.99 one-time purchase for lifetime access. Android.";
+  "SweepTrack Pro is free to start. Pro unlocks unlimited sessions, the full find record, Finds Intelligence, map overlays, offline maps for the US, starting Radar groups and every export format. Pro is a $39.99 one-time purchase for lifetime access, with no subscription. Android.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -38,11 +37,11 @@ export default function PricingPage() {
     <I18nProvider initialLocale="en" initialDict={dict}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
-      <main style={accentStyle("green")}>
+      <main>
         <PageHero badges={<Badge tone="free">Tracking is free</Badge>} title="What SweepTrack Pro costs">
           <p>
-            Tracking is free for good. Pro is a one-time purchase for lifetime access to the map layers,
-            the full find record, the forecast, backups, and every other Pro feature. The price in your
+            Tracking is free for good. Pro is a one-time purchase for lifetime access, with no subscription: the map layers,
+            the full find record, the 7-day forecast, backups and every other Pro feature. The price in your
             local currency is shown in Google Play.
           </p>
         </PageHero>

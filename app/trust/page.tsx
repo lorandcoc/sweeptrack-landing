@@ -5,7 +5,6 @@ import InfoCard from "@/components/InfoCard";
 import { ItemGrid, PageHero, PageSection, TextLink } from "@/components/PageSection";
 import { I18nProvider } from "@/lib/i18n";
 import { getDictionary } from "@/lib/getDictionary";
-import { accentStyle } from "@/lib/accent";
 import Badge from "@/components/Badge";
 
 const URL = "https://sweeptrack.pro/trust";
@@ -69,17 +68,17 @@ const MATRIX: [string, string, string, string, string, string][] = [
     "Finds, photos, video, audio",
     "The find details and media you log",
     "On your device (plus backup)",
-    "No one",
+    "No one; photos and videos you share leave without their location",
     "Until you delete it",
-    "Edit, delete, or export",
+    "Edit or delete anytime",
   ],
   [
     "Radar live group",
-    "Your live position, only while you're in a group with the app open",
+    "Your live position, while you're in a group (also with the screen off, with a notification showing)",
     "A temporary group on our server",
     "Only people who joined with your code",
-    "The group expires in about 12 hours; your entry is removed the moment you leave",
-    "Leave, or pause sharing with ghost mode",
+    "The group expires after 12 hours unless its host extends it; your entry is removed when you leave",
+    "Pause sharing, or leave the group",
   ],
   [
     "Radar saved spots",
@@ -91,11 +90,19 @@ const MATRIX: [string, string, string, string, string, string][] = [
   ],
   [
     "Map overlays",
-    "The map images you import",
+    "The map images you import, stored without their location metadata",
     "On your device (plus backup)",
     "No one",
     "Until you delete them",
     "Delete anytime",
+  ],
+  [
+    "Permission Vault",
+    "Landowner details, dates, signature and site boundary",
+    "On your device, encrypted (plus backup)",
+    "No one, unless you share a letter or an export",
+    "Until you delete it",
+    "Edit, delete or export; screenshots are blocked on its screens",
   ],
   [
     "Weather, tide & forecast",
@@ -114,11 +121,11 @@ const MATRIX: [string, string, string, string, string, string][] = [
     "Stays off by default; toggle in Settings",
   ],
   [
-    "Billing",
-    "None for the core app; purchases go through Google Play",
-    "Google",
-    "Google",
-    "Per Google's policy",
+    "Pro purchase",
+    "Your purchase, checked with an ID from your device",
+    "Google Play and RevenueCat",
+    "Google and RevenueCat, to confirm the purchase",
+    "Per their policies",
     "Manage in Google Play",
   ],
 ];
@@ -137,7 +144,7 @@ export default function TrustPage() {
     <I18nProvider initialLocale="en" initialDict={dict}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
-      <main style={accentStyle("green")}>
+      <main>
         <PageHero badges={<Badge tone="accent">No account · no ads</Badge>} title="What happens to your data">
           <p>
             Detectorists guard their spots. So here is exactly what SweepTrack stores, what stays on your phone, what
@@ -157,10 +164,10 @@ export default function TrustPage() {
           title="Where each piece of data goes"
           intro="One row per feature. If a row says data leaves your phone, it says exactly where and why."
         >
-          <div className="overflow-x-auto rounded-xl border border-white/10">
+          <div className="panel overflow-x-auto">
             <table className="w-full min-w-[820px] text-left text-sm border-collapse">
               <thead>
-                <tr className="bg-white/[0.03]">
+                <tr className="bg-surface-variant">
                   {["Feature", "Data used", "Where it's stored", "Shared with", "Retention", "Your control"].map((h) => (
                     <th key={h} className="px-4 py-3 font-semibold text-foreground whitespace-nowrap">
                       {h}
@@ -170,7 +177,7 @@ export default function TrustPage() {
               </thead>
               <tbody>
                 {MATRIX.map((row) => (
-                  <tr key={row[0]} className="border-t border-white/[0.07]">
+                  <tr key={row[0]} className="border-t border-hairline">
                     <td className="px-4 py-3 align-top font-semibold text-foreground/90">{row[0]}</td>
                     {row.slice(1).map((cell, j) => (
                       <td key={j} className="px-4 py-3 align-top text-muted leading-relaxed">{cell}</td>
@@ -185,23 +192,26 @@ export default function TrustPage() {
         <PageSection title="What the Google Play labels mean">
           <div className="max-w-2xl space-y-4 text-muted leading-relaxed">
             <p>
-              The app&apos;s Google Play listing carries a Data safety section because a few features send data off your
-              phone by design. Radar shares your live position with the group you join. The forecast and tide tools ask a
-              weather provider for data by location. Optional diagnostics, when you switch them on, send anonymized crash
-              and usage data.
+              The app&apos;s Google Play listing carries a Data safety section because some features send data off your
+              phone by design. Radar shares your live position with the group you join. The forecast and tide tools ask
+              their providers for data near a location, and the map, place names and offline downloads come from map
+              services. The feedback form sends your message with the app version, phone model, Android version and
+              language. A Pro purchase is checked through Google Play and RevenueCat. Optional diagnostics, when you
+              switch them on, send anonymized crash and usage data.
             </p>
             <p>
-              That is the whole of it. Your finds and their locations stay on your device, nothing is sold, and nothing
-              feeds advertising. If a Play label looks broader than what you read here, it is covering those specific,
-              optional flows.
+              Your finds and their locations stay on your device unless you back them up to your own Google Drive, nothing
+              is sold, and nothing feeds advertising. If a Play label looks broader than what you read here, it covers
+              those specific flows.
             </p>
           </div>
         </PageSection>
 
         <PageSection title="What you control">
           <p className="max-w-2xl text-muted text-lg leading-relaxed">
-            Export your data to GPX, KML, CSV, or JSON anytime. Delete any session, find, waypoint, or overlay. Leave a
-            Radar group with one tap. Keep diagnostics off for good.
+            Delete any session, find, waypoint or overlay, or erase everything with a factory reset in Settings. Export
+            waypoints to GPX, KML or CSV on any plan, and sessions to JSON, GPX, KML or CSV with Pro. Leave a Radar group
+            with one tap. Keep diagnostics off for good.
           </p>
           <p className="mt-8 flex flex-wrap gap-x-7 gap-y-3">
             <TextLink href="/privacy">Privacy Policy</TextLink>

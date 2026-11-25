@@ -17,15 +17,13 @@ const STEPS: { n: 1 | 2 | 3; shot: StaticImageData; alt: TranslationKey }[] = [
   { n: 3, shot: historyShot, alt: "screenshots.alt_history" },
 ];
 
-const STEP_COLOR: Record<1 | 2 | 3, string> = { 1: "var(--st-cyan)", 2: "var(--accent)", 3: "var(--st-gold)" };
-
 export default function HowItWorks() {
   const { t } = useI18n();
 
   return (
     <section className="st-rule py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-6">
-        <h2 className="font-display st-h2 max-w-2xl mb-12 md:mb-16">{t("howitworks.heading")}</h2>
+        <h2 className="accent-rule font-display st-h2 max-w-2xl mb-12 md:mb-16">{t("howitworks.heading")}</h2>
 
         <ol className="grid gap-12 md:grid-cols-3 md:gap-10">
           {STEPS.map((step) => (
@@ -40,12 +38,8 @@ export default function HowItWorks() {
                 />
               </div>
               <div>
-                <span
-                  className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full font-mono text-sm font-bold text-[#050510]"
-                  style={{ background: STEP_COLOR[step.n] }}
-                  aria-hidden="true"
-                >
-                  {step.n}
+                <span className="readout mb-2 block text-sm text-accent" aria-hidden="true">
+                  0{step.n}
                 </span>
                 <h3 className="font-display text-xl md:text-2xl leading-tight">
                   {t(`howitworks.step${step.n}_title` as TranslationKey)}

@@ -6,7 +6,7 @@ const PLAY_INTERNAL_TEST_URL = "https://play.google.com/apps/internaltest/470145
 export const metadata: Metadata = {
   title: "Internal Test",
   description:
-    "Before SweepTrack Pro hits the Play Store, it ships here. v1.0.1 internal testing track for the first detectorists in.",
+    "New SweepTrack Pro builds land here before they reach everyone on Google Play. The internal testing track.",
   // Page is sharable by direct link only — keep it out of search and out of
   // sitemap.ts. The robots block here reinforces the absence from the index;
   // even if Googlebot stumbles across the URL via a referrer, it ignores it.
@@ -17,16 +17,16 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: "https://sweeptrack.pro/internal-testing" },
   openGraph: {
-    title: "Get the SweepTrack Pro build before launch",
-    description: "Internal testing track. First boots on the ground.",
+    title: "Get new SweepTrack Pro builds first",
+    description: "The internal testing track for new SweepTrack Pro builds.",
     url: "https://sweeptrack.pro/internal-testing",
     siteName: "SweepTrack Pro",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Get the SweepTrack Pro build before launch",
-    description: "Internal testing track. First boots on the ground.",
+    title: "Get new SweepTrack Pro builds first",
+    description: "The internal testing track for new SweepTrack Pro builds.",
   },
 };
 
@@ -44,27 +44,27 @@ export default function InternalTestingPage() {
       {/* Hero */}
       <section className="flex-1 flex items-center justify-center px-6 py-12">
         <div className="max-w-3xl text-center">
-          <p className="font-mono text-xs text-muted tracking-[0.2em] uppercase mb-6">
-            Internal Test · v1.0.1
+          <p className="st-label mb-6">
+            Internal test track
           </p>
 
           <h1 className="font-display text-4xl md:text-6xl leading-[1.05] mb-8 [text-wrap:balance]">
-            First boots on the ground
+            New builds, first
           </h1>
 
           <p className="text-muted text-lg md:text-xl mb-5 leading-relaxed [text-wrap:pretty]">
-            Before SweepTrack Pro reaches Play Store search, it lands here, with the first detectorists to install it, walk it through real sites, and tell me what cracked.
+            SweepTrack Pro is on Google Play. New builds land here first, with the detectorists who install them, walk them through real sites, and tell me what cracked.
           </p>
 
           <p className="text-muted text-base md:text-lg mb-10 leading-relaxed [text-wrap:pretty]">
-            GPS tracking, offline USGS Imagery and USGS Topo maps for the US, USGS historical overlays, Permission Vault with PDF authorization letters, Google Drive backup, Detecting Forecast, Perimeter Guard, 9-theme tactical interface. Some edges are still rough. That&apos;s the point.
+            GPS tracking, offline USGS Imagery and USGS Topo maps for the US, the Old Map layer, Permission Vault with PDF permission letters, Google Drive backup, Detecting Forecast, Perimeter Guard, nine color themes. Some edges are still rough. That&apos;s the point.
           </p>
 
           <a
             href={PLAY_INTERNAL_TEST_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-lg bg-accent text-[#050510] font-semibold text-lg hover:bg-accent-dim transition-colors"
+            className="group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-lg bg-accent text-on-accent font-semibold text-lg hover:bg-accent-dim transition-colors"
           >
             Get the build
             <svg
@@ -91,7 +91,7 @@ export default function InternalTestingPage() {
       {/* Cap notice */}
       <section className="px-6 pb-12">
         <div className="max-w-3xl mx-auto flex justify-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-amber-400/30 bg-amber-500/10 text-amber-300 text-sm">
+          <div className="inline-flex items-center gap-2 rounded-[4px] border border-[var(--st-amber-edge)] px-3 py-1.5 text-[var(--warning)] text-sm">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <circle cx="12" cy="12" r="6" />
             </svg>
@@ -100,7 +100,7 @@ export default function InternalTestingPage() {
         </div>
       </section>
 
-      <footer className="px-6 py-8 text-center text-xs text-muted/60 border-t border-white/[0.06]">
+      <footer className="px-6 py-8 text-center text-xs text-muted/60 border-t border-hairline">
         SweepTrack Pro · by Loriba
       </footer>
     </main>
