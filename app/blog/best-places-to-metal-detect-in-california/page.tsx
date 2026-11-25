@@ -26,22 +26,22 @@ export default function Post() {
           { href: "/blog/metal-detecting-for-beginners", title: "Metal Detecting for Beginners" },
         ]}
       >
-          <p>California&apos;s history runs from Spanish missions to the Gold Rush to Hollywood, and the detecting opportunities match that range. The challenge isn&apos;t finding interesting places &mdash; it&apos;s navigating a patchwork of land management agencies, each with their own rules.</p>
+          <p>California&apos;s history runs from Spanish missions to the Gold Rush to Hollywood, and the detecting opportunities match that range. The challenge isn&apos;t finding interesting places: it&apos;s navigating a patchwork of land management agencies, each with their own rules.</p>
 
           <h2>Gold Rush Era Sites</h2>
           <p>The Sierra Nevada foothills are dotted with former mining camps, supply towns, and stagecoach stops from the 1849 Gold Rush and the decades that followed. Many of these sites are on Bureau of Land Management (BLM) land, which generally allows casual metal detecting. Old mining towns produced coins, tokens, buttons, and everyday items that are still in the ground. Research historical mining district maps to find promising areas.</p>
 
           <h2>Beaches</h2>
-          <p>California has over 800 miles of coastline. Southern California beaches near tourist areas are excellent for modern coins and jewelry, especially after summer weekends. Northern California beaches tend to be less crowded but have their own charm &mdash; storms can expose old shipwreck material along the rugged coast. Rules vary by beach &mdash; some city and county beaches allow detecting, while state beaches generally prohibit it.</p>
+          <p>California has over 800 miles of coastline. Southern California beaches near tourist areas are excellent for modern coins and jewelry, especially after summer weekends. Northern California beaches tend to be less crowded but have their own charm: storms can expose old shipwreck material along the rugged coast. Rules vary by beach: some city and county beaches allow detecting, while state beaches generally prohibit it.</p>
 
           <h2>Old Mining Towns</h2>
           <p>Beyond the Gold Rush, California had silver, copper, and borax mining booms that created and abandoned dozens of towns. Many desert mining towns in eastern California are remarkably well-preserved due to the dry climate. Ghost town sites on BLM land are generally accessible, but always verify land status before detecting.</p>
 
           <h2>River Beds</h2>
-          <p>Metal detecting and gold panning overlap significantly in California. Rivers that carried gold also carried coins, tools, and equipment lost by miners. When water levels drop in late summer, exposed gravel bars and river banks become accessible. Some river areas fall under mining claims &mdash; check for active claims before detecting.</p>
+          <p>Metal detecting and gold panning overlap significantly in California. Rivers that carried gold also carried coins, tools, and equipment lost by miners. When water levels drop in late summer, exposed gravel bars and river banks become accessible. Some river areas fall under mining claims: check for active claims before detecting.</p>
 
           <h2>Desert Ghost Towns</h2>
-          <p>The Mojave and Colorado deserts have ghost towns from mining, railroad, and military eras. The dry desert climate preserves metal objects well. These areas are remote &mdash; bring plenty of water, tell someone where you&apos;re going, and carry offline maps. Cell service is often nonexistent.</p>
+          <p>The Mojave and Colorado deserts have ghost towns from mining, railroad, and military eras. The dry desert climate preserves metal objects well. These areas are remote: bring plenty of water, tell someone where you&apos;re going, and carry offline maps. Cell service is often nonexistent.</p>
 
           <h2>What the Law Says</h2>
           <ul>
@@ -49,7 +49,7 @@ export default function Post() {
             <li>BLM land generally allows casual hobby detecting</li>
             <li>National parks and national monuments prohibit detecting under ARPA</li>
             <li>National forests prohibit detecting for archaeological artifacts</li>
-            <li>City and county beaches and parks vary &mdash; check local rules</li>
+            <li>City and county beaches and parks vary: check local rules</li>
             <li>Active mining claims are off-limits without the claim holder&apos;s permission</li>
             <li>Private land requires landowner permission</li>
           </ul>

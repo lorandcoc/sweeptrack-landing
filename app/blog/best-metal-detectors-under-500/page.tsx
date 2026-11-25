@@ -204,7 +204,7 @@ export default function Post() {
 
           <h2>After you buy</h2>
           <p>
-            A better detector only finds more on ground you have not already searched. SweepTrack Pro draws your path on the map as you walk, so on the next visit you can see which parts of a field or beach you have covered and which you have missed. <Link href="/coverage">Tracking is free</Link> on Android for up to 10 sessions a month, and it works without a signal.
+            A better detector only finds more on ground you have not already searched. SweepTrack Pro draws your path on the map as you walk, so on the next visit you can see which parts of a field or beach you have covered and which you have missed. <Link href="/coverage">Tracking is free</Link> on Android for up to 10 sessions a month, and it works without a signal. Past sessions stay in History, and with Pro the Tracks layer lays them over the live map while you detect.
           </p>
 
           <p className="post-note">

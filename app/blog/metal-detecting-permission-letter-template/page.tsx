@@ -122,7 +122,7 @@ export default function Post() {
 
           <h2>Keeping track of your permissions</h2>
           <p>
-            With more than a few permissions, the details slip: which fields are allowed, who asked you to call first, which one runs out in March. SweepTrack Pro&apos;s <Link href="/permissions">Permission Vault</Link> stores each landowner&apos;s name, contact, status and expiry date, draws the boundary on the map, and adds the expiry date to your calendar. With Pro it also generates the request letter and a thank-you letter as PDFs, the landowner can sign on your phone screen, and Perimeter Guard vibrates when you get close to the boundary. The free plan holds one permission.
+            With more than a few permissions, the details slip: which fields are allowed, who asked you to call first, which one runs out in March. SweepTrack Pro&apos;s <Link href="/permissions">Permission Vault</Link> stores each landowner&apos;s name, contact, status and expiry date, takes the landowner&apos;s signature on your phone screen, and adds the expiry date to your calendar. The free version holds one permission. Pro holds any number and adds the request letter and a thank-you letter as PDFs, a boundary drawn on the map for each site, and Perimeter Guard, which vibrates when you get close to that boundary while you record a session.
           </p>
           <figure className="post-shot">
             <div className="phone-frame phone-frame--small">

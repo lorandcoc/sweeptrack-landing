@@ -4,45 +4,48 @@ import BlogPostFrame from "@/components/BlogPostFrame";
 const SLUG = "detecting-as-a-group-with-radar";
 const TITLE = "Detecting as a Group: Live Positions with Radar";
 const DESCRIPTION =
-  "Radar puts your whole detecting group on one live map inside SweepTrack Pro, with distance to every member, shared waypoints, an SOS, and a shared base point.";
+  "Radar puts your whole detecting group on one live map inside SweepTrack Pro, with distance to every member, shared pins, an SOS, and a shared base point.";
 const IMAGE = "/screenshots/radar.webp";
 const PUBLISHED = "2026-06-24";
+const UPDATED = "2026-11-25";
 
-export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });
+export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED, updatedDate: UPDATED });
 
 export default function Post() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd({ slug: SLUG, title: TITLE, description: DESCRIPTION, image: IMAGE, publishedDate: PUBLISHED })) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd({ slug: SLUG, title: TITLE, description: DESCRIPTION, image: IMAGE, publishedDate: PUBLISHED, updatedDate: UPDATED })) }}
       />
       <BlogPostFrame
         title={TITLE}
         category="guides"
         readTime="4 min"
         publishedDate={PUBLISHED}
+        updatedDate={UPDATED}
         relatedGuides={[
           { href: "/blog/how-to-track-metal-detecting-sessions-gps", title: "How to Track Your Sessions with GPS" },
           { href: "/blog/setting-up-perimeter-guard", title: "Setting Up Perimeter Guard" },
         ]}
       >
-          <p>Detecting with friends usually means a lot of looking up and waving across a field. Radar replaces that with one live map the whole group shares. You see each other move in real time, with distance and direction to every member, plus the safety tools that matter once a group spreads out over open ground. Radar is built into SweepTrack Pro today, reached from the Live Group control on the map.</p>
+          <p>Detecting with friends usually means a lot of looking up and waving across a field. Radar replaces that with one live map the whole group shares. You see each other move, with distance and direction to every member, plus the safety tools that matter once a group spreads out over open ground. Radar is built into SweepTrack Pro: tap the Radar button on the map to open it.</p>
 
           <h2>Join in seconds, with no account</h2>
-          <p>One person starts a group and shares an eight character code or a QR. Everyone else joins by typing the code or scanning it. There is no account, no email, and no sign-up. You join anonymously, and your spot on the map is visible only to the people who have the code.</p>
+          <p>One person starts a group and shares its eight-character code, a QR code, or a link. Everyone else joins by typing the code or scanning the QR. There is no account, no email, and no sign-up: you enter the name the group will see, accept the group rules, and you are in. Anyone who has the code can join and see your position, so share it only with people you know and trust.</p>
 
           <h2>See the whole group at a glance</h2>
-          <p>Each member shows on the map as a marker with their name and a heading arrow, so you know not just where someone is but which way they are facing. The list gives you distance to each person and a last-seen status: live, lagging after about 45 seconds without an update, and stale after 90. You always know whether the dot on the screen is current.</p>
+          <p>Each member shows on the map with their name, in the marker color and icon they chose, and a small arrow shows which way they are heading while they move. The member list gives the distance, bearing, and walking time to each person, and shows a teammate&apos;s battery once it falls to 40 percent or less. A status tells you whether a dot is current: Online, Lagging after about 80 seconds without an update, Stale after about two and a half minutes, or Paused. Stale members move to an Unaccounted list, their last known spot gets a dashed halo, and an alert tells you when a teammate has stopped updating.</p>
 
           <h2>Tools for working a site together</h2>
-          <p>A shared base point marks where the car is, so nobody has to remember the way out. Drop shared waypoints the group can all see, tagged Dig, Found, Rally, or Hazard. Fire a quick ping when words are too slow: Look here, Regroup, or Need a hand. You can also retrace your own route back to the start and watch a daylight countdown that tells you when to head back before dark.</p>
+          <p>A shared base marks where the car is, so nobody has to remember the way out. The person who started the group sets it. Anyone can drop shared pins the whole group sees, marked Dig, Find, Rally point, or Hazard, or keep a Private spot that only you see and that stays on your phone. A guide arrow points you to any member, pin, private spot, or the base. When words are too slow, eight quick messages such as &ldquo;Wait for me&rdquo;, &ldquo;Where are you?&rdquo; and &ldquo;Found something!&rdquo; go to the group with one tap. A daylight chip shows how much light is left, and once a base is set it tells you what time to leave to walk back to it before dark.</p>
 
           <h2>Safety, and your privacy</h2>
-          <p>SOS is the one that counts. Trigger it and the whole group is alerted with your location, and your position keeps updating while the emergency is active, even with the phone in your pocket and the app off screen. That works because Radar runs as a foreground service while you are in a group. It does not ask for always-on background location, it does not track you between trips, and the moment you leave a group your entry is removed. Groups expire on their own after about twelve hours.</p>
+          <p>SOS is the one that counts. After you confirm it, the whole group is alerted with your location, and the app keeps retrying if the alert is not delivered. Your position keeps going out while the SOS is up, even if you had paused sharing, and a teammate&apos;s SOS reaches you with the phone in your pocket. SOS alerts your group only. It does not call emergency services. If the connection drops, the Your position sheet gives you your coordinates to read out over a radio.</p>
+          <p>While you are in a group, Radar keeps sharing with the screen off, and a notification shows that it is. The app asks to run without battery optimization, because some phones otherwise stop sharing in the background. It does not ask for Android&apos;s background location permission, it does not track you between outings, and leaving a group removes your entry. Pause stops new updates whenever you like, and the group keeps your last position until you resume. Groups end after 12 hours, and the person who started one can extend it by another 12.</p>
 
           <h2>Free to join, Pro to host</h2>
-          <p>Joining a group is free, with the live map and every safety tool included. Position updates run every 15, 30, or 60 seconds, set to 30 by default. Hosting your own group requires Pro. A free standalone SweepTrack Radar app, for buddies who do not run Pro, is launching soon on Google Play, and Pro subscribers will unlock its premium tier automatically.</p>
+          <p>Joining a group is free, with the live map and every safety tool included. Starting a group requires Pro. Positions update about every 30 seconds, or every 60 seconds with Battery saver on or the battery at 15 percent or less, unless you are recording a session. For now, everyone in the group uses the SweepTrack Pro app, which is free to install. A separate SweepTrack Radar app is not on Google Play yet.</p>
       </BlogPostFrame>
     </>
   );

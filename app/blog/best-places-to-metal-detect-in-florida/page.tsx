@@ -26,7 +26,7 @@ export default function Post() {
           { href: "/blog/where-to-metal-detect-near-me", title: "Where to Metal Detect Near Me" },
         ]}
       >
-          <p>Florida might be the single best state in the US for metal detecting. Centuries of shipwrecks, 1,350 miles of coastline, year-round detecting weather, and millions of tourists dropping things on beaches every year. If you&apos;re a Florida detectorist, you&apos;re sitting on a goldmine &mdash; sometimes literally.</p>
+          <p>Florida might be the single best state in the US for metal detecting. Centuries of shipwrecks, 1,350 miles of coastline, year-round detecting weather, and millions of tourists dropping things on beaches every year. If you&apos;re a Florida detectorist, you&apos;re sitting on a goldmine: sometimes literally.</p>
 
           <h2>Beaches</h2>
           <p>Florida beaches are the bread and butter of the hobby here. The Atlantic coast, particularly the stretch known as the Treasure Coast, has a history of Spanish shipwrecks dating to the 1700s. After storms, old coins and artifacts occasionally wash ashore. Gulf Coast beaches are excellent for modern jewelry and coins, especially near resort areas.</p>
@@ -36,7 +36,7 @@ export default function Post() {
           <p>Florida&apos;s springs and freshwater swimming areas are often overlooked. People have been swimming, picnicking, and losing things in these spots for over a century. Natural springs with sandy bottoms can produce old coins, jewelry, and artifacts from the early settlement era.</p>
 
           <h2>Old Homestead Sites</h2>
-          <p>Florida was sparsely settled outside the coast until the early 1900s. Abandoned homesteads in rural areas &mdash; particularly in northern and central Florida &mdash; can produce Civil War era relics, old coins, and domestic artifacts. Research county records and old plat maps to locate former settlement sites on private land.</p>
+          <p>Florida was sparsely settled outside the coast until the early 1900s. Abandoned homesteads in rural areas, particularly in northern and central Florida, can produce Civil War era relics, old coins, and domestic artifacts. Research county records and old plat maps to locate former settlement sites on private land.</p>
 
           <h2>State Forests</h2>
           <p>Some Florida state forests allow metal detecting with restrictions. Check the specific forest&apos;s management plan before you go. National forests in Florida generally allow casual hobby detecting in non-sensitive areas, but always verify with the district ranger office.</p>
@@ -44,8 +44,8 @@ export default function Post() {
           <h2>What the Law Says</h2>
           <ul>
             <li>Public beaches are generally open to detecting in Florida</li>
-            <li>State parks are off-limits &mdash; detecting is prohibited</li>
-            <li>State forests vary &mdash; check individual forest rules</li>
+            <li>State parks are off-limits: detecting is prohibited</li>
+            <li>State forests vary: check individual forest rules</li>
             <li>Sovereign submerged lands (rivers, lakes, ocean bottom) require permits for artifact recovery</li>
             <li>The Archaeological Resources Protection Act (ARPA) applies on federal land</li>
             <li>Private land requires landowner permission</li>

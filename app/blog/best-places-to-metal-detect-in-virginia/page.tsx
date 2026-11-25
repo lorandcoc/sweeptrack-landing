@@ -38,7 +38,7 @@ export default function Post() {
           <p>Before bridges, rivers were crossed at shallow fords. These natural crossing points concentrated traffic for centuries. Items were dropped, wagons overturned, and camps were made at fording locations. Old maps often mark these crossings explicitly. Many are on private land now and can be extremely productive.</p>
 
           <h2>Beaches</h2>
-          <p>Virginia&apos;s Atlantic coast beaches, particularly around resort and tourist areas, produce modern coins and jewelry. The Chesapeake Bay shoreline has older history &mdash; colonial-era sites along the bay have produced some remarkable finds over the years. Check local beach rules before detecting.</p>
+          <p>Virginia&apos;s Atlantic coast beaches, particularly around resort and tourist areas, produce modern coins and jewelry. The Chesapeake Bay shoreline has older history: colonial-era sites along the bay have produced some remarkable finds over the years. Check local beach rules before detecting.</p>
 
           <h2>Old Tavern and Inn Sites</h2>
           <p>Virginia&apos;s colonial road network was dotted with taverns and ordinaries (colonial inns). These were social hubs where people gathered, drank, gambled, and lost things. Many tavern sites are documented in county histories but have been farmland for centuries. Private land with permission is the way to access these sites.</p>
@@ -51,7 +51,7 @@ export default function Post() {
             <li>ARPA is strictly enforced on all federal land in Virginia</li>
             <li>The Virginia Antiquities Act protects archaeological sites on state-owned land</li>
             <li>State parks and state-owned historic sites prohibit detecting</li>
-            <li>City and county parks vary &mdash; always check local ordinances</li>
+            <li>City and county parks vary: always check local ordinances</li>
             <li>Private land with written landowner permission is the safest and most productive option</li>
           </ul>
 

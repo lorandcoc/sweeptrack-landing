@@ -51,7 +51,7 @@ export default function Post() {
           </ul>
 
           <h2>Scheduled Monuments</h2>
-          <p>It is a criminal offense to metal detect on a Scheduled Monument without consent from Historic England (or the equivalent bodies in Scotland, Wales, and Northern Ireland). Scheduled Monuments include ancient burial sites, Roman forts, medieval castles, and thousands of other protected sites. Penalties are severe. Always check whether a site is scheduled before detecting &mdash; the National Heritage List for England has a searchable map.</p>
+          <p>It is a criminal offense to metal detect on a Scheduled Monument without consent from Historic England (or the equivalent bodies in Scotland, Wales, and Northern Ireland). Scheduled Monuments include ancient burial sites, Roman forts, medieval castles, and thousands of other protected sites. Penalties are severe. Always check whether a site is scheduled before detecting: the National Heritage List for England has a searchable map.</p>
 
           <h2>The Code of Practice</h2>
           <p>The Code of Practice for Responsible Metal Detecting in England and Wales sets out standards that responsible detectorists follow:</p>
@@ -60,7 +60,7 @@ export default function Post() {
             <li>Record your find locations accurately</li>
             <li>Report all treasure finds within 14 days</li>
             <li>Report non-treasure finds to the PAS</li>
-            <li>Leave the land as you found it &mdash; fill all holes</li>
+            <li>Leave the land as you found it: fill all holes</li>
             <li>Do not detect on Scheduled Monuments or protected sites</li>
           </ul>
 

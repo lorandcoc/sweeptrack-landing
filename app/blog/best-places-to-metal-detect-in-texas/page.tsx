@@ -3,7 +3,7 @@ import BlogPostFrame from "@/components/BlogPostFrame";
 
 const SLUG = "best-places-to-metal-detect-in-texas";
 const TITLE = "Best Places to Metal Detect in Texas";
-const DESCRIPTION = "From Gulf Coast beaches to ghost towns and old ranches, here are the best types of locations for metal detecting in Texas — plus what the law says.";
+const DESCRIPTION = "From Gulf Coast beaches to ghost towns and old ranches, here are the best types of locations for metal detecting in Texas, plus what the law says.";
 const IMAGE = "/screenshots/session-map.webp";
 const PUBLISHED = "2026-01-29";
 
@@ -26,25 +26,25 @@ export default function Post() {
           { href: "/blog/metal-detecting-laws-in-the-us", title: "Metal Detecting Laws in the US" },
         ]}
       >
-          <p>Texas is massive, historically rich, and has no single state law banning metal detecting. That combination makes it one of the best states in the country for the hobby. But &ldquo;no state ban&rdquo; doesn&apos;t mean anything goes &mdash; individual cities, counties, and land agencies each have their own rules.</p>
+          <p>Texas is massive, historically rich, and has no single state law banning metal detecting. That combination makes it one of the best states in the country for the hobby. But &ldquo;no state ban&rdquo; doesn&apos;t mean anything goes: individual cities, counties, and land agencies each have their own rules.</p>
 
           <h2>Gulf Coast Beaches</h2>
-          <p>Texas has over 350 miles of coastline, and public beaches are generally fair game. After summer holidays and spring break, beach detecting can be incredibly productive. Look for areas where crowds gather &mdash; near piers, volleyball courts, and swimming areas. Wet sand at low tide is where the heavier items (rings, coins) tend to settle.</p>
+          <p>Texas has over 350 miles of coastline, and public beaches are generally fair game. After summer holidays and spring break, beach detecting can be incredibly productive. Look for areas where crowds gather: near piers, volleyball courts, and swimming areas. Wet sand at low tide is where the heavier items (rings, coins) tend to settle.</p>
 
           <h2>Old Spanish Mission Areas</h2>
-          <p>Texas has a deep Spanish colonial history dating back to the 1600s. While the missions themselves are protected, the surrounding areas &mdash; old roads, trade routes, and settlement zones &mdash; can hold colonial-era coins and artifacts. Research where outposts and supply routes once ran. Private land near historic mission sites (with landowner permission) is your best bet.</p>
+          <p>Texas has a deep Spanish colonial history dating back to the 1600s. While the missions themselves are protected, the surrounding areas (old roads, trade routes and settlement zones) can hold colonial-era coins and artifacts. Research where outposts and supply routes once ran. Private land near historic mission sites (with landowner permission) is your best bet.</p>
 
           <h2>River Beds and Creek Crossings</h2>
-          <p>Old river crossings were natural gathering points for travelers, traders, and settlers. When water levels drop in late summer, exposed gravel bars and banks become accessible. Look for areas where old roads or trails crossed waterways &mdash; historical maps are invaluable here.</p>
+          <p>Old river crossings were natural gathering points for travelers, traders, and settlers. When water levels drop in late summer, exposed gravel bars and banks become accessible. Look for areas where old roads or trails crossed waterways: historical maps are invaluable here.</p>
 
           <h2>Ghost Towns</h2>
-          <p>Texas has hundreds of ghost towns, many from the oil boom, railroad expansion, and frontier eras. Some are on public land, but most sit on private ranches. The Texas Historical Commission maintains records of abandoned communities. Always determine land ownership before detecting &mdash; trespassing is taken seriously in Texas.</p>
+          <p>Texas has hundreds of ghost towns, many from the oil boom, railroad expansion, and frontier eras. Some are on public land, but most sit on private ranches. The Texas Historical Commission maintains records of abandoned communities. Always determine land ownership before detecting: trespassing is taken seriously in Texas.</p>
 
           <h2>Ranches and Private Land</h2>
           <p>This is the single best option in Texas. The state has a strong tradition of private land ownership, and many ranchers are happy to grant permission if you ask respectfully. Old homestead sites, former camps, and historic gathering spots on ranches can produce coins, buttons, buckles, and relics dating back to the Republic of Texas era.</p>
 
-          <h2>Parks &mdash; Check the Rules</h2>
-          <p>City and county parks vary widely. Some allow detecting, others prohibit it. Always check with the parks department before you go. State parks generally prohibit metal detecting. National forests in Texas allow detecting in some areas with restrictions &mdash; check the specific forest&apos;s regulations.</p>
+          <h2>Parks: Check the Rules</h2>
+          <p>City and county parks vary widely. Some allow detecting, others prohibit it. Always check with the parks department before you go. State parks generally prohibit metal detecting. National forests in Texas allow detecting in some areas with restrictions: check the specific forest&apos;s regulations.</p>
 
           <h2>What the Law Says</h2>
           <p>Texas has no state-level law against metal detecting. However:</p>

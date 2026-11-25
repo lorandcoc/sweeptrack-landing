@@ -8,7 +8,7 @@ const TITLE = "Beach Metal Detecting: The Best Tide Times and Where to Search";
 const DESCRIPTION = "When to go (low tide, minus tides, after storms), how to read a tide table, and where to swing on the beach, plus the settings that keep a detector quiet on wet salt sand.";
 const IMAGE = "/screenshots/tides.webp";
 const PUBLISHED = "2026-01-14";
-const UPDATED = "2026-09-29";
+const UPDATED = "2026-11-25";
 
 export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED, updatedDate: UPDATED });
 
@@ -59,14 +59,14 @@ export default function Post() {
             <div className="phone-frame phone-frame--small">
               <Image
                 src="/screenshots/tides.webp"
-                alt="The Tide Table in SweepTrack Pro for the Wilmington, North Carolina NOAA station, showing two low tides of minus 0.08 meters on the same day"
+                alt="The U.S. Tide Table in SweepTrack Pro for the Chestertown NOAA station, 3.61 miles away, listing the high and low tides for Sunday, November 15 and Monday, November 16 with times and heights in feet"
                 width={1440}
                 height={3120}
                 sizes="256px"
                 className="block w-full h-auto"
               />
             </div>
-            <figcaption>The nearest NOAA station in the app&apos;s Tide Table. Both lows that day were below zero, a minus tide.</figcaption>
+            <figcaption>The app&apos;s U.S. Tide Table uses the nearest NOAA station. Heights are measured from MLLW, so a minus tide shows as a negative number.</figcaption>
           </figure>
 
           <h2>How to read a tide table for detecting</h2>
@@ -101,7 +101,7 @@ export default function Post() {
             <li><strong>Where people gather.</strong> Stairs and paths onto the beach, lifeguard stands, volleyball courts, and the sand around jetties and piers.</li>
           </ul>
           <p>
-            Work in lanes parallel to the water and overlap your swings. On a long beach it is easy to lose track of which stretch you have covered, so record your path. SweepTrack Pro draws it on the map as you walk, and <Link href="/coverage">tracking is free</Link>.
+            Work in lanes parallel to the water and overlap your swings. On a long beach it is easy to lose track of which stretch you have covered, so record your path. SweepTrack Pro draws it on the map as you walk, and <Link href="/coverage">tracking is free</Link> for up to 10 sessions a month.
           </p>
 
           <h2>Detector settings for wet salt sand</h2>
@@ -129,7 +129,7 @@ export default function Post() {
 
           <h2>Tides in SweepTrack Pro</h2>
           <p>
-            With Pro, the <Link href="/blog/using-the-tide-table">Tide Table</Link> shows highs and lows from the nearest NOAA station for the next 3, 7 or 14 days, so you can spot a minus tide before you leave home, and the Detecting Forecast scores conditions for any location up to seven days ahead. Both need a connection to load, and the Tide Table covers US coasts. Your GPS track works offline.
+            With Pro, the <Link href="/blog/using-the-tide-table">U.S. Tide Table</Link> shows highs and lows from the nearest NOAA station for the next 3, 7 or 14 days, so you can spot a minus tide before you leave home. The Detecting Forecast gives any location a conditions index for today and tomorrow, and Pro extends it to seven days. Both need a connection to load, and the tide table covers US coasts only. Your GPS track works offline.
           </p>
 
           <h2>Common questions</h2>

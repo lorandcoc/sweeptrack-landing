@@ -32,29 +32,29 @@ export default function Post() {
           <h2>Picking Your First Detector</h2>
           <p>You don&apos;t need a $2,000 machine to start. Some of the best beginner detectors cost $200-$400 and are genuinely capable machines. Look for:</p>
           <ul>
-            <li><strong>Multi-frequency or high frequency</strong> — better for coins and jewelry</li>
-            <li><strong>Built-in pinpointer mode</strong> — saves buying a separate tool</li>
-            <li><strong>Discrimination</strong> — lets you ignore iron and trash signals</li>
-            <li><strong>Waterproof coil</strong> — so you can detect in wet grass and shallow water</li>
+            <li><strong>Multi-frequency or high frequency</strong>: better for coins and jewelry</li>
+            <li><strong>Built-in pinpointer mode</strong>: saves buying a separate tool</li>
+            <li><strong>Discrimination</strong>: lets you ignore iron and trash signals</li>
+            <li><strong>Waterproof coil</strong>: so you can detect in wet grass and shallow water</li>
           </ul>
           <p>Popular starter machines: Nokta Simplex+, Minelab Vanquish 440, Garrett Ace 400, XP ORX.</p>
 
           <h2>Where to Detect</h2>
           <ul>
-            <li><strong>Your own yard</strong> — start here. You can dig freely and learn your machine</li>
-            <li><strong>Public parks</strong> (check local rules) — high traffic = lots of dropped coins</li>
-            <li><strong>Beaches</strong> — coins, jewelry, and fewer permission hassles</li>
-            <li><strong>Private farmland</strong> (with permission) — the holy grail for old coins and relics</li>
-            <li><strong>Old footpaths and gathering spots</strong> — anywhere people congregated historically</li>
+            <li><strong>Your own yard</strong>: start here. You can dig freely and learn your machine</li>
+            <li><strong>Public parks</strong> (check local rules): high traffic = lots of dropped coins</li>
+            <li><strong>Beaches</strong>: coins, jewelry, and fewer permission hassles</li>
+            <li><strong>Private farmland</strong> (with permission): the holy grail for old coins and relics</li>
+            <li><strong>Old footpaths and gathering spots</strong>: anywhere people congregated historically</li>
           </ul>
 
           <h2>Understanding Signals</h2>
-          <p>Every detector gives you two pieces of information: a tone and a number (VDI/target ID). Low numbers and grunty tones are usually iron. High numbers and clear tones are non-ferrous metals — coins, jewelry, copper, brass.</p>
+          <p>Every detector gives you two pieces of information: a tone and a number (VDI/target ID). Low numbers and grunty tones are usually iron. High numbers and clear tones are non-ferrous metals: coins, jewelry, copper, brass.</p>
           <p>As a beginner, dig everything above iron. You&apos;ll dig trash, but you&apos;ll also learn what different targets sound like. That experience is worth more than any setting adjustment.</p>
 
           <h2>How to Dig Properly</h2>
           <ul>
-            <li>Cut a horseshoe-shaped plug — leave one side attached so the turf flips back</li>
+            <li>Cut a horseshoe-shaped plug: leave one side attached so the turf flips back</li>
             <li>Put a cloth or towel down to catch loose soil</li>
             <li>Use a pinpointer to find the target in the hole or plug</li>
             <li>Replace the plug, press it down, and leave no trace</li>
@@ -63,11 +63,11 @@ export default function Post() {
 
           <h2>Common Beginner Mistakes</h2>
           <ul>
-            <li>Swinging too fast — slow down, overlap your sweeps</li>
-            <li>Skipping iron signals — some of the best finds sound like iron at first</li>
-            <li>Not ground balancing — if your machine has manual GB, learn to use it</li>
-            <li>Detecting without permission — always ask, always carry proof</li>
-            <li>Giving up too soon — your first good find might be 20 hours in</li>
+            <li>Swinging too fast: slow down, overlap your sweeps</li>
+            <li>Skipping iron signals: some of the best finds sound like iron at first</li>
+            <li>Not ground balancing: if your machine has manual GB, learn to use it</li>
+            <li>Detecting without permission: always ask, always carry proof</li>
+            <li>Giving up too soon: your first good find might be 20 hours in</li>
           </ul>
       </BlogPostFrame>
     </>

@@ -8,7 +8,7 @@ const TITLE = "Old Maps for Metal Detecting: Where to Find Them Free";
 const DESCRIPTION = "Where to find old topographic maps, fire insurance maps and aerial photos for free, what to look for on them, and how to turn a vanished farmhouse into a detecting plan.";
 const IMAGE = "/screenshots/historical-map.webp";
 const PUBLISHED = "2026-02-28";
-const UPDATED = "2026-09-29";
+const UPDATED = "2026-11-25";
 
 export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED, updatedDate: UPDATED });
 
@@ -39,7 +39,7 @@ export default function Post() {
           <figure>
             <MapCompareStage className="aspect-square sm:aspect-[4/3]" />
             <figcaption>
-              Drag to compare a USGS historical topo with today&apos;s satellite view of the same ground in West Peabody, Massachusetts. Every small black square on the old map is a building. Check each one against what stands there now.
+              Drag to compare an old USGS topo map in the app&apos;s Old Map layer with today&apos;s satellite view of the same farmland in Maryland. On an old topo, each small black square is a building. Check each one against what stands there now.
             </figcaption>
           </figure>
 
@@ -84,13 +84,13 @@ export default function Post() {
 
           <h2>Old maps in SweepTrack Pro</h2>
           <p>
-            In SweepTrack Pro, one tap switches the map to genuine USGS historical topo tiles, covering the US and Romania. An opacity slider fades between the old map and today&apos;s satellite view, so you can see where a vanished building stood relative to the trees and fences in front of you. Download the area before you go and the layer works without a signal.
+            In SweepTrack Pro, choose Old Map as the map type in Layers. In the US it lays old USGS topographic maps, served by Esri&apos;s USA Topo layer, over today&apos;s satellite view, and in Romania it offers three series: Soviet 1:50k, Firing Plans 1:20k and Austrian 1:200k. An opacity slider fades between the old map and the satellite view, so you can see where a vanished building stood relative to the trees and fences in front of you. Old Map loads from the internet and can&apos;t be downloaded for offline use, so do your map work where you have a signal.
           </p>
           <p>
-            Drop a Waypoint on each promising spot as you find it. The categories include homestead, old well, church, foundation and &ldquo;investigate later&rdquo;, and each waypoint shows its distance and bearing when you are out there. For a map that is not in the USGS set, such as a county plat, an estate map or an old aerial, <Link href="/blog/import-and-georeference-your-own-maps">import it and align it over the satellite map</Link> by hand or with control points.
+            Drop a Waypoint on each promising spot as you find it. The categories include homestead, old well, church, foundation and &ldquo;investigate later&rdquo;, and each waypoint shows its distance and bearing when you are out there. For a map that is not in the USGS set, such as a county plat, an estate map or an old aerial, <Link href="/blog/import-and-georeference-your-own-maps">import it and align it over the satellite map</Link> by hand or with control points. The import takes PNG, JPG and WebP images.
           </p>
           <p>
-            The historical layer and your own map imports are part of Pro. <Link href="/overlays">See how the map overlays work</Link>.
+            Old Map and your own map imports are part of Pro, and the free version keeps up to five waypoints. <Link href="/overlays">See how the map overlays work</Link>.
           </p>
 
           <h2>Rules to keep in mind</h2>
