@@ -73,26 +73,13 @@ export function sanitizeBandCode(raw: string | undefined | null): string {
 export const RADAR_PLAY_URL =
   "https://play.google.com/store/apps/details?id=com.sweeptrack.radar";
 
-/**
- * Deep link the Radar app registers (AndroidManifest intent-filter):
- * `sweeptrackradar://join/{CODE}`.
- */
-export function radarJoinDeepLink(code: string): string {
-  return `sweeptrackradar://join/${code}`;
-}
-
-/**
- * Campaign-attributed Play URL for a Radar invite link — same Install Referrer
- * trick as {@link bandReferrerUrl}, so invite-driven installs show up per-code
- * in Play Console with no backend.
- */
-export function radarInviteReferrerUrl(
-  code: string,
-  source = "invite",
-  medium = "link",
-): string {
-  const referrer = `utm_source=${source}&utm_medium=${medium}&utm_campaign=${code}`;
-  return `${RADAR_PLAY_URL}&referrer=${encodeURIComponent(referrer)}`;
+/** Only pass the invitation to the selected Android package. The browser and
+ *  Play fallback receive no campaign code. Android still requires join confirmation. */
+export function radarJoinIntent(code: string, app: "radar" | "pro"): string {
+  if (!isValidRadarCode(code)) throw new Error("Invalid invite");
+  const target = app === "radar" ? "com.sweeptrack.radar" : "com.sweeptrack.native";
+  const fallback = encodeURIComponent(app === "radar" ? RADAR_PLAY_URL : PLAY_URL);
+  return `intent://join/${code}#Intent;scheme=sweeptrackradar;package=${target};S.browser_fallback_url=${fallback};end`;
 }
 
 /**

@@ -52,6 +52,8 @@ function resolveLocale(request: NextRequest): string {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  // Invite documents use no marketing or language cookies.
+  if (pathname.startsWith("/r/")) return NextResponse.next();
   const locale = resolveLocale(request);
 
   // First-segment shortcut: pull out the first path piece (e.g. "/de/foo" → "de")

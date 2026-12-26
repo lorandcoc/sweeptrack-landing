@@ -8,6 +8,7 @@ const BASE = "https://sweeptrack.pro";
 // when their copy or sections change. Blog post dates come from POSTS.
 const SITE_LAST_MODIFIED = "2026-11-25";
 // Legal pages move on their own schedule. Bump when their text changes.
+const RADAR_PRIVACY_UPDATED = "2026-12-26";
 const LEGAL_LAST_MODIFIED = "2026-07-09";
 
 // hreflang alternates for the homepage across all 14 locales (English at /,
@@ -47,7 +48,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${BASE}/trust`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "yearly", priority: 0.5 },
     { url: `${BASE}/privacy`, lastModified: LEGAL_LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE}/privacy-radar`, lastModified: LEGAL_LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/radar/data-deletion`, lastModified: RADAR_PRIVACY_UPDATED, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/privacy-radar`, lastModified: RADAR_PRIVACY_UPDATED, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/terms`, lastModified: LEGAL_LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/data-deletion`, lastModified: LEGAL_LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
   ];

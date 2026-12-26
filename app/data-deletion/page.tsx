@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LegalPage from "@/components/LegalPage";
@@ -24,6 +25,10 @@ export default async function DataDeletion() {
   return (
     <I18nProvider initialLocale={locale} initialDict={dict}>
       <Header />
+      <aside className="mx-auto mt-8 max-w-2xl px-5 text-sm">
+        Using the standalone Radar app?{" "}
+        <Link className="text-accent underline" href="/radar/data-deletion">Request SweepTrack Radar data deletion</Link>
+      </aside>
       <LegalPage page="data-deletion" />
       <Footer />
     </I18nProvider>
