@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { localHref } from "@/lib/productPaths";
 import { useI18n } from "@/lib/i18n";
 
 const POINTS = [
@@ -11,7 +12,7 @@ const POINTS = [
 ] as const;
 
 export default function TrustStrip() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   return (
     <section id="privacy" className="st-rule py-20 md:py-28">
@@ -20,7 +21,7 @@ export default function TrustStrip() {
           <h2 className="accent-rule font-display st-h2">{t("trust.heading")}</h2>
           <p className="mt-5">
             <Link
-              href="/trust"
+              href={localHref(locale, "/trust")}
               className="text-muted underline decoration-outline underline-offset-4 hover:text-foreground hover:decoration-foreground transition-colors"
             >
               {t("footer.trust")}

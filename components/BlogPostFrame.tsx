@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { localHref } from "@/lib/productPaths";
 import { useI18n } from "@/lib/i18n";
 import GooglePlayButton from "./GooglePlayButton";
 
@@ -35,11 +36,9 @@ export default function BlogPostFrame({
 }) {
   const { t, locale } = useI18n();
   // Format the publish date using whatever locale the chrome is rendering in.
-  // Today that's always "en" because /blog stays English-only, but driving
-  // this from the i18n context means localizing blog content later is one
-  // fewer thing to remember to flip.
   const shownDate = updatedDate ?? publishedDate;
   const formattedDate = new Date(shownDate).toLocaleDateString(locale, {
+    timeZone: "UTC",
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -50,7 +49,7 @@ export default function BlogPostFrame({
       <article className="mx-auto max-w-[42rem]">
         <header>
           <Link href="/blog" className="text-sm text-muted hover:text-foreground transition-colors">
-            &larr; {t("blog.back_to_guides")}
+            &larr; {t("blog.back_to_guides")}{locale !== "en" && " (EN)"}
           </Link>
           <h1 className="mt-8 font-display text-[2rem] leading-[1.1] sm:text-[2.6rem] [text-wrap:balance]">{title}</h1>
           <p className="mt-5 text-sm text-muted">
@@ -69,7 +68,7 @@ export default function BlogPostFrame({
           <p className="text-lg leading-relaxed text-muted">
             <strong className="font-semibold text-foreground">SweepTrack Pro</strong> {t("blog.cta_card_text")}{" "}
             <Link
-              href="/"
+              href={localHref(locale, "/")}
               className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent transition-colors"
             >
               {t("blog.cta_card_link")}
@@ -93,7 +92,7 @@ export default function BlogPostFrame({
                     className="group flex items-baseline justify-between gap-6 py-4 text-foreground/90 hover:text-foreground transition-colors"
                   >
                     <span className="underline decoration-transparent underline-offset-4 group-hover:decoration-white/40 transition-colors">
-                      {g.title}
+                      {g.title}{locale !== "en" && " (EN)"}
                     </span>
                     <span className="text-muted" aria-hidden="true">
                       &rarr;

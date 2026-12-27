@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import { localHref } from "@/lib/productPaths";
 import { useI18n, LOCALES } from "@/lib/i18n";
 import LanguageToggle from "./LanguageToggle";
 import { useSitePlayUrl } from "./GooglePlayButton";
@@ -37,11 +38,11 @@ export default function Header() {
   // "Home" is spelled out: many visitors don't know the logo leads home.
   const navLinks = [
     { label: t("header.nav_home"), href: home },
-    { label: t("header.nav_features"), href: "/features" },
-    { label: t("header.nav_overlays"), href: "/overlays" },
-    { label: t("header.nav_radar"), href: "/radar" },
-    { label: t("header.nav_pricing"), href: "/pricing" },
-    { label: t("header.nav_guides"), href: "/blog" },
+    { label: t("header.nav_features"), href: localHref(locale, "/features") },
+    { label: t("header.nav_overlays"), href: localHref(locale, "/overlays") },
+    { label: t("header.nav_radar"), href: localHref(locale, "/radar") },
+    { label: t("header.nav_pricing"), href: localHref(locale, "/pricing") },
+    { label: t("header.nav_guides") + (locale === "en" ? "" : " (EN)"), href: "/blog" },
   ];
 
   useEffect(() => {
@@ -132,7 +133,7 @@ export default function Header() {
           <button
             className="xl:hidden text-muted hover:text-foreground transition-colors"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
+            aria-label={t("product.menu")}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
           >

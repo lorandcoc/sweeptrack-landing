@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { localHref } from "@/lib/productPaths";
 import { useI18n } from "@/lib/i18n";
 import BackToTop from "./BackToTop";
 
@@ -81,16 +82,16 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-semibold mb-4 text-foreground">{t("footer.product")}</h4>
             <div className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-muted md:grid-cols-1">
-              <Link prefetch={false} href="/features" className="hover:text-foreground transition-colors">{t("footer.features")}</Link>
-              <Link prefetch={false} href="/coverage" className="hover:text-foreground transition-colors">{t("footer.coverage")}</Link>
-              <Link prefetch={false} href="/overlays" className="hover:text-foreground transition-colors">{t("footer.overlays")}</Link>
-              <Link prefetch={false} href="/finds-intelligence" className="hover:text-foreground transition-colors">{t("footer.finds")}</Link>
-              <Link prefetch={false} href="/permissions" className="hover:text-foreground transition-colors">{t("footer.permissions")}</Link>
-              <Link prefetch={false} href="/radar" className="hover:text-foreground transition-colors">{t("footer.radar")}</Link>
-              <Link prefetch={false} href="/pricing" className="hover:text-foreground transition-colors">{t("footer.pricing")}</Link>
-              <Link prefetch={false} href="/whats-new" className="hover:text-foreground transition-colors">{t("footer.updates")}</Link>
-              <Link prefetch={false} href="/iphone" className="hover:text-foreground transition-colors">{t("footer.iphone")}</Link>
-              <Link prefetch={false} href="/blog" className="hover:text-foreground transition-colors">{t("footer.guides")}</Link>
+              <Link prefetch={false} href={localHref(locale, "/features")} className="hover:text-foreground transition-colors">{t("footer.features")}</Link>
+              <Link prefetch={false} href={localHref(locale, "/coverage")} className="hover:text-foreground transition-colors">{t("footer.coverage")}</Link>
+              <Link prefetch={false} href={localHref(locale, "/overlays")} className="hover:text-foreground transition-colors">{t("footer.overlays")}</Link>
+              <Link prefetch={false} href={localHref(locale, "/finds-intelligence")} className="hover:text-foreground transition-colors">{t("footer.finds")}</Link>
+              <Link prefetch={false} href={localHref(locale, "/permissions")} className="hover:text-foreground transition-colors">{t("footer.permissions")}</Link>
+              <Link prefetch={false} href={localHref(locale, "/radar")} className="hover:text-foreground transition-colors">{t("footer.radar")}</Link>
+              <Link prefetch={false} href={localHref(locale, "/pricing")} className="hover:text-foreground transition-colors">{t("footer.pricing")}</Link>
+              <Link prefetch={false} href={localHref(locale, "/whats-new")} className="hover:text-foreground transition-colors">{t("footer.updates")}</Link>
+              <Link prefetch={false} href={localHref(locale, "/iphone")} className="hover:text-foreground transition-colors">{t("footer.iphone")}</Link>
+              <Link prefetch={false} href="/blog" className="hover:text-foreground transition-colors">{t("footer.guides")}{locale !== "en" && " (EN)"}</Link>
               <a href={locale === "en" ? "/#community" : "/" + locale + "#community"} onClick={scrollToHash} className="hover:text-foreground transition-colors">{t("footer.community")}</a>
             </div>
           </div>
@@ -102,7 +103,7 @@ export default function Footer() {
         <div className="border-t border-hairline pt-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted">&copy; {new Date().getFullYear()} SweepTrack Pro</p>
           <div className="flex flex-wrap justify-center sm:justify-end gap-x-5 gap-y-2.5 text-xs text-muted">
-            <Link prefetch={false} href="/trust" className="whitespace-nowrap hover:text-foreground transition-colors">{t("footer.trust")}</Link>
+            <Link prefetch={false} href={localHref(locale, "/trust")} className="whitespace-nowrap hover:text-foreground transition-colors">{t("footer.trust")}</Link>
             <Link prefetch={false} href="/privacy" className="whitespace-nowrap hover:text-foreground transition-colors">{t("footer.privacy")}</Link>
             <Link prefetch={false} href="/terms" className="whitespace-nowrap hover:text-foreground transition-colors">{t("footer.terms")}</Link>
             <a href="https://lorand.cc/" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap hover:text-foreground transition-colors">by Loriba</a>

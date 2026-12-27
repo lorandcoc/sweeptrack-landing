@@ -1,52 +1,41 @@
 import type { MetadataRoute } from "next";
 import { POSTS } from "@/lib/posts";
-import { LOCALES, NON_EN_LOCALES, localeUrl } from "@/lib/getDictionary";
+import { LOCALES, localeUrl } from "@/lib/getDictionary";
+import { alternateLanguages } from "@/lib/landingMetadata";
+import { PRODUCTS, GPS_GUIDE } from "@/lib/productPaths";
 
 const BASE = "https://sweeptrack.pro";
-
-// Date the landing and feature pages were last meaningfully refreshed. Bump
-// when their copy or sections change. Blog post dates come from POSTS.
 const SITE_LAST_MODIFIED = "2026-12-27";
-// Legal pages move on their own schedule. Bump when their text changes.
 const RADAR_PRIVACY_UPDATED = "2026-12-26";
 const LEGAL_LAST_MODIFIED = "2026-07-09";
 
-// hreflang alternates for the homepage across all 14 locales (English at /,
-// others at /<code>), plus x-default → English. The locale homepages are
-// server-rendered routes, so they belong in the sitemap as crawlable siblings.
-const homeLanguages: Record<string, string> = Object.fromEntries([
-  ...LOCALES.map((l) => [l, localeUrl(l)]),
-  ["x-default", localeUrl("en")],
-]);
+function variants(suffix: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly" = "weekly"): MetadataRoute.Sitemap {
+  const languages = alternateLanguages(suffix);
+  return LOCALES.map((locale) => ({
+    url: localeUrl(locale, suffix),
+    lastModified: SITE_LAST_MODIFIED,
+    changeFrequency,
+    priority: !suffix && locale === "en" ? 1 : priority,
+    alternates: { languages },
+  }));
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: BASE, lastModified: SITE_LAST_MODIFIED, changeFrequency: "weekly", priority: 1, alternates: { languages: homeLanguages } },
-    ...NON_EN_LOCALES.map((loc) => ({
-      url: localeUrl(loc),
-      lastModified: SITE_LAST_MODIFIED,
-      changeFrequency: "weekly" as const,
-      priority: 0.9,
-      alternates: { languages: homeLanguages },
-    })),
-    { url: `${BASE}/radar`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${BASE}/whats-new`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/overlays`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${BASE}/clubs`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/coverage`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${BASE}/finds-intelligence`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${BASE}/permissions`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${BASE}/features`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${BASE}/pricing`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${BASE}/iphone`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${BASE}/blog`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.9 },
-    ...POSTS.map((post) => ({
-      url: `${BASE}/blog/${post.slug}`,
+    ...variants("", 0.9),
+    ...PRODUCTS.flatMap((page) => {
+      if (page === "trust") return variants("/trust", 0.5, "yearly");
+      if (page === "whats-new") return variants("/whats-new", 0.6, "monthly");
+      return variants("/" + page, 0.8, page === "clubs" || page === "iphone" ? "monthly" : "weekly");
+    }),
+    { url: BASE + "/blog", lastModified: SITE_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.9 },
+    ...variants(GPS_GUIDE, 0.8, "monthly"),
+    ...POSTS.filter((post) => "/blog/" + post.slug !== GPS_GUIDE).map((post) => ({
+      url: BASE + "/blog/" + post.slug,
       lastModified: post.updatedDate ?? post.publishedDate,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    { url: `${BASE}/trust`, lastModified: SITE_LAST_MODIFIED, changeFrequency: "yearly", priority: 0.5 },
     { url: `${BASE}/privacy`, lastModified: LEGAL_LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/radar/data-deletion`, lastModified: RADAR_PRIVACY_UPDATED, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE}/privacy-radar`, lastModified: RADAR_PRIVACY_UPDATED, changeFrequency: "yearly", priority: 0.3 },

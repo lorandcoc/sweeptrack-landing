@@ -5,7 +5,7 @@ import { getDictionary, LOCALES, localeUrl, type LocaleCode } from "./getDiction
 /**
  * Open Graph locale tag for each supported language. Used in the og:locale meta.
  */
-const OG_LOCALE: Record<LocaleCode, string> = {
+export const OG_LOCALE: Record<LocaleCode, string> = {
   en: "en_US",
   ro: "ro_RO",
   de: "de_DE",
@@ -22,16 +22,19 @@ const OG_LOCALE: Record<LocaleCode, string> = {
   ru: "ru_RU",
 };
 
+export function alternateLanguages(suffix = ""): Record<string, string> {
+  return Object.fromEntries([
+    ...LOCALES.map((code) => [code, localeUrl(code, suffix)]),
+    ["x-default", localeUrl("en", suffix)],
+  ]);
+}
+
 export function landingMetadata(locale: LocaleCode): Metadata {
   const url = localeUrl(locale);
   const dict = getDictionary(locale);
   const title = dict["seo.title"];
   const description = dict["seo.description"];
-  const languages: Record<string, string> = {};
-  for (const l of LOCALES) {
-    languages[l] = localeUrl(l);
-  }
-  languages["x-default"] = localeUrl("en");
+  const languages = alternateLanguages();
 
   return {
     title: { absolute: title },

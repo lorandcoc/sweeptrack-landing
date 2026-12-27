@@ -1,3 +1,6 @@
+"use client";
+
+import { useI18n } from "@/lib/i18n";
 import type { ReactNode } from "react";
 
 /*
@@ -17,11 +20,12 @@ const TONES: Record<Tone, string> = {
 };
 
 export default function Badge({ tone, children }: { tone: Tone; children: ReactNode }) {
+  const { t } = useI18n();
   return (
     <span
-      className={`inline-flex items-center whitespace-nowrap rounded-[4px] border px-1.5 py-px text-xs font-semibold leading-5 ${TONES[tone]}`}
+      className={`inline-flex max-w-full items-center text-balance rounded-[4px] border px-1.5 py-px text-xs font-semibold leading-5 ${TONES[tone]}`}
     >
-      {children}
+      {children === "Free" ? t("pricing.free_label") : children}
     </span>
   );
 }

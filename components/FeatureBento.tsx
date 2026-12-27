@@ -10,6 +10,7 @@ import radarImg from "@/public/screenshots/radar.webp";
 import vaultImg from "@/public/screenshots/permission-vault.webp";
 import Badge from "./Badge";
 import Reveal from "./Reveal";
+import { localHref } from "@/lib/productPaths";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 
 /*
@@ -53,10 +54,10 @@ const TOOLS: TranslationKey[] = [
 ];
 
 function FeatureRow({ row }: { row: Row }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
     <article className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-5 gap-y-5 py-8 sm:grid-cols-[120px_minmax(0,1fr)] md:grid-cols-[140px_minmax(0,1fr)_minmax(0,300px)] md:gap-x-10 md:py-10">
-      <Link href={row.href} className="block self-start" tabIndex={-1} aria-hidden="true">
+      <Link href={localHref(locale, row.href)} className="block self-start" tabIndex={-1} aria-hidden="true">
         <div className="phone-frame phone-frame--small">
           <Image
             src={row.shot}
@@ -70,7 +71,7 @@ function FeatureRow({ row }: { row: Row }) {
       <div className="min-w-0">
         <Badge tone={row.pro ? "premium" : "free"}>{row.tag.map((k) => t(k)).join(" · ")}</Badge>
         <h3 className="mt-3 font-display text-2xl leading-tight md:text-[1.75rem]">
-          <Link href={row.href} className="group inline-flex items-baseline gap-2 hover:text-accent">
+          <Link href={localHref(locale, row.href)} className="group inline-flex items-baseline gap-2 hover:text-accent">
             {t(`outcomes.${row.key}_title` as TranslationKey)}
             <ArrowRight size={18} className="shrink-0 self-center text-muted transition-colors group-hover:text-accent" aria-hidden="true" />
           </Link>
@@ -89,7 +90,7 @@ function FeatureRow({ row }: { row: Row }) {
 }
 
 export default function FeatureBento() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
     <section id="outcomes" className="st-rule py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-6">
@@ -112,7 +113,7 @@ export default function FeatureBento() {
               <span className="mr-2 font-semibold text-foreground">{t("outcomes.more_title")}:</span>
               {TOOLS.map((k) => t(k)).join(" · ")}
             </p>
-            <Link href="/features" className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-accent hover:underline underline-offset-4">
+            <Link href={localHref(locale, "/features")} className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-accent hover:underline underline-offset-4">
               {t("outcomes.more_link")}
               <ArrowRight size={16} aria-hidden="true" />
             </Link>

@@ -176,7 +176,7 @@ export default function LandingPage({ locale = "en" }: { locale?: LocaleCode }) 
           <FAQ />
         </Reveal>
         <Reveal>
-          <GuidesTeaser />
+          <GuidesTeaser locale={locale} />
         </Reveal>
         <Reveal>
           <CTA />

@@ -1,5 +1,7 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import { languageDestination, localHref } from "@/lib/productPaths";
 import { useRef, useEffect, useSyncExternalStore } from "react";
 import { useI18n, LOCALES, type LocaleCode } from "@/lib/i18n";
 
@@ -77,6 +79,7 @@ export function LanguageHint() {
 export default function LanguageToggle() {
   const { locale, t } = useI18n();
   const ref = useRef<HTMLDetailsElement>(null);
+  const destination = languageDestination(usePathname() || "/", locale);
   const current = LOCALES.find((l) => l.code === locale) || LOCALES[0];
 
   useEffect(() => {
@@ -115,13 +118,13 @@ export default function LanguageToggle() {
       <nav aria-label={t("language.sheet_heading")}
         className="absolute right-0 top-full z-50 mt-1.5 max-h-[min(70dvh,26rem)] w-48 overflow-y-auto overscroll-contain rounded-[10px] border border-hairline bg-surface py-1">
         {LOCALES.map(({ code, country, label }) => (
-          <a key={code} href={homePath(code)} hrefLang={code} lang={code}
+          <a key={code} href={localHref(code, destination)} hrefLang={code} lang={code}
             aria-current={code === locale ? "true" : undefined}
             onClick={(event) => {
               if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
               remember(code);
               if (ref.current) ref.current.open = false;
-              if (window.location.hash && LOCALES.some((l) => homePath(l.code) === window.location.pathname)) {
+              if (window.location.hash && (destination !== "/" || LOCALES.some((l) => homePath(l.code) === window.location.pathname))) {
                 event.currentTarget.hash = window.location.hash;
               }
             }}

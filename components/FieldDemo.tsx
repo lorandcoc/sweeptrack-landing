@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, type MouseEvent } from "react";
 import { Play, X } from "lucide-react";
+import { useI18n, LOCALES } from "@/lib/i18n";
 import { fieldFeatures, type FieldFeature } from "@/lib/fieldFeatures";
 
 // The link also works without JavaScript. Attach the MP4 only on a deliberate
@@ -16,16 +17,20 @@ function watch(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault();
   modal.showModal();
   video.src = event.currentTarget.href;
+  for (const track of video.querySelectorAll("track")) {
+    track.track.mode = track.default ? "showing" : "disabled";
+  }
   // Some devices require a second tap on the native controls.
   video.play().catch(() => {});
 }
 
 function Label({ id }: { id: FieldFeature }) {
-  const { name, duration } = fieldFeatures[id];
+  const { t } = useI18n();
+  const { duration } = fieldFeatures[id];
   return (
     <>
-      <Play className="text-accent" size={16} fill="currentColor" aria-hidden="true" />
-      Watch {name}
+      <Play className="shrink-0 text-accent" size={16} fill="currentColor" aria-hidden="true" />
+      <span>{t("product.watch").replace("{name}", t(`visits.${id}`))}</span>
       <span className="readout text-xs text-muted">{duration}</span>
     </>
   );
@@ -35,7 +40,7 @@ function Label({ id }: { id: FieldFeature }) {
 // near the heading too, with both links controlling the same dialog.
 export function MobileDemoLink({ id }: { id: FieldFeature }) {
   return (
-    <a className="press inline-flex min-h-11 items-center gap-2 rounded-lg border border-outline px-3 text-sm font-semibold text-foreground md:hidden"
+    <a className="press inline-flex max-w-full min-h-11 text-center items-center gap-2 rounded-lg border border-outline px-3 py-1.5 text-sm font-semibold text-foreground md:hidden"
       href={"/demos/" + id + ".mp4"} aria-haspopup="dialog" aria-controls={"watch-" + id} onClick={watch}>
       <Label id={id} />
     </a>
@@ -43,7 +48,9 @@ export function MobileDemoLink({ id }: { id: FieldFeature }) {
 }
 
 export default function FieldDemo({ id, priority = false }: { id: FieldFeature; priority?: boolean }) {
-  const { name, alt } = fieldFeatures[id];
+  const { t, locale } = useI18n();
+  const name = t(`visits.${id}`);
+  const alt = t(`product.alt.${id}`);
   const dialog = useRef<HTMLDialogElement>(null);
   const player = useRef<HTMLVideoElement>(null);
   const path = "/demos/" + id;
@@ -64,24 +71,26 @@ export default function FieldDemo({ id, priority = false }: { id: FieldFeature; 
           <Image src={path + ".webp"} alt={alt} width={760} height={1520}
             className="block h-auto w-full" sizes="(max-width: 640px) 230px, 278px" priority={priority} />
         </div>
-        <span className="press mt-3 flex min-h-11 items-center justify-center gap-2 rounded-lg border border-outline text-sm font-semibold group-hover:border-accent">
+        <span className="press mt-3 flex px-2 py-1 text-center min-h-11 items-center justify-center gap-2 rounded-lg border border-outline text-sm font-semibold group-hover:border-accent">
           <Label id={id} />
         </span>
       </a>
-      <dialog id={"watch-" + id} ref={dialog} onClose={stop} aria-label={name + " video"}
+      <dialog id={"watch-" + id} ref={dialog} onClose={stop} aria-label={name}
         onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}
         className="m-auto w-[min(94vw,46dvh,26rem)] max-h-[98dvh] rounded-[10px] border border-hairline bg-surface text-foreground backdrop:bg-black/85">
         <div className="flex items-center justify-between pl-4 text-sm font-semibold">
           {name}
-          <button type="button" className="grid size-11 place-items-center" aria-label="Close video" onClick={() => dialog.current?.close()}>
+          <button type="button" className="grid size-11 shrink-0 place-items-center" aria-label={t("product.close")} onClick={() => dialog.current?.close()}>
             <X size={20} aria-hidden="true" />
           </button>
         </div>
-        <video ref={player} controls playsInline preload="none" aria-label={name + " demo"}
+        <video ref={player} controls playsInline preload="none" aria-label={name}
           className="aspect-[9/16] w-full bg-black">
-          <track kind="captions" src={path + ".en.vtt"} srcLang="en" label="English" default />
+          {LOCALES.filter(({ code }) => code === locale || code === "en").map(({ code, label }) => (
+            <track key={code} kind="captions" src={path + "." + code + ".vtt"} srcLang={code} label={label} default={code === locale} />
+          ))}
         </video>
-        <p className="px-3 py-2 text-center text-xs text-muted">Simulated session in Maryland · AI narration</p>
+        <p className="px-3 py-2 text-center text-xs text-muted">{t("product.disclosure")}</p>
       </dialog>
     </div>
   );

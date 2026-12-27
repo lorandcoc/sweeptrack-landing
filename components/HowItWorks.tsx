@@ -1,3 +1,4 @@
+import { localHref } from "@/lib/productPaths";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { fieldFeatures, fieldIds } from "@/lib/fieldFeatures";
@@ -17,16 +18,15 @@ export default function HowItWorks({
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-[minmax(0,1fr)_250px] lg:grid-cols-[minmax(0,1fr)_290px] lg:gap-24">
         <div>
           <Heading className="accent-rule font-display st-h2">
-            {overview ? "Metal detecting tools for your next visit" : dict["visits.title"]}
+            {overview ? dict["product.overview"] : dict["visits.title"]}
           </Heading>
           <ul className="rows mt-6 border-y border-hairline">
             {fieldIds.map((id) => (
               <li key={id}>
-                <a className="group flex items-center gap-4 py-4" href={fieldFeatures[id].page + "#" + id} hrefLang="en">
+                <a className="group flex items-center gap-4 py-4" href={localHref(locale, fieldFeatures[id].page + "#" + id)} hrefLang={locale}>
                   <div className="flex-1">
                     <FeatureHeading className="text-lg font-semibold group-hover:underline underline-offset-4">
                       {dict["visits." + id]}
-                      {locale !== "en" && <span className="ml-2 text-xs font-normal text-muted" lang="en">(EN)</span>}
                     </FeatureHeading>
                     <p className="mt-1 leading-relaxed text-muted [text-wrap:pretty]">{dict["visits." + id + ".body"]}</p>
                   </div>
@@ -38,7 +38,7 @@ export default function HowItWorks({
           {overview && (
             <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
               <GooglePlayButton />
-              <a className="underline underline-offset-4" href="#features">Browse all tools</a>
+              <a className="underline underline-offset-4" href="#features">{dict["product.browse"]}</a>
             </div>
           )}
         </div>

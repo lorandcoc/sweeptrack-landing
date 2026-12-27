@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import Badge from "./Badge";
+import { localHref } from "@/lib/productPaths";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 
 /* ─── Categories ───
@@ -83,7 +84,7 @@ const GUIDES: Record<string, string> = {
 /* ─── Tiles ─── */
 
 function Tile({ featureKey, guideLabel, proLabel }: { featureKey: string; guideLabel: string; proLabel: string }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const title = t(`featuresall.sec_${featureKey}_title` as TranslationKey);
   const desc = t(`featuresall.sec_${featureKey}_desc` as TranslationKey);
   const guide = GUIDES[featureKey];
@@ -97,10 +98,10 @@ function Tile({ featureKey, guideLabel, proLabel }: { featureKey: string; guideL
       <p className="mt-2.5 text-muted text-[15px] leading-relaxed">{desc}</p>
       {guide && (
         <a
-          href={guide}
+          href={localHref(locale, guide)}
           className="mt-auto pt-4 inline-block self-start text-sm font-semibold text-accent underline decoration-transparent underline-offset-4 hover:decoration-current transition-colors"
         >
-          {guideLabel}
+          {guideLabel}{locale !== "en" && localHref(locale, guide) === guide && " (EN)"}
         </a>
       )}
     </div>

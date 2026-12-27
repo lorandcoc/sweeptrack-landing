@@ -116,6 +116,11 @@ body {
 }
 
 /* Hairline between major sections, like the rules on a printed map sheet. */
+/* Long translated words must wrap inside narrow columns and page headings. */
+main :is(h1, h2, h3, p, a, button), footer a, dialog {
+  overflow-wrap: anywhere;
+}
+
 main section[id] {
   scroll-margin-top: 4rem;
 }
