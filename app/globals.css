@@ -79,7 +79,8 @@ html, body {
   max-width: 100% !important;
   position: relative;
   scroll-behavior: smooth;
-  overflow-x: hidden !important;
+  /* Clip wide artwork without making body the sticky header's scroll container. */
+  overflow-x: clip !important;
   box-sizing: border-box;
   -webkit-text-size-adjust: 100%;
 }
@@ -115,6 +116,14 @@ body {
 }
 
 /* Hairline between major sections, like the rules on a printed map sheet. */
+main section[id] {
+  scroll-margin-top: 4rem;
+}
+
+html:has(dialog[open]) {
+  overflow-y: hidden;
+}
+
 .st-rule {
   border-top: 1px solid var(--hairline);
 }
@@ -138,6 +147,7 @@ body {
 
 /* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
+  html, body { scroll-behavior: auto !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

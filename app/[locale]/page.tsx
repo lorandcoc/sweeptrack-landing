@@ -30,7 +30,7 @@ export default async function LocaleHome({ params }: { params: Params }) {
   const dict = getDictionary(typed);
   return (
     <I18nProvider initialLocale={typed} initialDict={dict}>
-      <LandingPage />
+      <LandingPage locale={typed} />
     </I18nProvider>
   );
 }

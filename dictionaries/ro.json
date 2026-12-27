@@ -1,6 +1,6 @@
 {
   "hero.title": "O aplicație GPS pentru detecția de metale, făcută de un detectorist",
-  "hero.subtitle": "Traseul tău se desenează pe hartă pe măsură ce mergi, așa că porțiunile ratate se văd ușor. Fiecare descoperire e marcată acolo unde ai săpat. Comută pe o hartă topografică veche și vezi unde se aflau case și drumuri cu zeci de ani în urmă.",
+  "hero.subtitle": "Vezi pe hartă pe unde ai trecut data trecută. Caută pe o hartă topografică veche un drum dispărut și întoarce-te la locul unde ai găsit prima monedă.",
   "hero.cta_secondary": "Vezi ce poate",
   "outcomes.heading": "Ce găsești în aplicație",
   "outcomes.coverage_title": "Traseu & Acoperire",
@@ -457,5 +457,20 @@
   "bento.badge_free_track": "Gratuit · 10 sesiuni pe lună",
   "pricing.compare_heading": "Compară toate funcțiile",
   "pricing.cta_free": "Descarcă gratuit",
-  "pricing.cta_pro": "Alege Pro"
+  "pricing.cta_pro": "Alege Pro",
+  "seo.title": "Aplicație GPS pentru detecția de metale | SweepTrack Pro",
+  "seo.description": "Vezi pe hartă traseele fiecărei ieșiri cu detectorul. Revino la o descoperire salvată și sortează acasă ce ai găsit. Descarcă gratuit pe Android.",
+  "footer.updates": "Noutăți",
+  "footer.iphone": "Lista de așteptare pentru iPhone",
+  "visits.title": "Te-ai întors pe același teren?",
+  "visits.map": "Traseul GPS de azi, în verde, între traseele anterioare marcate cu linii întrerupte albastre și portocalii",
+  "visits.summary": "Rezumatul celor trei vizite pe același teren, pe o singură hartă",
+  "visits.continue-session": "Continuă sesiunea",
+  "visits.continue-session.body": "Deschide ultima vizită. Traseele anterioare apar cu linii întrerupte de culori diferite, atât în timpul înregistrării, cât și în rezumat. Traseul de azi e verde și continuu.",
+  "visits.return-here": "Înapoi aici",
+  "visits.return-here.body": "Alege o descoperire marcată pe hartă. Urmărește săgeata și distanța până ajungi aproape, apoi verifică locul cu detectorul.",
+  "visits.field-history": "Istoricul terenului",
+  "visits.field-history.body": "Alege terenul din lista de permisiuni și apasă „Vizite aici”. Selectează o dată ca să vezi traseul, descoperirile și fotografiile din ziua respectivă.",
+  "visits.unsorted-review": "Verifică descoperirile nesortate",
+  "visits.unsorted-review.body": "Deschide o sesiune încheiată și alege categoria fiecărei descoperiri. Poți reveni la obiectele pe care trebuie să le cureți."
 }

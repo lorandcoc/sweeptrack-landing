@@ -1,57 +1,51 @@
-"use client";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { fieldFeatures, fieldIds } from "@/lib/fieldFeatures";
+import { getDictionary, type LocaleCode } from "@/lib/getDictionary";
+import summary from "@/public/demos/visit-summary.webp";
+import GooglePlayButton from "./GooglePlayButton";
 
-import Image, { type StaticImageData } from "next/image";
-import waypointsShot from "@/public/screenshots/waypoints.webp";
-import measureShot from "@/public/screenshots/measure.webp";
-import historyShot from "@/public/screenshots/history.webp";
-import { useI18n, type TranslationKey } from "@/lib/i18n";
-
-/*
- * One detecting trip in three steps, each shown with the actual app screen
- * you'd be looking at: the waypoints you marked off the Old Map before you go,
- * the map in the field, and your session history afterwards. The forecast is
- * deliberately not featured here (owner's call, 2026-11-25).
- */
-const STEPS: { n: 1 | 2 | 3; shot: StaticImageData; alt: TranslationKey }[] = [
-  { n: 1, shot: waypointsShot, alt: "screenshots.alt_waypoints" },
-  { n: 2, shot: measureShot, alt: "screenshots.alt_measure" },
-  { n: 3, shot: historyShot, alt: "screenshots.alt_history" },
-];
-
-export default function HowItWorks() {
-  const { t } = useI18n();
-
+export default function HowItWorks({
+  locale = "en",
+  overview = false,
+}: { locale?: LocaleCode; overview?: boolean }) {
+  const dict = getDictionary(locale);
+  const Heading = overview ? "h1" : "h2";
+  const FeatureHeading = overview ? "h2" : "h3";
   return (
-    <section className="st-rule py-20 md:py-28">
-      <div className="max-w-6xl mx-auto px-6">
-        <h2 className="accent-rule font-display st-h2 max-w-2xl mb-12 md:mb-16">{t("howitworks.heading")}</h2>
-
-        <ol className="grid gap-12 md:grid-cols-3 md:gap-10">
-          {STEPS.map((step) => (
-            <li key={step.n} className="grid grid-cols-[112px_minmax(0,1fr)] gap-5 md:block">
-              <div className="phone-frame phone-frame--small md:w-[220px] md:mb-7">
-                <Image
-                  src={step.shot}
-                  alt={t(step.alt)}
-                  className="block w-full h-auto"
-                  placeholder="blur"
-                  sizes="(max-width: 768px) 112px, 220px"
-                />
-              </div>
-              <div>
-                <span className="readout mb-2 block text-sm text-accent" aria-hidden="true">
-                  0{step.n}
-                </span>
-                <h3 className="font-display text-xl md:text-2xl leading-tight">
-                  {t(`howitworks.step${step.n}_title` as TranslationKey)}
-                </h3>
-                <p className="mt-3 text-muted leading-relaxed text-[15px] md:text-base">
-                  {t(`howitworks.step${step.n}_description` as TranslationKey)}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+    <section id="visits" className={overview ? "pt-10 pb-16 md:pt-16" : "st-rule py-16 md:py-20"}>
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-[minmax(0,1fr)_250px] lg:grid-cols-[minmax(0,1fr)_290px] lg:gap-24">
+        <div>
+          <Heading className="accent-rule font-display st-h2">
+            {overview ? "Metal detecting tools for your next visit" : dict["visits.title"]}
+          </Heading>
+          <ul className="rows mt-6 border-y border-hairline">
+            {fieldIds.map((id) => (
+              <li key={id}>
+                <a className="group flex items-center gap-4 py-4" href={fieldFeatures[id].page + "#" + id} hrefLang="en">
+                  <div className="flex-1">
+                    <FeatureHeading className="text-lg font-semibold group-hover:underline underline-offset-4">
+                      {dict["visits." + id]}
+                      {locale !== "en" && <span className="ml-2 text-xs font-normal text-muted" lang="en">(EN)</span>}
+                    </FeatureHeading>
+                    <p className="mt-1 leading-relaxed text-muted [text-wrap:pretty]">{dict["visits." + id + ".body"]}</p>
+                  </div>
+                  <ArrowRight size={20} className="shrink-0 text-muted group-hover:text-accent" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          {overview && (
+            <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <GooglePlayButton />
+              <a className="underline underline-offset-4" href="#features">Browse all tools</a>
+            </div>
+          )}
+        </div>
+        <div className="phone-frame mx-auto w-[238px] md:w-full">
+          <Image src={summary} alt={dict["visits.summary"]} placeholder="blur" priority={overview}
+            className="block h-auto w-full" sizes="(max-width: 768px) 238px, 290px" />
+        </div>
       </div>
     </section>
   );

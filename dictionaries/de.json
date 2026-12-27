@@ -1,6 +1,6 @@
 {
   "hero.title": "Eine GPS-App fürs Sondeln, gemacht von einem Detektoristen",
-  "hero.subtitle": "Dein Weg wird beim Gehen auf die Karte gezeichnet, so erkennst du sofort, welche Streifen du ausgelassen hast. Jeder Fund wird genau dort markiert, wo du gegraben hast. Schalte auf eine alte topografische Karte um, und du siehst, wo vor Jahrzehnten Häuser standen und Wege verliefen.",
+  "hero.subtitle": "Sieh direkt auf der Karte, wo du beim letzten Mal gesondelt hast. Entdecke auf einer alten topografischen Karte einen verschwundenen Weg und finde zurück zu deiner ersten Münze.",
   "hero.cta_secondary": "Sieh, was sie kann",
   "outcomes.heading": "Was in der App steckt",
   "outcomes.coverage_title": "Strecke & Abdeckung",
@@ -457,5 +457,20 @@
   "bento.badge_free_track": "Kostenlos · 10 Sitzungen pro Monat",
   "pricing.compare_heading": "Alle Funktionen vergleichen",
   "pricing.cta_free": "Kostenlos herunterladen",
-  "pricing.cta_pro": "Pro holen"
+  "pricing.cta_pro": "Pro holen",
+  "seo.title": "GPS-App zum Sondeln für Android | SweepTrack Pro",
+  "seo.description": "Zeichne deine Wege beim Sondeln auf. Sieh frühere Routen in verschiedenen Farben, finde Fundstellen wieder und sortiere deine Funde zu Hause.",
+  "footer.updates": "Neuigkeiten",
+  "footer.iphone": "iPhone-Warteliste",
+  "visits.title": "Wieder auf demselben Acker?",
+  "visits.map": "Die aktuelle grüne GPS-Spur zwischen blau und orange gestrichelten Spuren früherer Besuche",
+  "visits.summary": "Drei Besuche auf demselben Acker in der Sitzungsübersicht",
+  "visits.continue-session": "Sitzung fortsetzen",
+  "visits.continue-session.body": "Öffne deinen letzten Besuch. Frühere Wege erscheinen beim Aufzeichnen und in der Übersicht als gestrichelte Linien in verschiedenen Farben. Die heutige Spur ist durchgehend grün.",
+  "visits.return-here": "Hierher zurückkehren",
+  "visits.return-here.body": "Wähle einen Fund mit Kartenmarkierung. Folge dem Pfeil und der Entfernungsanzeige. Such die letzten Meter mit der Spule ab.",
+  "visits.field-history": "Bisherige Besuche",
+  "visits.field-history.body": "Wähle die Fläche bei deinen Genehmigungen und tippe auf „Besuche hier“. Wähle ein Datum für die Route, Funde und Fotos von diesem Tag.",
+  "visits.unsorted-review": "Unsortierte prüfen",
+  "visits.unsorted-review.body": "Öffne die abgeschlossene Sitzung und ordne jedem Fund eine Kategorie zu. Überspringe Stücke, die du erst reinigen musst."
 }

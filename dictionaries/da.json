@@ -1,6 +1,6 @@
 {
   "hero.title": "En GPS-app til metaldetektering, lavet af en detektorist",
-  "hero.subtitle": "Din rute tegnes på kortet, mens du går, så de striber, du har sprunget over, er lette at se. Hvert fund markeres, hvor du gravede det op. Skift til et gammelt topografisk kort, og du kan se, hvor der lå huse og veje for årtier siden.",
+  "hero.subtitle": "Se på kortet, hvor du gik sidste gang. Find en forsvunden vej på et gammelt topografisk kort, og gå tilbage til det sted, hvor du fandt din første mønt.",
   "hero.cta_secondary": "Se hvad den kan",
   "outcomes.heading": "Det får du i appen",
   "outcomes.coverage_title": "Spor & dækning",
@@ -457,5 +457,20 @@
   "bento.badge_free_track": "Gratis · 10 sessioner om måneden",
   "pricing.compare_heading": "Sammenlign alle funktioner",
   "pricing.cta_free": "Hent gratis",
-  "pricing.cta_pro": "Få Pro"
+  "pricing.cta_pro": "Få Pro",
+  "seo.title": "GPS-app til metaldetektering på Android | SweepTrack Pro",
+  "seo.description": "Gem dine spor med metaldetektoren. Se tidligere ture i forskellige farver, find tilbage til et fundsted, og sortér dine fund derhjemme. Hent gratis.",
+  "footer.updates": "Nyheder",
+  "footer.iphone": "Venteliste til iPhone",
+  "visits.title": "Tilbage på samme mark?",
+  "visits.map": "Dagens grønne GPS-spor mellem blå og orange stiplede linjer fra tidligere besøg",
+  "visits.summary": "Oversigt med tre besøg på samme mark på ét kort",
+  "visits.continue-session": "Fortsæt session",
+  "visits.continue-session.body": "Åbn dit seneste besøg. Tidligere spor vises som stiplede linjer i forskellige farver både under optagelsen og i oversigten. Dagens spor er en ubrudt grøn linje.",
+  "visits.return-here": "Vend tilbage hertil",
+  "visits.return-here.body": "Vælg et fund, der er markeret på kortet. Følg pilen, og hold øje med afstanden. Søg de sidste meter af med spolen.",
+  "visits.field-history": "Markens historik",
+  "visits.field-history.body": "Vælg marken under dine tilladelser, og tryk på “Besøg her”. Vælg en dato for at se dagens rute, fund og billeder.",
+  "visits.unsorted-review": "Gennemgå usorterede",
+  "visits.unsorted-review.body": "Åbn en afsluttet session, og vælg en kategori til hvert fund. Spring dem over, du skal rense, og vend tilbage til dem senere."
 }

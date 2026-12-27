@@ -1,3 +1,4 @@
+import { fieldIds } from "@/lib/fieldFeatures";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import MapCompareSlider from "@/components/MapCompareSlider";
@@ -11,8 +12,9 @@ import FAQ from "@/components/FAQ";
 import GuidesTeaser from "@/components/GuidesTeaser";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
+import { getDictionary, localeUrl, type LocaleCode } from "@/lib/getDictionary";
 
-const jsonLdGraph = [
+const entities = [
   {
     "@type": "WebSite",
     "@id": "https://sweeptrack.pro/#website",
@@ -21,11 +23,6 @@ const jsonLdGraph = [
     publisher: { "@id": "https://sweeptrack.pro/#org" },
     description:
       "Metal detecting app for Android: GPS session tracking, find logging, an Old Map layer, your own map overlays, offline USGS maps for the US, Radar live group positioning, the Permission Vault, Perimeter Guard, a detecting forecast and Google Drive backup.",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://sweeptrack.pro/features",
-      "query-input": "required name=search_term_string",
-    },
   },
   {
     "@type": "Organization",
@@ -82,6 +79,10 @@ const jsonLdGraph = [
       },
     ],
     featureList: [
+      "Continue Session shows previous visits as colored dashed routes on the live map and in the summary",
+      "Return Here guides you back to a geotagged find with a bearing and distance",
+      "Field History shows recorded visits by date with routes and finds",
+      "Unsorted Review lets you categorize saved finds one by one after a session",
       "GPS session tracking on Satellite, Normal and Terrain maps, with time, distance, speed, finds, altitude, heading, accuracy and top speed on screen",
       "Autosave every minute, with an offer to resume a session after the app was stopped",
       "Old Map layer (Pro): old USGS topographic maps in the US and three historical series in Romania, with an opacity slider",
@@ -109,6 +110,7 @@ const jsonLdGraph = [
     downloadUrl: "https://play.google.com/store/apps/details?id=com.sweeptrack.native",
     image: "https://sweeptrack.pro/icon-512.png",
     screenshot: [
+      "https://sweeptrack.pro/demos/continue-session.webp",
       "https://sweeptrack.pro/screenshots/tracking.webp",
       "https://sweeptrack.pro/screenshots/offline-maps.webp",
       "https://sweeptrack.pro/screenshots/historical-map.webp",
@@ -120,53 +122,47 @@ const jsonLdGraph = [
     publisher: { "@id": "https://sweeptrack.pro/#org" },
     author: { "@id": "https://sweeptrack.pro/#org" },
   },
-  {
-    "@type": "WebPage",
-    "@id": "https://sweeptrack.pro/#webpage",
-    url: "https://sweeptrack.pro",
-    name: "Metal Detecting App for Android | SweepTrack Pro",
-    isPartOf: { "@id": "https://sweeptrack.pro/#website" },
-    about: { "@id": "https://sweeptrack.pro/#app" },
-    mainEntity: { "@id": "https://sweeptrack.pro/#app" },
-    inLanguage: "en",
-  },
 ];
 
-const breadcrumbLd = {
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://sweeptrack.pro" },
-    { "@type": "ListItem", position: 2, name: "Features", item: "https://sweeptrack.pro/features" },
-    { "@type": "ListItem", position: 3, name: "Track & Coverage", item: "https://sweeptrack.pro/coverage" },
-    { "@type": "ListItem", position: 4, name: "Maps & Overlays", item: "https://sweeptrack.pro/overlays" },
-    { "@type": "ListItem", position: 5, name: "Finds Intelligence", item: "https://sweeptrack.pro/finds-intelligence" },
-    { "@type": "ListItem", position: 6, name: "Permissions & Boundaries", item: "https://sweeptrack.pro/permissions" },
-    { "@type": "ListItem", position: 7, name: "Radar", item: "https://sweeptrack.pro/radar" },
-    { "@type": "ListItem", position: 8, name: "Pricing", item: "https://sweeptrack.pro/pricing" },
-    { "@type": "ListItem", position: 9, name: "Guides", item: "https://sweeptrack.pro/blog" },
-  ],
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [...jsonLdGraph, breadcrumbLd],
-};
-
-export default function LandingPage() {
+export default function LandingPage({ locale = "en" }: { locale?: LocaleCode }) {
+  const url = localeUrl(locale);
+  const dict = getDictionary(locale);
+  const graph = locale === "en" ? entities : entities.map((item) => {
+    if (item["@type"] !== "SoftwareApplication") return item;
+    return {
+      ...item,
+      description: dict["seo.description"],
+      featureList: fieldIds.map((id) => dict["visits." + id + ".body"]),
+    };
+  });
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      ...graph,
+      {
+        "@type": "WebPage",
+        "@id": url + "#webpage",
+        url,
+        name: dict["seo.title"],
+        description: dict["seo.description"],
+        inLanguage: locale,
+        isPartOf: { "@id": "https://sweeptrack.pro/#website" },
+        mainEntity: { "@id": "https://sweeptrack.pro/#app" },
+      },
+    ],
+  };
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <Header />
       <main>
         <Hero />
         <MapCompareSlider />
+        <HowItWorks locale={locale} />
         <FeatureBento />
-        <Reveal>
-          <HowItWorks />
-        </Reveal>
         <Reveal>
           <PricingTable />
         </Reveal>

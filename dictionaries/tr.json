@@ -1,6 +1,6 @@
 {
   "hero.title": "Bir dedektörcünün yaptığı, metal tespiti için GPS uygulaması",
-  "hero.subtitle": "Yürüdükçe rotanız haritaya çizilir, böylece atladığınız şeritler hemen görünür. Her buluntu, kazdığınız yerde işaretlenir. Eski bir topografik haritaya geçtiğinizde, onlarca yıl önce evlerin ve yolların nerede olduğunu görürsünüz.",
+  "hero.subtitle": "Geçen sefer nereden geçtiğinizi haritada görün. Eski bir topografik haritada kaybolmuş bir yolu bulun ve ilk sikkenizi çıkardığınız noktaya geri dönün.",
   "hero.cta_secondary": "Neler yaptığını görün",
   "outcomes.heading": "Uygulamada neler var",
   "outcomes.coverage_title": "İz & Kapsama",
@@ -457,5 +457,20 @@
   "bento.badge_free_track": "Ücretsiz · ayda 10 oturum",
   "pricing.compare_heading": "Tüm özellikleri karşılaştırın",
   "pricing.cta_free": "Ücretsiz indirin",
-  "pricing.cta_pro": "Pro'ya geçin"
+  "pricing.cta_pro": "Pro'ya geçin",
+  "seo.title": "Android için GPS destekli metal arama uygulaması | SweepTrack Pro",
+  "seo.description": "Dedektörle yürüdüğünüz rotaları kaydedin. Önceki rotaları farklı renklerde görün, buluntu noktasına geri dönün ve buluntularınızı evde sınıflandırın.",
+  "footer.updates": "Yenilikler",
+  "footer.iphone": "iPhone bekleme listesi",
+  "visits.title": "Aynı tarlaya mı döndünüz?",
+  "visits.map": "Önceki ziyaretlerin mavi ve turuncu kesikli çizgileri arasında bugünkü yeşil GPS rotası",
+  "visits.summary": "Aynı tarlaya yapılan üç ziyaretin tek haritada özeti",
+  "visits.continue-session": "Oturuma devam et",
+  "visits.continue-session.body": "Son ziyaretinizi açın. Önceki rotalar hem kayıt sırasında hem de özette farklı renklerde kesikli çizgilerle gösterilir. Bugünkü rotanız düz yeşil çizgiyle işaretlenir.",
+  "visits.return-here": "Buraya dön",
+  "visits.return-here.body": "Haritada işaretli bir buluntu seçin. Oku izleyip mesafeyi kontrol edin. Noktaya yaklaşınca çevresini dedektörünüzle tarayın.",
+  "visits.field-history": "Arazi geçmişi",
+  "visits.field-history.body": "İzinlerinizden araziyi seçip “Buradaki ziyaretler” seçeneğine dokunun. O günün rotasını, buluntularını ve fotoğraflarını görmek için bir tarih seçin.",
+  "visits.unsorted-review": "Sınıflandırılmamışları incele",
+  "visits.unsorted-review.body": "Tamamlanmış bir oturumu açın ve her buluntu için bir kategori seçin. Temizlemeniz gerekenleri atlayıp daha sonra tekrar inceleyin."
 }

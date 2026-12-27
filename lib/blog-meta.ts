@@ -1,3 +1,4 @@
+import { socialImage } from "@/lib/social";
 import type { Metadata } from "next";
 
 const BASE = "https://sweeptrack.pro";
@@ -25,6 +26,7 @@ export function blogMeta({
     description,
     alternates: { canonical: url },
     openGraph: {
+      images: [socialImage],
       title,
       description,
       url,

@@ -1,6 +1,6 @@
 {
   "hero.title": "Une appli GPS pour la détection de métaux, conçue par un détectoriste",
-  "hero.subtitle": "Votre trajet se dessine sur la carte pendant que vous marchez, donc les bandes oubliées sautent aux yeux. Chaque trouvaille est marquée à l'endroit où vous l'avez déterrée. Passez sur une ancienne carte topographique et vous verrez où se trouvaient des maisons et des chemins il y a des décennies.",
+  "hero.subtitle": "Retrouvez sur la carte les endroits déjà prospectés. Repérez un chemin disparu sur une ancienne carte topographique et retournez là où vous avez trouvé votre première pièce.",
   "hero.cta_secondary": "Voir ce qu'elle fait",
   "outcomes.heading": "Ce que contient l'appli",
   "outcomes.coverage_title": "Suivi & Couverture",
@@ -457,5 +457,20 @@
   "bento.badge_free_track": "Gratuit · 10 sessions par mois",
   "pricing.compare_heading": "Comparer toutes les fonctionnalités",
   "pricing.cta_free": "Télécharger gratuitement",
-  "pricing.cta_pro": "Passer à Pro"
+  "pricing.cta_pro": "Passer à Pro",
+  "seo.title": "Application GPS de détection de métaux sur Android | SweepTrack Pro",
+  "seo.description": "Enregistrez vos parcours de détection par GPS. Repérez les zones à revoir, retrouvez un point de découverte et classez vos trouvailles chez vous.",
+  "footer.updates": "Nouveautés",
+  "footer.iphone": "Liste d’attente iPhone",
+  "visits.title": "De retour dans le même champ ?",
+  "visits.map": "Tracé GPS du jour en vert entre les pointillés bleus et orange des passages précédents",
+  "visits.summary": "Bilan de trois sorties dans le même champ sur une seule carte",
+  "visits.continue-session": "Continuer la session",
+  "visits.continue-session.body": "Ouvrez votre dernière sortie. Les anciens tracés apparaissent en pointillés de couleurs différentes pendant l’enregistrement et dans le bilan. Votre trajet du jour reste en vert continu.",
+  "visits.return-here": "Revenir ici",
+  "visits.return-here.body": "Choisissez une trouvaille repérée sur la carte. Suivez la flèche et surveillez la distance, puis passez le disque autour du point.",
+  "visits.field-history": "Historique du terrain",
+  "visits.field-history.body": "Choisissez le terrain dans vos autorisations et touchez « Visites ici ». Sélectionnez une date pour revoir le trajet, les trouvailles et les photos du jour.",
+  "visits.unsorted-review": "Trier les trouvailles",
+  "visits.unsorted-review.body": "Ouvrez une session terminée et choisissez une catégorie pour chaque objet. Passez ceux qui ont besoin d’un nettoyage et revenez-y plus tard."
 }

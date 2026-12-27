@@ -14,7 +14,7 @@ import { useSitePlayUrl } from "./GooglePlayButton";
  */
 function scrollToHash(e: React.MouseEvent<HTMLAnchorElement>) {
   const href = e.currentTarget.getAttribute("href") || "";
-  const id = href.replace(/^[/#]+/, "");
+  const id = href.split("#")[1];
   if (!id) return;
   const target = document.getElementById(id);
   if (!target) return;
@@ -23,7 +23,8 @@ function scrollToHash(e: React.MouseEvent<HTMLAnchorElement>) {
 }
 
 export default function Header() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const home = locale === "en" ? "/" : "/" + locale;
   const playUrl = useSitePlayUrl();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -31,11 +32,11 @@ export default function Header() {
   // The homepage lives at "/" in English and at "/<locale>" otherwise.
   const pathname = usePathname() || "/";
   const onHome = pathname === "/" || LOCALES.some((l) => pathname === `/${l.code}`);
-  const isActive = (href: string) => (href === "/" ? onHome : pathname.startsWith(href));
+  const isActive = (href: string) => (href === home ? onHome : pathname.startsWith(href));
 
   // "Home" is spelled out: many visitors don't know the logo leads home.
   const navLinks = [
-    { label: t("header.nav_home"), href: "/" },
+    { label: t("header.nav_home"), href: home },
     { label: t("header.nav_features"), href: "/features" },
     { label: t("header.nav_overlays"), href: "/overlays" },
     { label: t("header.nav_radar"), href: "/radar" },
@@ -87,7 +88,7 @@ export default function Header() {
     >
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
-        <a href="/" className="flex items-center group" aria-label="SweepTrack Pro">
+        <a href={home} className="flex items-center group" aria-label="SweepTrack Pro">
           <Image
             src="/logo.svg"
             alt="SweepTrack Pro"
@@ -99,7 +100,7 @@ export default function Header() {
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden xl:flex items-center gap-1">
+        <nav className="hidden xl:flex items-center gap-1 ml-auto">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -115,40 +116,41 @@ export default function Header() {
               {link.label}
             </a>
           ))}
-          <span className="ml-2">
-            <LanguageToggle />
-          </span>
+        </nav>
+        <div className="ml-auto xl:ml-3 flex items-center gap-2">
+          <LanguageToggle />
           <a
             href={playUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="press ml-3 text-sm font-semibold px-4 py-2 rounded-lg bg-accent text-on-accent whitespace-nowrap hover:bg-accent-dim"
+            className="hidden xl:block press ml-2 text-sm font-semibold px-4 py-2 rounded-lg bg-accent text-on-accent whitespace-nowrap hover:bg-accent-dim"
           >
             {t("cta.google_play")}
           </a>
-        </nav>
 
-        {/* Mobile menu button */}
-        <button
-          className="xl:hidden text-muted hover:text-foreground transition-colors"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav"
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            {menuOpen ? (
-              <path d="M18 6L6 18M6 6l12 12" />
-            ) : (
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
-        </button>
+          {/* Mobile menu button */}
+          <button
+            className="xl:hidden text-muted hover:text-foreground transition-colors"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              {menuOpen ? (
+                <path d="M18 6L6 18M6 6l12 12" />
+              ) : (
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
       <div
         id="mobile-nav"
+        inert={!menuOpen}
         className={`xl:hidden overflow-hidden transition-all duration-300 ${
           menuOpen ? "max-h-[520px] border-t border-hairline" : "max-h-0"
         } bg-background/95 backdrop-blur-xl`}
@@ -170,9 +172,6 @@ export default function Header() {
               {link.label}
             </a>
           ))}
-          <div className="pt-1 border-t border-hairline">
-            <LanguageToggle />
-          </div>
           <a
             href={playUrl}
             target="_blank"

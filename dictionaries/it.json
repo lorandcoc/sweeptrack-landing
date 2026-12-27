@@ -1,6 +1,6 @@
 {
   "hero.title": "Un'app GPS per il metal detecting, fatta da un detectorista",
-  "hero.subtitle": "Il tuo percorso si disegna sulla mappa mentre cammini, così le strisce che hai saltato si vedono subito. Ogni ritrovamento viene segnato dove l'hai scavato. Passa a una vecchia mappa topografica e vedrai dove sorgevano case e strade decenni fa.",
+  "hero.subtitle": "Guarda sulla mappa dove sei già passato. Cerca una strada scomparsa su una vecchia carta topografica e torna nel punto in cui hai trovato la prima moneta.",
   "hero.cta_secondary": "Scopri cosa fa",
   "outcomes.heading": "Cosa c'è nell'app",
   "outcomes.coverage_title": "Traccia & Copertura",
@@ -457,5 +457,20 @@
   "bento.badge_free_track": "Gratis · 10 sessioni al mese",
   "pricing.compare_heading": "Confronta tutte le funzioni",
   "pricing.cta_free": "Scarica gratis",
-  "pricing.cta_pro": "Passa a Pro"
+  "pricing.cta_pro": "Passa a Pro",
+  "seo.title": "App GPS per metal detecting su Android | SweepTrack Pro",
+  "seo.description": "Registra i percorsi con il metal detector. Rivedi le uscite precedenti a colori, torna sul punto di un ritrovamento e classifica i reperti a casa.",
+  "footer.updates": "Novità",
+  "footer.iphone": "Lista d’attesa per iPhone",
+  "visits.title": "Sei tornato nello stesso campo?",
+  "visits.map": "Traccia GPS verde di oggi fra le linee tratteggiate blu e arancioni delle uscite precedenti",
+  "visits.summary": "Riepilogo di tre uscite nello stesso campo su un’unica mappa",
+  "visits.continue-session": "Continua sessione",
+  "visits.continue-session.body": "Apri l’ultima uscita. Le tracce precedenti appaiono come linee tratteggiate di colori diversi durante la registrazione e nel riepilogo. La traccia di oggi è una linea verde continua.",
+  "visits.return-here": "Torna qui",
+  "visits.return-here.body": "Scegli un ritrovamento segnato sulla mappa. Segui la freccia e controlla la distanza. Ripassa gli ultimi metri con la piastra.",
+  "visits.field-history": "Cronologia del campo",
+  "visits.field-history.body": "Scegli il terreno tra i permessi e tocca «Visite qui». Seleziona una data per vedere il percorso, i ritrovamenti e le foto di quel giorno.",
+  "visits.unsorted-review": "Rivedi non classificati",
+  "visits.unsorted-review.body": "Apri una sessione conclusa e scegli una categoria per ogni ritrovamento. Salta gli oggetti da pulire e tornaci più tardi."
 }

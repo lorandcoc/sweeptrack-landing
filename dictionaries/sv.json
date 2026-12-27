@@ -1,6 +1,6 @@
 {
   "hero.title": "En GPS-app för metalldetektering, gjord av en detektorist",
-  "hero.subtitle": "Din rutt ritas på kartan medan du går, så remsorna du missat syns direkt. Varje fynd markeras där du grävde upp det. Byt till en gammal topografisk karta så ser du var det fanns hus och vägar för flera decennier sedan.",
+  "hero.subtitle": "Se direkt på kartan var du gick förra gången. Leta efter en försvunnen väg på en gammal topografisk karta och gå tillbaka till platsen där du hittade ditt första mynt.",
   "hero.cta_secondary": "Se vad den gör",
   "outcomes.heading": "Det här finns i appen",
   "outcomes.coverage_title": "Spår & täckning",
@@ -457,5 +457,20 @@
   "bento.badge_free_track": "Gratis · 10 sessioner per månad",
   "pricing.compare_heading": "Jämför alla funktioner",
   "pricing.cta_free": "Ladda ner gratis",
-  "pricing.cta_pro": "Skaffa Pro"
+  "pricing.cta_pro": "Skaffa Pro",
+  "seo.title": "GPS-app för metalldetektering på Android | SweepTrack Pro",
+  "seo.description": "Spara dina spår med metalldetektorn. Se tidigare rundor i olika färger, hitta tillbaka till en fyndplats och sortera fynden hemma. Ladda ner gratis.",
+  "footer.updates": "Nyheter",
+  "footer.iphone": "Väntelista för iPhone",
+  "visits.title": "Tillbaka på samma åker?",
+  "visits.map": "Dagens gröna GPS-spår mellan blå och orange streckade linjer från tidigare besök",
+  "visits.summary": "Sammanfattning med tre besök på samma åker på en karta",
+  "visits.continue-session": "Fortsätt sessionen",
+  "visits.continue-session.body": "Öppna ditt senaste besök. Tidigare spår visas som streckade linjer i olika färger under inspelningen och i sammanfattningen. Dagens spår är en heldragen grön linje.",
+  "visits.return-here": "Återvänd hit",
+  "visits.return-here.body": "Välj ett fynd med en markering på kartan. Följ pilen och håll koll på avståndet. Sök av de sista metrarna med spolen.",
+  "visits.field-history": "Fältets historik",
+  "visits.field-history.body": "Välj fältet bland dina tillstånd och tryck på ”Besök här”. Välj ett datum för att se dagens rutt, fynd och foton.",
+  "visits.unsorted-review": "Granska osorterade",
+  "visits.unsorted-review.body": "Öppna en avslutad session och välj en kategori för varje fynd. Hoppa över fynd du behöver rengöra och återkom till dem senare."
 }

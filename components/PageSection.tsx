@@ -14,6 +14,7 @@ import Badge from "./Badge";
  */
 
 export function PageHero({
+  id,
   title,
   children,
   actions,
@@ -21,6 +22,7 @@ export function PageHero({
   aside,
   badges,
 }: {
+  id?: string;
   title: ReactNode;
   children: ReactNode;
   actions?: ReactNode;
@@ -29,7 +31,7 @@ export function PageHero({
   badges?: ReactNode;
 }) {
   return (
-    <section className="pt-10 pb-16 md:pt-16 md:pb-20">
+    <section id={id} className="pt-10 pb-16 md:pt-16 md:pb-20">
       <div
         className={`max-w-6xl mx-auto px-6 ${
           aside ? "grid md:grid-cols-[minmax(0,1fr)_260px] lg:grid-cols-[minmax(0,1fr)_290px] gap-12 lg:gap-20 items-center" : ""

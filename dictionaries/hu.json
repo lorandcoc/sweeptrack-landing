@@ -1,6 +1,6 @@
 {
   "hero.title": "GPS-alkalmazás fémkereséshez, egy detektorista keze munkája",
-  "hero.subtitle": "Az útvonalad járás közben kirajzolódik a térképen, így a kihagyott sávok azonnal látszanak. Minden leletet ott jelöl meg, ahol kiástad. Válts egy régi topográfiai térképre, és látod, hol álltak házak és hol futottak utak évtizedekkel ezelőtt.",
+  "hero.subtitle": "Nézd meg a térképen, merre jártál legutóbb. Egy régi topográfiai térképen keress egy mára eltűnt utat, majd térj vissza oda, ahol az első érmét találtad.",
   "hero.cta_secondary": "Nézd meg, mit tud",
   "outcomes.heading": "Mi van az alkalmazásban",
   "outcomes.coverage_title": "Követés & lefedettség",
@@ -457,5 +457,20 @@
   "bento.badge_free_track": "Ingyenes · havi 10 menet",
   "pricing.compare_heading": "Az összes funkció összehasonlítása",
   "pricing.cta_free": "Töltsd le ingyen",
-  "pricing.cta_pro": "Válts Pro-ra"
+  "pricing.cta_pro": "Válts Pro-ra",
+  "seo.title": "GPS-alkalmazás fémkereséshez Androidra | SweepTrack Pro",
+  "seo.description": "Rögzítsd a fémkereséssel bejárt útvonalakat. Nézd meg, hol jártál korábban, térj vissza egy lelőhelyre, és rendszerezd otthon a leleteidet.",
+  "footer.updates": "Újdonságok",
+  "footer.iphone": "Várólista iPhone-ra",
+  "visits.title": "Újra ugyanazon a földön jársz?",
+  "visits.map": "A mai zöld GPS-nyomvonal a korábbi bejárások kék és narancssárga szaggatott vonalai között",
+  "visits.summary": "Ugyanannak a területnek három bejárása egy térképen az összesítőben",
+  "visits.continue-session": "Munkamenet folytatása",
+  "visits.continue-session.body": "Nyisd meg a legutóbbi látogatást. A korábbi útvonalakat rögzítés közben és az összesítőben is különböző színű szaggatott vonalak jelölik. A mai útvonalad folytonos zöld vonal.",
+  "visits.return-here": "Vissza ide",
+  "visits.return-here.body": "Válassz egy térképen megjelölt leletet. Kövesd a nyilat, és figyeld a távolságot. Az utolsó pár métert vizsgáld át a keresőfejjel.",
+  "visits.field-history": "A terület előzményei",
+  "visits.field-history.body": "Válaszd ki a területet az engedélyeid között, majd koppints a „Korábbi látogatások” sorra. A dátum alapján megnézheted az akkori útvonalat, leleteket és fotókat.",
+  "visits.unsorted-review": "Besorolatlanok áttekintése",
+  "visits.unsorted-review.body": "Nyiss meg egy befejezett munkamenetet, és sorold kategóriába a leleteket. Amit még meg kell tisztítanod, átugorhatod, és később visszatérhetsz rá."
 }

@@ -1,6 +1,6 @@
 {
   "hero.title": "Uma app GPS para deteção de metais, feita por um detectorista",
-  "hero.subtitle": "O seu percurso é desenhado no mapa enquanto caminha, por isso as faixas que falhou saltam à vista. Cada achado fica marcado onde o desenterrou. Mude para um mapa topográfico antigo e verá onde havia casas e caminhos há décadas.",
+  "hero.subtitle": "Veja no mapa por onde passou da última vez. Procure um caminho desaparecido numa carta topográfica antiga e volte ao sítio onde encontrou a primeira moeda.",
   "hero.cta_secondary": "Veja o que faz",
   "outcomes.heading": "O que a app inclui",
   "outcomes.coverage_title": "Percurso & Cobertura",
@@ -457,5 +457,20 @@
   "bento.badge_free_track": "Grátis · 10 sessões por mês",
   "pricing.compare_heading": "Comparar todas as funcionalidades",
   "pricing.cta_free": "Descarregar grátis",
-  "pricing.cta_pro": "Obter o Pro"
+  "pricing.cta_pro": "Obter o Pro",
+  "seo.title": "App GPS para deteção de metais no Android | SweepTrack Pro",
+  "seo.description": "Registe os percursos com o detetor de metais. Veja por onde passou, volte ao local de um achado e organize os objetos em casa. Instalação gratuita.",
+  "footer.updates": "Novidades",
+  "footer.iphone": "Lista de espera para iPhone",
+  "visits.title": "De volta ao mesmo terreno?",
+  "visits.map": "Trajeto GPS de hoje a verde entre linhas tracejadas azuis e cor de laranja de visitas anteriores",
+  "visits.summary": "Resumo de três visitas ao mesmo terreno num único mapa",
+  "visits.continue-session": "Continuar sessão",
+  "visits.continue-session.body": "Abra a última visita. Os percursos anteriores aparecem a tracejado, cada um com a sua cor, durante a gravação e no resumo. O percurso de hoje é uma linha verde contínua.",
+  "visits.return-here": "Voltar aqui",
+  "visits.return-here.body": "Escolha um achado assinalado no mapa. Siga a seta e veja a distância a diminuir. Passe o detetor nos últimos metros.",
+  "visits.field-history": "Histórico do terreno",
+  "visits.field-history.body": "Escolha o terreno na lista de autorizações e toque em «Visitas aqui». Selecione uma data para ver o percurso, os achados e as fotografias desse dia.",
+  "visits.unsorted-review": "Revisar sem categoria",
+  "visits.unsorted-review.body": "Abra uma sessão concluída e escolha uma categoria para cada achado. Deixe para depois as peças que ainda precisa de limpar."
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useRef, useEffect, useSyncExternalStore } from "react";
 import { useI18n, LOCALES, type LocaleCode } from "@/lib/i18n";
 
 // Explicit per-country React component imports. The `/react/3x2` entrypoint
@@ -42,122 +42,96 @@ function Flag({ country, className }: { country: string; className?: string }) {
   );
 }
 
-export default function LanguageToggle() {
-  const { locale, setLocale, t } = useI18n();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+const homePath = (code: LocaleCode) => code === "en" ? "/" : "/" + code;
 
+function remember(code: LocaleCode) {
+  document.cookie = "st-geo-lang=" + code + "; path=/; max-age=31536000; samesite=lax";
+}
+
+function preferredLanguage() {
+  const saved = document.cookie.match(/(?:^|;\s*)st-geo-lang=([a-z]{2})(?:;|$)/)?.[1];
+  const choices = [saved, ...navigator.languages.map((tag) => tag.split("-")[0])];
+  for (const code of choices) {
+    const match = LOCALES.find((l) => l.code === code);
+    if (match) return match.code;
+  }
+  return "en";
+}
+
+const subscribe = () => () => {};
+
+// A suggestion only. The English URL remains readable for everyone.
+export function LanguageHint() {
+  const { locale } = useI18n();
+  const code = useSyncExternalStore(subscribe, preferredLanguage, () => "en" as const);
+  const preferred = LOCALES.find((l) => l.code === code);
+  if (locale !== "en" || code === "en" || !preferred) return null;
+  return (
+    <a className="block w-fit mt-2 sm:mt-0 sm:ml-3 sm:inline-block text-accent underline underline-offset-4"
+      lang={code} hrefLang={code} href={homePath(code)} onClick={() => remember(code)}>
+      {preferred.label} <span aria-hidden="true">→</span>
+    </a>
+  );
+}
+
+export default function LanguageToggle() {
+  const { locale, t } = useI18n();
+  const ref = useRef<HTMLDetailsElement>(null);
   const current = LOCALES.find((l) => l.code === locale) || LOCALES[0];
 
   useEffect(() => {
-    function handleClick(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    const picker = ref.current;
+    if (!picker) return;
+    function closeOutside(event: Event) {
+      if (picker?.open && !picker.contains(event.target as Node)) picker.open = false;
     }
-    function handleKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape" && picker?.open) {
+        picker.open = false;
+        picker.querySelector("summary")?.focus();
+      }
     }
-    document.addEventListener("mousedown", handleClick);
-    document.addEventListener("keydown", handleKey);
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("mousedown", handleClick);
-      document.removeEventListener("keydown", handleKey);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", onKey);
     };
   }, []);
 
-  // Lock body scroll when the mobile sheet is open
-  useEffect(() => {
-    if (!open) return;
-    if (typeof window === "undefined") return;
-    if (window.matchMedia("(min-width: 768px)").matches) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [open]);
-
-  function pick(code: LocaleCode) {
-    setLocale(code);
-    setOpen(false);
-  }
-
-  const localeButton = (l: (typeof LOCALES)[number], onClick: () => void) => (
-    <button
-      key={l.code}
-      onClick={onClick}
-      className={`w-full flex items-center gap-2.5 px-3 py-3 md:py-2 text-left text-sm transition-colors ${
-        l.code === locale
-          ? "text-accent bg-accent/5"
-          : "text-muted hover:text-foreground hover:bg-white/[0.04]"
-      }`}
-    >
-      <Flag country={l.country} className="inline-flex [&>svg]:w-5 [&>svg]:h-3.5 [&>svg]:rounded-[1px] shrink-0" />
-      <span className="flex-1">{l.label}</span>
-      {l.code === locale && (
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-accent shrink-0">
-          <polyline points="20 6 9 17 4 12" />
-        </svg>
-      )}
-    </button>
-  );
-
   return (
-    <div ref={ref} className="relative">
-      <button
-        onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-foreground border border-hairline hover:border-white/[0.12] transition-colors"
-        aria-label={t("language.aria_label")}
-        aria-expanded={open}
-      >
-        <Flag country={current.country} className="inline-flex [&>svg]:w-4 [&>svg]:h-3 [&>svg]:rounded-[1px] shrink-0" />
+    <details ref={ref} className="group relative">
+      <summary aria-label={t("language.aria_label") + " · " + current.label}
+        className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-lg border border-hairline px-2.5 text-xs font-medium text-muted hover:text-foreground [&::-webkit-details-marker]:hidden">
+        <Flag country={current.country} className="inline-flex [&>svg]:w-4 [&>svg]:h-3 shrink-0" />
         <span className="uppercase">{current.code}</span>
-        <svg
-          width="10"
-          height="10"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-        >
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          strokeWidth="2.5" className="group-open:rotate-180" aria-hidden="true">
           <polyline points="6 9 12 15 18 9" />
         </svg>
-      </button>
-
-      {/* Desktop: inline dropdown */}
-      {open && (
-        <div className="hidden md:block absolute right-0 top-full mt-1.5 w-44 rounded-[10px] border border-hairline bg-surface z-50 py-1 max-h-[320px] overflow-y-auto overscroll-contain">
-          {LOCALES.map((l) => localeButton(l, () => pick(l.code)))}
-        </div>
-      )}
-
-      {/* Mobile: full-screen backdrop + bottom sheet */}
-      {open && (
-        <div
-          className="md:hidden fixed inset-0 z-[100] flex items-end justify-center bg-black/70 backdrop-blur-sm"
-          onClick={() => setOpen(false)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <div
-            className="w-full max-h-[80vh] rounded-t-[10px] border-t border-x border-hairline bg-surface flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-            style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
-          >
-            {/* Drag handle + title */}
-            <div className="flex flex-col items-center pt-2 pb-1 shrink-0">
-              <div className="w-10 h-1 rounded-full bg-white/15 mb-2" />
-              <div className="st-label px-4 pb-1.5">
-                {t("language.sheet_heading")}
-              </div>
-            </div>
-            {/* Scrollable list with overscroll containment so pull-to-refresh doesn't fire */}
-            <div className="overflow-y-auto overscroll-contain flex-1 pb-2" style={{ WebkitOverflowScrolling: "touch" }}>
-              {LOCALES.map((l) => localeButton(l, () => pick(l.code)))}
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+      </summary>
+      <nav aria-label={t("language.sheet_heading")}
+        className="absolute right-0 top-full z-50 mt-1.5 max-h-[min(70dvh,26rem)] w-48 overflow-y-auto overscroll-contain rounded-[10px] border border-hairline bg-surface py-1">
+        {LOCALES.map(({ code, country, label }) => (
+          <a key={code} href={homePath(code)} hrefLang={code} lang={code}
+            aria-current={code === locale ? "true" : undefined}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              remember(code);
+              if (ref.current) ref.current.open = false;
+              if (window.location.hash && LOCALES.some((l) => homePath(l.code) === window.location.pathname)) {
+                event.currentTarget.hash = window.location.hash;
+              }
+            }}
+            className={`flex min-h-11 items-center gap-2.5 px-3 text-sm hover:bg-surface-variant ${code === locale ? "text-accent" : "text-muted hover:text-foreground"}`}>
+            <Flag country={country} className="inline-flex [&>svg]:w-5 [&>svg]:h-3.5 shrink-0" />
+            <span className="flex-1">{label}</span>
+            {code === locale && <span aria-hidden="true">✓</span>}
+          </a>
+        ))}
+      </nav>
+    </details>
   );
 }

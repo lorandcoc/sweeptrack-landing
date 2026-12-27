@@ -1,6 +1,6 @@
 {
   "hero.title": "Een GPS-app voor metaaldetectie, gemaakt door een detectorist",
-  "hero.subtitle": "Je route wordt tijdens het lopen op de kaart getekend, dus stroken die je hebt overgeslagen zie je meteen. Elke vondst wordt vastgelegd op de plek waar je hem hebt opgegraven. Schakel over naar een oude topografische kaart en je ziet waar tientallen jaren geleden huizen stonden en wegen liepen.",
+  "hero.subtitle": "Zie op de kaart waar je de vorige keer hebt gelopen. Zoek op een oude topografische kaart naar een verdwenen pad en loop terug naar de plek van je eerste munt.",
   "hero.cta_secondary": "Bekijk wat het doet",
   "outcomes.heading": "Wat er in de app zit",
   "outcomes.coverage_title": "Route & dekking",
@@ -457,5 +457,20 @@
   "bento.badge_free_track": "Gratis · 10 sessies per maand",
   "pricing.compare_heading": "Vergelijk alle functies",
   "pricing.cta_free": "Gratis downloaden",
-  "pricing.cta_pro": "Kies Pro"
+  "pricing.cta_pro": "Kies Pro",
+  "seo.title": "GPS-app voor metaaldetectie op Android | SweepTrack Pro",
+  "seo.description": "Leg je routes met de metaaldetector vast. Bekijk eerdere zoekrondes in kleur, keer terug naar een vindplaats en sorteer je vondsten thuis. Gratis te downloaden.",
+  "footer.updates": "Wat is er nieuw?",
+  "footer.iphone": "Wachtlijst voor iPhone",
+  "visits.title": "Terug op dezelfde akker?",
+  "visits.map": "Het groene gps-spoor van vandaag tussen blauwe en oranje stippellijnen van eerdere bezoeken",
+  "visits.summary": "Overzicht van drie bezoeken aan dezelfde akker op één kaart",
+  "visits.continue-session": "Sessie voortzetten",
+  "visits.continue-session.body": "Open je laatste bezoek. Je eerdere routes verschijnen als gekleurde stippellijnen tijdens het opnemen en in het overzicht. De route van vandaag is een doorgetrokken groene lijn.",
+  "visits.return-here": "Hierheen terugkeren",
+  "visits.return-here.body": "Kies een vondst met een markering op de kaart. Volg de pijl en kijk naar de afstand. Zoek de laatste meters af met je schijf.",
+  "visits.field-history": "Eerdere bezoeken",
+  "visits.field-history.body": "Kies het terrein bij je toestemmingen en tik op ‘Bezoeken hier’. Kies een datum om de route, vondsten en foto’s van die dag te zien.",
+  "visits.unsorted-review": "Ongesorteerd bekijken",
+  "visits.unsorted-review.body": "Open een afgeronde sessie en kies een categorie per vondst. Sla voorwerpen die je nog moet schoonmaken even over."
 }

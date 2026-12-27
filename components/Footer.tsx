@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 import BackToTop from "./BackToTop";
 
 function scrollToHash(e: React.MouseEvent<HTMLAnchorElement>) {
   const href = e.currentTarget.getAttribute("href") || "";
-  const id = href.replace(/^[/#]+/, "");
+  const id = href.split("#")[1];
   if (!id) return;
   const target = document.getElementById(id);
   if (!target) return;
@@ -38,7 +39,7 @@ const socials = [
 ];
 
 export default function Footer() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
     <>
     <footer className="border-t border-hairline pt-14 pb-24 sm:pb-8 overflow-hidden">
@@ -80,15 +81,17 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-semibold mb-4 text-foreground">{t("footer.product")}</h4>
             <div className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-muted md:grid-cols-1">
-              <a href="/features" className="hover:text-foreground transition-colors">{t("footer.features")}</a>
-              <a href="/coverage" className="hover:text-foreground transition-colors">{t("footer.coverage")}</a>
-              <a href="/overlays" className="hover:text-foreground transition-colors">{t("footer.overlays")}</a>
-              <a href="/finds-intelligence" className="hover:text-foreground transition-colors">{t("footer.finds")}</a>
-              <a href="/permissions" className="hover:text-foreground transition-colors">{t("footer.permissions")}</a>
-              <a href="/radar" className="hover:text-foreground transition-colors">{t("footer.radar")}</a>
-              <a href="/pricing" className="hover:text-foreground transition-colors">{t("footer.pricing")}</a>
-              <a href="/blog" className="hover:text-foreground transition-colors">{t("footer.guides")}</a>
-              <a href="/#community" onClick={scrollToHash} className="hover:text-foreground transition-colors">{t("footer.community")}</a>
+              <Link prefetch={false} href="/features" className="hover:text-foreground transition-colors">{t("footer.features")}</Link>
+              <Link prefetch={false} href="/coverage" className="hover:text-foreground transition-colors">{t("footer.coverage")}</Link>
+              <Link prefetch={false} href="/overlays" className="hover:text-foreground transition-colors">{t("footer.overlays")}</Link>
+              <Link prefetch={false} href="/finds-intelligence" className="hover:text-foreground transition-colors">{t("footer.finds")}</Link>
+              <Link prefetch={false} href="/permissions" className="hover:text-foreground transition-colors">{t("footer.permissions")}</Link>
+              <Link prefetch={false} href="/radar" className="hover:text-foreground transition-colors">{t("footer.radar")}</Link>
+              <Link prefetch={false} href="/pricing" className="hover:text-foreground transition-colors">{t("footer.pricing")}</Link>
+              <Link prefetch={false} href="/whats-new" className="hover:text-foreground transition-colors">{t("footer.updates")}</Link>
+              <Link prefetch={false} href="/iphone" className="hover:text-foreground transition-colors">{t("footer.iphone")}</Link>
+              <Link prefetch={false} href="/blog" className="hover:text-foreground transition-colors">{t("footer.guides")}</Link>
+              <a href={locale === "en" ? "/#community" : "/" + locale + "#community"} onClick={scrollToHash} className="hover:text-foreground transition-colors">{t("footer.community")}</a>
             </div>
           </div>
         </div>
@@ -99,9 +102,9 @@ export default function Footer() {
         <div className="border-t border-hairline pt-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted">&copy; {new Date().getFullYear()} SweepTrack Pro</p>
           <div className="flex flex-wrap justify-center sm:justify-end gap-x-5 gap-y-2.5 text-xs text-muted">
-            <a href="/trust" className="whitespace-nowrap hover:text-foreground transition-colors">{t("footer.trust")}</a>
-            <a href="/privacy" className="whitespace-nowrap hover:text-foreground transition-colors">{t("footer.privacy")}</a>
-            <a href="/terms" className="whitespace-nowrap hover:text-foreground transition-colors">{t("footer.terms")}</a>
+            <Link prefetch={false} href="/trust" className="whitespace-nowrap hover:text-foreground transition-colors">{t("footer.trust")}</Link>
+            <Link prefetch={false} href="/privacy" className="whitespace-nowrap hover:text-foreground transition-colors">{t("footer.privacy")}</Link>
+            <Link prefetch={false} href="/terms" className="whitespace-nowrap hover:text-foreground transition-colors">{t("footer.terms")}</Link>
             <a href="https://lorand.cc/" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap hover:text-foreground transition-colors">by Loriba</a>
           </div>
         </div>

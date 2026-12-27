@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The English and translated static documents use separate root layouts.
+  experimental: { globalNotFound: true },
   env: {
     // Vercel injects VERCEL_GIT_COMMIT_SHA at build time; fall back to "local" off-Vercel.
     NEXT_PUBLIC_BUILD_SHA: (process.env.VERCEL_GIT_COMMIT_SHA || "local").slice(0, 7),

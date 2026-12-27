@@ -1,6 +1,6 @@
 {
   "hero.title": "Aplikacja GPS do poszukiwań z wykrywaczem metali, zrobiona przez detektorystę",
-  "hero.subtitle": "Twoja trasa rysuje się na mapie, gdy idziesz, więc pominięte pasy od razu widać. Każde znalezisko zostaje zaznaczone tam, gdzie je wykopałeś. Przełącz się na starą mapę topograficzną, a zobaczysz, gdzie kilkadziesiąt lat temu stały domy i biegły drogi.",
+  "hero.subtitle": "Na mapie zobaczysz, którędy prowadziła poprzednia trasa. Odszukaj dawną drogę na starej mapie topograficznej i wróć do miejsca znalezienia pierwszej monety.",
   "hero.cta_secondary": "Zobacz, co potrafi",
   "outcomes.heading": "Co jest w aplikacji",
   "outcomes.coverage_title": "Trasa & Pokrycie",
@@ -457,5 +457,20 @@
   "bento.badge_free_track": "Za darmo · 10 sesji miesięcznie",
   "pricing.compare_heading": "Porównaj wszystkie funkcje",
   "pricing.cta_free": "Pobierz za darmo",
-  "pricing.cta_pro": "Wybierz Pro"
+  "pricing.cta_pro": "Wybierz Pro",
+  "seo.title": "Aplikacja GPS do poszukiwań z wykrywaczem metali | SweepTrack Pro",
+  "seo.description": "Zapisuj w telefonie trasy poszukiwań z wykrywaczem metali. Sprawdź, gdzie już byłeś, wróć do miejsca znaleziska i uporządkuj znaleziska w domu.",
+  "footer.updates": "Nowości",
+  "footer.iphone": "Lista oczekujących na wersję na iPhone’a",
+  "visits.title": "Wracasz na to samo pole?",
+  "visits.map": "Dzisiejsza zielona trasa GPS między niebieską i pomarańczową linią przerywaną z poprzednich wizyt",
+  "visits.summary": "Podsumowanie trzech wizyt na tym samym polu na jednej mapie",
+  "visits.continue-session": "Kontynuuj sesję",
+  "visits.continue-session.body": "Otwórz ostatnią wizytę. Podczas nagrywania i w podsumowaniu zobaczysz wcześniejsze trasy jako przerywane linie w różnych kolorach. Dzisiejsza trasa to ciągła zielona linia.",
+  "visits.return-here": "Wróć tutaj",
+  "visits.return-here.body": "Wybierz znalezisko oznaczone na mapie. Kieruj się strzałką i wskazaniem odległości, a ostatnie metry sprawdź cewką.",
+  "visits.field-history": "Historia pola",
+  "visits.field-history.body": "Wybierz teren na liście pozwoleń i dotknij „Wizyty tutaj”. Wybierz datę, aby zobaczyć trasę, znaleziska i zdjęcia z tego dnia.",
+  "visits.unsorted-review": "Przejrzyj niesklasyfikowane",
+  "visits.unsorted-review.body": "Otwórz zakończoną sesję i przypisz znaleziska do kategorii. Pomiń te, które wymagają czyszczenia, i wróć do nich później."
 }

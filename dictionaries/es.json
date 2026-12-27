@@ -1,6 +1,6 @@
 {
   "hero.title": "Una app GPS para la detección de metales, hecha por un detectorista",
-  "hero.subtitle": "Tu recorrido se dibuja en el mapa mientras caminas, así que las franjas que te saltaste se ven enseguida. Cada hallazgo queda marcado donde lo desenterraste. Cambia a un mapa topográfico antiguo y verás dónde había casas y caminos hace décadas.",
+  "hero.subtitle": "Consulta tu recorrido anterior en el mapa mientras caminas. Busca un camino desaparecido en un mapa topográfico antiguo y vuelve al punto donde encontraste tu primera moneda.",
   "hero.cta_secondary": "Mira lo que hace",
   "outcomes.heading": "Qué hay en la app",
   "outcomes.coverage_title": "Trayectoria & Cobertura",
@@ -457,5 +457,20 @@
   "bento.badge_free_track": "Gratis · 10 sesiones al mes",
   "pricing.compare_heading": "Compara todas las funciones",
   "pricing.cta_free": "Descargar gratis",
-  "pricing.cta_pro": "Consigue Pro"
+  "pricing.cta_pro": "Consigue Pro",
+  "seo.title": "App de detección de metales para Android | SweepTrack Pro",
+  "seo.description": "Graba tus rutas con el detector por GPS. Mira por dónde pasaste, vuelve a un hallazgo y clasifica lo que encontraste al llegar a casa. Descarga gratuita.",
+  "footer.updates": "Novedades",
+  "footer.iphone": "Lista de espera para iPhone",
+  "visits.title": "¿Vuelves al mismo campo?",
+  "visits.map": "Recorrido GPS de hoy en verde entre dos rutas anteriores de trazos azules y naranjas",
+  "visits.summary": "Resumen de tres visitas al mismo campo en un solo mapa",
+  "visits.continue-session": "Continuar sesión",
+  "visits.continue-session.body": "Abre tu última visita. Verás los recorridos anteriores en líneas discontinuas de distintos colores durante la grabación y en el resumen. El de hoy es una línea verde continua.",
+  "visits.return-here": "Volver aquí",
+  "visits.return-here.body": "Elige un hallazgo marcado en el mapa. Sigue la flecha y la distancia hasta acercarte al punto. Revisa la zona con el detector.",
+  "visits.field-history": "Historial del campo",
+  "visits.field-history.body": "Elige el terreno en tus permisos y toca «Visitas aquí». Selecciona una fecha para ver la ruta, los hallazgos y las fotos de ese día.",
+  "visits.unsorted-review": "Revisar sin clasificar",
+  "visits.unsorted-review.body": "Abre una sesión terminada y asigna una categoría a cada hallazgo. Deja para después los que aún tengas que limpiar."
 }

@@ -1,6 +1,6 @@
 /**
  * Server-side dictionary resolver. Used by the locale-aware route segments
- * (app/page.tsx for English at `/`, app/[locale]/page.tsx for the other 13)
+ * (app/(site)/page.tsx for English at `/`, app/[locale]/page.tsx for the other 13)
  * so the initial HTML ships already translated — no FOUT, no English flash.
  *
  * All 14 dictionaries are imported statically so the server has them on hand

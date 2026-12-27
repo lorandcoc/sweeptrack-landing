@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import homeScreenshot from "@/public/screenshots/tracking.webp";
+import homeScreenshot from "@/public/demos/continue-session.webp";
+import { LanguageHint } from "./LanguageToggle";
 import GooglePlayButton from "./GooglePlayButton";
 import { useI18n } from "@/lib/i18n";
 
@@ -14,7 +15,7 @@ function scrollToHash(e: React.MouseEvent<HTMLAnchorElement>) {
   const target = document.getElementById(id);
   if (!target) return;
   e.preventDefault();
-  target.scrollIntoView({ behavior: "smooth", block: "start" });
+  target.scrollIntoView({ behavior: "auto", block: "start" });
 }
 
 export default function Hero() {
@@ -33,21 +34,21 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
             <GooglePlayButton />
             <a
-              href="#outcomes"
+              href="#visits"
               onClick={scrollToHash}
               className="text-foreground underline decoration-outline underline-offset-[5px] hover:decoration-foreground transition-colors"
             >
               {t("hero.cta_secondary")}
             </a>
           </div>
-          <p className="mt-5 text-sm text-muted">{t("hero.platform_note")}</p>
+          <p className="mt-5 text-sm text-muted">{t("hero.platform_note")}<LanguageHint /></p>
         </div>
 
         <div className="flex justify-center md:justify-end">
           <div className="relative phone-frame w-[220px] sm:w-[250px] md:w-full">
             <Image
               src={homeScreenshot}
-              alt={t("screenshots.alt_livemap")}
+              alt={t("visits.map")}
               className="block w-full h-auto"
               placeholder="blur"
               sizes="(max-width: 640px) 220px, (max-width: 768px) 250px, 310px"
