@@ -17,7 +17,7 @@
     "openFindLogAndChoose": "Nyisd meg a *Találati napló* menüt, és válaszd ki az érmét. Ellenőrizd a fotót és a jelölőt, majd koppints a *Vissza ide* gombra. Kövesd a nyilat, és figyeld a csökkenő távolságot.",
     "whenYouReachTheGps": "Amikor a GPS pontossági körén belülre érsz, pásztázd át a jelölő környékét. Csak a területre emlékszel? [Keresd ki a látogatást dátum szerint].",
     "toPickUpWhereYou": "Ha onnan folytatnád, ahol megálltál, nyisd meg a munkamenetet, és válaszd ezt a lehetőséget: „Vissza az utolsó ponthoz”.",
-    "aFinishedSessionInThe": "Egy rögzített útvonal párhuzamos útvonalakkal egy mezőn keresztül. Minden tárgy meg van jelölve, ahol megtalálták.",
+    "aFinishedSessionInThe": "GPS-nyomvonal egy rét szélén hat megjelölt lelettel a SweepTrack Pro alkalmazásban",
     "compareSeparateGpsTracks": "Külön rögzített GPS nyomvonalak összehasonlítása",
     "continueSessionLinksVisitsAs": "Amikor folytatja a munkamenetet, a látogatások automatikusan összekapcsolódnak. A Pro segítségével külön-külön rögzített munkameneteket is összehasonlíthat.",
     "tracks": "Útvonalak",

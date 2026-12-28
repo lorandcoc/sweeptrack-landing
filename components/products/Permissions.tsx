@@ -1,3 +1,4 @@
+import guard from "@/public/screenshots/perimeter-guard.webp";
 import GooglePlayButton from "@/components/GooglePlayButton";
 import InfoCard from "@/components/InfoCard";
 import { FeatureShot, ItemGrid, PageClosing, PageHero, PageSection, TextLink } from "@/components/PageSection";
@@ -37,7 +38,9 @@ export default function Permissions({ copy, dict, link }: ProductProps<"permissi
           title={dict["spotlight.perim_title"]}
           desc={dict["spotlight.perim_desc"]}
           bullets={["b1", "b2", "b3", "b4"].map((b) => dict[`spotlight.perim_${b}`])}
-          src="/screenshots/perimeter-guard.webp"
+          src={guard.src}
+          width={guard.width}
+          height={guard.height}
           alt={copy.perimeterGuardDuringASession}
           tier="Pro"
           reverse

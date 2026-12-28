@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Metal detecting GPS app for Android. Tracking, maps, Waypoints, Radar live group positioning, forecast, permission management, and 45+ field tools.",
     start_url: "/",
     display: "standalone",
-    background_color: "#090E0B",
-    theme_color: "#00FF6A",
+    background_color: "#f6f7f8",
+    theme_color: "#f6f7f8",
     icons: [
       // SVG kept as a high-resolution any-purpose fallback for browsers that
       // honor it (Chrome on Android, recent Firefox). Real PWA installs lean

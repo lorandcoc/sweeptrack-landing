@@ -1,20 +1,29 @@
 "use client";
 
-import Image from "next/image";
+import type { StaticImageData } from "next/image";
+import tracking from "@/public/screenshots/tracking.webp";
+import radar from "@/public/screenshots/radar.webp";
+import historicalMap from "@/public/screenshots/historical-map.webp";
+import measure from "@/public/screenshots/measure.webp";
+import permissionVault from "@/public/screenshots/permission-vault.webp";
+import waypoints from "@/public/screenshots/waypoints.webp";
+import nightVision from "@/public/screenshots/night-vision.webp";
+import stats from "@/public/screenshots/stats.webp";
+import ScreenZoom from "./ScreenZoom";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 
-/* Native Android captures from the November 15 and 25, 2026 screenshot sets. */
+/* Native Android captures from the demo emulator. */
 const SHOTS = [
-  { src: "/screenshots/tracking.webp", altKey: "screenshots.alt_livemap", labelKey: "screenshots.shot_livemap", capKey: "screenshots.cap_livemap" },
-  { src: "/screenshots/radar.webp", altKey: "screenshots.alt_livegroup", labelKey: "screenshots.shot_livegroup", capKey: "screenshots.cap_livegroup" },
-  { src: "/screenshots/historical-map.webp", altKey: "mapcompare.alt_historical", labelKey: "screenshots.shot_oldmap", capKey: "screenshots.cap_oldmap" },
-  { src: "/screenshots/measure.webp", altKey: "screenshots.alt_measure", labelKey: "screenshots.shot_measure", capKey: "screenshots.cap_measure" },
-  { src: "/screenshots/permission-vault.webp", altKey: "screenshots.alt_permission", labelKey: "screenshots.shot_permission", capKey: "screenshots.cap_permission" },
-  { src: "/screenshots/waypoints.webp", altKey: "screenshots.alt_waypoints", labelKey: "screenshots.shot_waypoints", capKey: "screenshots.cap_waypoints" },
-  { src: "/screenshots/night-vision.webp", altKey: "screenshots.alt_nightvision", labelKey: "screenshots.shot_nightvision", capKey: "screenshots.cap_nightvision" },
-  { src: "/screenshots/stats.webp", altKey: "screenshots.alt_stats", labelKey: "screenshots.shot_stats", capKey: "screenshots.cap_stats" },
+  { image: tracking, altKey: "screenshots.alt_livemap", labelKey: "screenshots.shot_livemap", capKey: "screenshots.cap_livemap" },
+  { image: radar, altKey: "screenshots.alt_livegroup", labelKey: "screenshots.shot_livegroup", capKey: "screenshots.cap_livegroup" },
+  { image: historicalMap, altKey: "mapcompare.alt_historical", labelKey: "screenshots.shot_oldmap", capKey: "screenshots.cap_oldmap" },
+  { image: measure, altKey: "screenshots.alt_measure", labelKey: "screenshots.shot_measure", capKey: "screenshots.cap_measure" },
+  { image: permissionVault, altKey: "screenshots.alt_permission", labelKey: "screenshots.shot_permission", capKey: "screenshots.cap_permission" },
+  { image: waypoints, altKey: "screenshots.alt_waypoints", labelKey: "screenshots.shot_waypoints", capKey: "screenshots.cap_waypoints" },
+  { image: nightVision, altKey: "screenshots.alt_nightvision", labelKey: "screenshots.shot_nightvision", capKey: "screenshots.cap_nightvision" },
+  { image: stats, altKey: "screenshots.alt_stats", labelKey: "screenshots.shot_stats", capKey: "screenshots.cap_stats" },
 ] as const satisfies ReadonlyArray<{
-  src: string;
+  image: StaticImageData;
   altKey: TranslationKey;
   labelKey: TranslationKey;
   capKey: TranslationKey;
@@ -32,15 +41,14 @@ export default function Screenshots() {
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-12 md:gap-x-10">
           {SHOTS.map((shot) => (
-            <figure key={shot.src}>
+            <figure key={shot.image.src}>
               <div className="phone-frame phone-frame--small max-w-[240px]">
-                <Image
-                  src={shot.src}
+                <ScreenZoom
+                  src={shot.image.src}
                   alt={t(shot.altKey)}
-                  width={1080}
-                  height={2340}
+                  width={shot.image.width}
+                  height={shot.image.height}
                   sizes="(max-width: 768px) 45vw, 240px"
-                  className="block w-full h-auto"
                 />
               </div>
               <figcaption className="mt-4 max-w-[260px]">

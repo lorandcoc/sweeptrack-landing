@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
-import Badge from "./Badge";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { localHref } from "@/lib/productPaths";
 import Reveal from "./Reveal";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 
@@ -152,25 +154,25 @@ export function MapCompareStage({ className = "aspect-[4/5] md:aspect-square" }:
 
 /* Homepage section: copy on the left, the comparison stage on the right. */
 export default function MapCompareSlider() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
     <section id="old-maps" className="st-rule py-20 md:py-28">
-      <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 md:gap-16 items-center">
+      <div className="field-width grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 md:gap-16 items-center">
         <Reveal>
-          <div className="flex flex-wrap gap-2">
-            <Badge tone="premium">{t("pricing.pro_label")}</Badge>
-            <Badge tone="neutral">{t("mapcompare.label_old")}</Badge>
-          </div>
-          <h2 className="accent-rule mt-5 font-display text-[2.1rem] leading-[1.08] sm:text-5xl sm:leading-[1.05] [text-wrap:balance]">
+          <p className="field-kicker">{t("mapcompare.label_old")}</p>
+          <h2 className="mt-5 font-display text-[2.1rem] leading-[1.08] sm:text-5xl sm:leading-[1.05] [text-wrap:balance]">
             {t("mapcompare.heading")}
           </h2>
           <p className="mt-5 text-muted text-lg leading-relaxed [text-wrap:pretty]">
             {t("mapcompare.description")}
           </p>
-          <p className="mt-5 text-sm text-muted/80 leading-relaxed">{t("mapcompare.closing")}</p>
+          <p className="mt-5 text-[15px] text-muted leading-relaxed">{t("mapcompare.closing")}</p>
+          <Link href={localHref(locale, "/overlays")} className="mt-7 inline-flex items-center gap-2 font-semibold text-accent hover:underline underline-offset-4">
+            {t("outcomes.overlays_title")} <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </Reveal>
         <Reveal delay={150}>
-          <MapCompareStage />
+          <MapCompareStage className="aspect-square md:aspect-[6/5]" />
         </Reveal>
       </div>
     </section>

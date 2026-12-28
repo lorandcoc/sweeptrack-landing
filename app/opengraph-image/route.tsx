@@ -1,98 +1,31 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
-const size = { width: 1200, height: 630 };
+export const dynamic = "force-static";
 
-export function GET() {
+export async function GET() {
+  const photo = await readFile(join(process.cwd(), "app/opengraph-image/field.jpg"));
   return new ImageResponse(
-    (
-      <div
-        style={{
-          background: "#090E0B",
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "flex-start",
-          padding: "80px",
-          fontFamily: "system-ui, sans-serif",
-        }}
-      >
-        {/* Accent line */}
-        <div
-          style={{
-            width: "60px",
-            height: "3px",
-            background: "#00FF6A",
-            marginBottom: "32px",
-            borderRadius: "2px",
-          }}
-        />
-        {/* Title */}
-        <div
-          style={{
-            fontSize: "64px",
-            fontWeight: 700,
-            color: "#EAEEEC",
-            lineHeight: 1.1,
-            letterSpacing: "-0.02em",
-            marginBottom: "16px",
-          }}
-        >
-          SweepTrack Pro
+    <div style={{
+      width: "100%", height: "100%", display: "flex", color: "#1b2126",
+      backgroundImage: `url(data:image/jpeg;base64,${photo.toString("base64")})`,
+      backgroundSize: "cover", backgroundPosition: "right center",
+    }}>
+      <div style={{
+        width: "100%", display: "flex", flexDirection: "column", padding: "72px",
+        backgroundImage: "linear-gradient(90deg, #f6f7f8 2%, rgba(246,247,248,0.93) 32%, rgba(246,247,248,0) 68%)",
+      }}>
+        <div style={{ fontSize: 36, fontWeight: 700, color: "#00722f" }}>SweepTrack Pro</div>
+        <div style={{ marginTop: 80, fontSize: 84, fontWeight: 700, lineHeight: 1.04, letterSpacing: "-0.04em" }}>
+          Know where
         </div>
-        {/* Subtitle */}
-        <div
-          style={{
-            fontSize: "32px",
-            fontWeight: 400,
-            color: "#00FF6A",
-            lineHeight: 1.3,
-            marginBottom: "40px",
-          }}
-        >
-          Metal Detecting GPS App for Android
+        <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.04, letterSpacing: "-0.04em" }}>
+          you’ve swept.
         </div>
-        {/* Features */}
-        <div
-          style={{
-            display: "flex",
-            gap: "16px",
-            flexWrap: "wrap",
-          }}
-        >
-          {["GPS Tracking", "Old Maps", "Radar", "Permission Vault", "Finds Intelligence"].map(
-            (f) => (
-              <div
-                key={f}
-                style={{
-                  fontSize: "18px",
-                  color: "#9FADA5",
-                  padding: "8px 16px",
-                  border: "1px solid #2A362F",
-                  borderRadius: "8px",
-                }}
-              >
-                {f}
-              </div>
-            )
-          )}
-        </div>
-        {/* Brand */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: "40px",
-            right: "80px",
-            fontSize: "16px",
-            color: "#9FADA5",
-          }}
-        >
-          sweeptrack.pro &middot; by Loriba
-        </div>
+        <div style={{ marginTop: 34, fontSize: 29 }}>Metal detecting app for Android</div>
       </div>
-    ),
-    { ...size }
+    </div>,
+    { width: 1200, height: 630 },
   );
 }

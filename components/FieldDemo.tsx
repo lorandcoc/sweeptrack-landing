@@ -1,10 +1,21 @@
 "use client";
 
 import Image from "next/image";
+import continued from "@/public/demos/continue-session.webp";
+import returning from "@/public/demos/return-here.webp";
+import historyShot from "@/public/demos/field-history.webp";
+import review from "@/public/demos/unsorted-review.webp";
 import { useRef, type MouseEvent } from "react";
 import { Play, X } from "lucide-react";
 import { useI18n, LOCALES } from "@/lib/i18n";
 import { fieldFeatures, type FieldFeature } from "@/lib/fieldFeatures";
+
+const posters = {
+  "continue-session": continued,
+  "return-here": returning,
+  "field-history": historyShot,
+  "unsorted-review": review,
+};
 
 // The link also works without JavaScript. Attach the MP4 only on a deliberate
 // tap, and detach it on close so audio and network activity stop immediately.
@@ -68,7 +79,7 @@ export default function FieldDemo({ id, priority = false }: { id: FieldFeature; 
       <a href={path + ".mp4"} onClick={watch} aria-haspopup="dialog" aria-controls={"watch-" + id}
         className="group w-[230px] sm:w-[260px] md:w-full max-w-[278px] rounded-[20px] focus-visible:outline-offset-4">
         <div className="phone-frame">
-          <Image src={path + ".webp"} alt={alt} width={760} height={1520}
+          <Image src={posters[id]} alt={alt}
             className="block h-auto w-full" sizes="(max-width: 640px) 230px, 278px" priority={priority} />
         </div>
         <span className="press mt-3 flex px-2 py-1 text-center min-h-11 items-center justify-center gap-2 rounded-lg border border-outline text-sm font-semibold group-hover:border-accent">

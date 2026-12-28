@@ -30,20 +30,20 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cod
 <title>Trip invitation · SweepTrack Radar</title>
 <style nonce="${nonce}">
   * { box-sizing: border-box }
-  body { margin: 0; background: #090e0b; color: #f3fbf5; font: 1rem/1.5 system-ui,sans-serif }
+  body { margin: 0; background: #f6f7f8; color: #1b2126; font: 1rem/1.5 system-ui,sans-serif }
   main { display: grid; align-content: center; gap: 1rem; max-width: 27rem; min-height: 100dvh;
     margin: auto; padding: 1.5rem; text-align: center }
   h1, p { margin: 0 }
   h1 { font-size: 1.8rem; letter-spacing: -.03em }
-  p, small { color: #bfd0c5 }
-  .brand { color: #62ee97; font-weight: 650 }
+  p, small { color: #525d66 }
+  .brand { color: #00722f; font-weight: 650 }
   strong { font: 700 clamp(1.3rem, 7vw, 2rem) monospace; letter-spacing: .12em;
     padding: .8rem 0; user-select: all; overflow-wrap: anywhere }
-  a { border-radius: 1rem; padding: .9rem; color: inherit; background: #23322a;
+  a { border-radius: 1rem; padding: .9rem; color: inherit; background: #ebedf0;
     text-decoration: none; font-weight: 650 }
-  #store { background: transparent; color: #b7cfbf; text-decoration: underline }
-  a:focus-visible { outline: 3px solid white; outline-offset: 3px }
-  #open { background: #00ff6a; color: #08160d }
+  #store { background: transparent; color: #525d66; text-decoration: underline }
+  a:focus-visible { outline: 3px solid #00722f; outline-offset: 3px }
+  #open { background: #00722f; color: #ffffff }
 </style></head>
 <body><main>
 <div class="brand">SweepTrack Radar</div>

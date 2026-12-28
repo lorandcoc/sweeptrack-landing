@@ -25,18 +25,20 @@ export default function GooglePlayButton({
 }) {
   const { t } = useI18n();
   const href = useSitePlayUrl();
-  const padClass = size === "large" ? "px-7 py-4 text-lg" : "px-6 py-3.5 text-base";
+  const padClass = size === "large" ? "px-7 py-4 text-lg" : "px-5 py-3.5 text-[15px]";
 
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`press inline-flex items-center justify-center gap-2.5 ${padClass} rounded-lg bg-accent text-on-accent font-semibold hover:bg-accent-dim ${className}`}
+      className={`press inline-flex items-center justify-center gap-2.5 ${padClass} rounded-md bg-foreground text-white font-semibold hover:bg-black ${className}`}
     >
-      {/* Play "triangle" glyph — monochrome to sit on the accent fill. */}
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M5 3.5v17a1 1 0 0 0 1.5.87l14.5-8.5a1 1 0 0 0 0-1.74L6.5 2.63A1 1 0 0 0 5 3.5Z" />
+      <svg width="22" height="24" viewBox="0 0 24 26" aria-hidden="true">
+        <path d="M1 1 13 13 1 25Q.3 24.7.3 23.6V2.4Q.3 1.4 1 1" fill="#42b6f5" />
+        <path d="M1 1Q1.8.25 3.2 1L18 9.5 13 13Z" fill="#42c379" />
+        <path d="m1 25 12-12 5 3.5L3.2 25q-1.4.75-2.2 0" fill="#ff5151" />
+        <path d="m13 13 4.1-4 5 2.8q1.9 1.2 0 2.4l-5 2.8Z" fill="#ffca42" />
       </svg>
       {t("cta.google_play")}
     </a>

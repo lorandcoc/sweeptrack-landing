@@ -183,11 +183,11 @@ export default function LegalPage({ page, initialText }: { page: keyof typeof pa
     return (
       <main className="flex-1 flex justify-center px-4 py-12">
         <div className="max-w-2xl w-full animate-pulse space-y-4">
-          <div className="h-4 bg-white/5 rounded w-24" />
-          <div className="h-8 bg-white/5 rounded w-64" />
-          <div className="h-4 bg-white/5 rounded w-full" />
-          <div className="h-4 bg-white/5 rounded w-5/6" />
-          <div className="h-4 bg-white/5 rounded w-4/6" />
+          <div className="h-4 bg-surface-variant rounded w-24" />
+          <div className="h-8 bg-surface-variant rounded w-64" />
+          <div className="h-4 bg-surface-variant rounded w-full" />
+          <div className="h-4 bg-surface-variant rounded w-5/6" />
+          <div className="h-4 bg-surface-variant rounded w-4/6" />
         </div>
       </main>
     );

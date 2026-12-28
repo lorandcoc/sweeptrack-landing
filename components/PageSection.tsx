@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
+import ScreenZoom from "./ScreenZoom";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import Reveal from "./Reveal";
@@ -183,7 +183,7 @@ export function FeatureShot({
       </div>
       <div className={`flex justify-center ${reverse ? "md:order-1 md:justify-start" : "md:justify-end"}`}>
         <div className="phone-frame w-[230px] sm:w-[260px] md:w-full max-w-[300px]">
-          <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 768px) 260px, 300px" className="block w-full h-auto" />
+          <ScreenZoom src={src} alt={alt} width={width} height={height} sizes="(max-width: 768px) 260px, 300px" />
         </div>
       </div>
     </div>

@@ -10,6 +10,7 @@ import { useI18n, LOCALES, type LocaleCode } from "@/lib/i18n";
 // dodges the audit concern about a future package fork shipping malicious
 // strings. Individual subpath imports also let the bundler tree-shake the
 // 200+ unused flags.
+import { Globe2 } from "lucide-react";
 import GB from "country-flag-icons/react/3x2/GB";
 import RO from "country-flag-icons/react/3x2/RO";
 import DE from "country-flag-icons/react/3x2/DE";
@@ -107,8 +108,8 @@ export default function LanguageToggle() {
   return (
     <details ref={ref} className="group relative">
       <summary aria-label={t("language.aria_label") + " · " + current.label}
-        className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-lg border border-hairline px-2.5 text-xs font-medium text-muted hover:text-foreground [&::-webkit-details-marker]:hidden">
-        <Flag country={current.country} className="inline-flex [&>svg]:w-4 [&>svg]:h-3 shrink-0" />
+        className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 px-1 text-[13px] font-semibold text-foreground hover:text-accent [&::-webkit-details-marker]:hidden">
+        <Globe2 size={17} strokeWidth={1.7} aria-hidden="true" />
         <span className="uppercase">{current.code}</span>
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           strokeWidth="2.5" className="group-open:rotate-180" aria-hidden="true">

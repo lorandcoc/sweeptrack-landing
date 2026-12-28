@@ -2,10 +2,9 @@ import { fieldIds } from "@/lib/fieldFeatures";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import MapCompareSlider from "@/components/MapCompareSlider";
-import FeatureBento from "@/components/FeatureBento";
+import FieldTools from "@/components/FeatureBento";
 import Reveal from "@/components/Reveal";
 import HowItWorks from "@/components/HowItWorks";
-import FounderNote from "@/components/FounderNote";
 import TrustStrip from "@/components/TrustStrip";
 import PricingTable from "@/components/PricingTable";
 import FAQ from "@/components/FAQ";
@@ -110,7 +109,7 @@ const entities = [
     downloadUrl: "https://play.google.com/store/apps/details?id=com.sweeptrack.native",
     image: "https://sweeptrack.pro/icon-512.png",
     screenshot: [
-      "https://sweeptrack.pro/demos/continue-session.webp",
+      "https://sweeptrack.pro/screenshots/session-map.webp",
       "https://sweeptrack.pro/screenshots/tracking.webp",
       "https://sweeptrack.pro/screenshots/offline-maps.webp",
       "https://sweeptrack.pro/screenshots/historical-map.webp",
@@ -158,22 +157,19 @@ export default function LandingPage({ locale = "en" }: { locale?: LocaleCode }) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <Header />
-      <main>
+      <main className="home">
         <Hero />
-        <MapCompareSlider />
+        <FieldTools locale={locale} />
         <HowItWorks locale={locale} />
-        <FeatureBento />
+        <MapCompareSlider />
         <Reveal>
-          <PricingTable />
+          <PricingTable compact />
         </Reveal>
         <Reveal>
           <TrustStrip />
         </Reveal>
         <Reveal>
-          <FounderNote />
-        </Reveal>
-        <Reveal>
-          <FAQ />
+          <FAQ locale={locale} />
         </Reveal>
         <Reveal>
           <GuidesTeaser locale={locale} />

@@ -1,3 +1,5 @@
+import continued from "@/public/demos/continue-session.webp";
+import summary from "@/public/demos/visit-summary.webp";
 import Image from "next/image";
 import BlogPostFrame from "@/components/BlogPostFrame";
 import type { ProductProps } from "@/lib/products/copy";
@@ -22,10 +24,10 @@ export default function GpsGuide({ copy, link }: ProductProps<"gps">) {
         <p>{copy.inThisExampleFromWest}</p>
         <figure>
           <div className="mx-auto grid max-w-[34rem] grid-cols-2 gap-3 sm:gap-6">
-            <Image src="/demos/continue-session.webp" alt={copy.greenGpsPassesFillingThe}
-              width={760} height={1520} sizes="(max-width: 600px) 43vw, 260px" className="phone-frame w-full h-auto" />
-            <Image src="/demos/visit-summary.webp" alt={copy.theDecember20SummaryWith}
-              width={760} height={1520} sizes="(max-width: 600px) 43vw, 260px" className="phone-frame w-full h-auto" />
+            <Image src={continued} alt={copy.greenGpsPassesFillingThe}
+              sizes="(max-width: 600px) 43vw, 260px" className="phone-frame w-full h-auto" />
+            <Image src={summary} alt={copy.theDecember20SummaryWith}
+              sizes="(max-width: 600px) 43vw, 260px" className="phone-frame w-full h-auto" />
           </div>
           <figcaption>{copy.simulatedVisitsToWestField}</figcaption>
         </figure>

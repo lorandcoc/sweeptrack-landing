@@ -57,8 +57,8 @@ export default function BandRedirect({
         alignItems: "center",
         justifyContent: "center",
         gap: 18,
-        background: "#090E0B",
-        color: "#E8E8F0",
+        background: "var(--background)",
+        color: "var(--foreground)",
         fontFamily:
           "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif",
         padding: 24,
@@ -74,15 +74,15 @@ export default function BandRedirect({
         style={{ borderRadius: 12 }}
       />
       <div style={{ fontSize: 18, fontWeight: 700, letterSpacing: "-0.02em" }}>
-        SweepTrack <span style={{ color: "#00FF6A" }}>Pro</span>
+        SweepTrack <span style={{ color: "var(--accent)" }}>Pro</span>
       </div>
-      <div style={{ fontSize: 14, color: "#B0B0CC" }}>Opening Google Play…</div>
+      <div style={{ fontSize: 14, color: "var(--muted)" }}>Opening Google Play…</div>
       <a
         href={target}
         style={{
           marginTop: 6,
           fontSize: 14,
-          color: "#00FF6A",
+          color: "var(--accent)",
           textDecoration: "none",
           fontWeight: 500,
         }}

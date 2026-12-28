@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { localHref } from "@/lib/productPaths";
+import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { useSitePlayUrl } from "./GooglePlayButton";
 import Badge from "./Badge";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
@@ -186,19 +188,19 @@ function LimitRows({ side }: { side: "free" | "pro" }) {
   );
 }
 
-function PlanCards() {
+function PlanCards({ compact }: { compact: boolean }) {
   const { t } = useI18n();
   const playUrl = useSitePlayUrl();
   const btn = "press inline-flex min-h-12 w-full items-center justify-center rounded-lg px-6 py-3 font-semibold";
 
   return (
-    <div className="grid max-w-4xl gap-5 md:grid-cols-2 md:items-stretch">
+    <div className="grid gap-5 md:grid-cols-2 md:items-stretch">
       <div className="panel flex flex-col p-6 sm:p-7">
         <h3 className="st-label">{t("pricing.free_label")}</h3>
-        <div className="readout mt-5 text-5xl font-semibold">{t("pricing.free_price")}</div>
+        <div className="font-display mt-4 text-5xl">{t("pricing.free_price")}</div>
         <p className="mt-2 text-sm text-muted">{t("pricing.free_sublabel")}</p>
         <LimitRows side="free" />
-        <PlanList items={FREE_ITEMS} color="var(--accent)" />
+        <PlanList items={compact ? FREE_ITEMS.slice(0, 1) : FREE_ITEMS} color="var(--accent)" />
         <div className="mt-auto pt-8">
           <a href={playUrl} target="_blank" rel="noopener noreferrer" className={`${btn} border border-outline text-foreground hover:border-foreground`}>
             {t("pricing.cta_free")}
@@ -211,12 +213,12 @@ function PlanCards() {
           <h3 className="st-label st-label--gold">{t("pricing.pro_label")}</h3>
           <Badge tone="premium">{t("pricing.pro_frequency")}</Badge>
         </div>
-        <div className="readout mt-5 text-5xl font-semibold">{t("pricing.pro_price")}</div>
+        <div className="font-display mt-4 text-5xl">{t("pricing.pro_price")}</div>
         <p className="mt-2 text-sm text-muted">{t("pricing.pro_sublabel")}</p>
         <LimitRows side="pro" />
-        <PlanList items={PRO_ITEMS} color="var(--gold)" />
+        <PlanList items={compact ? [{ label: "pricing.plan_maps" }, { label: "pricing.plan_findrecord" }] : PRO_ITEMS} color="var(--gold)" />
         <div className="mt-auto pt-8">
-          <a href={playUrl} target="_blank" rel="noopener noreferrer" className={`${btn} bg-[var(--gold)] text-[#1a1405] hover:brightness-105`}>
+          <a href={playUrl} target="_blank" rel="noopener noreferrer" className={`${btn} bg-accent text-on-accent hover:bg-accent-dim`}>
             {t("pricing.cta_pro")}
           </a>
         </div>
@@ -225,8 +227,8 @@ function PlanCards() {
   );
 }
 
-export default function PricingTable({ heading = true }: { heading?: boolean }) {
-  const { t } = useI18n();
+export default function PricingTable({ heading = true, compact = false }: { heading?: boolean; compact?: boolean }) {
+  const { t, locale } = useI18n();
   const [expanded, setExpanded] = useState(false);
 
   const grid = "grid grid-cols-[minmax(0,1fr)_84px_84px] sm:grid-cols-[minmax(0,1fr)_130px_130px] items-baseline gap-x-2";
@@ -243,41 +245,47 @@ export default function PricingTable({ heading = true }: { heading?: boolean }) 
 
   return (
     <section id="pricing" className={heading ? "st-rule py-20 md:py-28" : "pb-20 md:pb-28"}>
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-5xl mx-auto px-6">
         {heading && <h2 className="accent-rule font-display st-h2 mb-10 md:mb-14">{t("pricing.heading")}</h2>}
 
-        <PlanCards />
+        <PlanCards compact={compact} />
 
-        <div className="max-w-4xl mt-16 md:mt-20">
-          <h3 className="font-display text-2xl md:text-3xl mb-6">{t("pricing.compare_heading")}</h3>
-          <div className="panel overflow-hidden">
-            <div className={`${grid} px-4 sm:px-5 py-2.5 bg-surface-variant text-sm font-semibold`}>
-              <div className="text-muted">{t("pricing.col_feature")}</div>
-              <div className="text-center text-muted">{t("pricing.col_free")}</div>
-              <div className="text-center text-[var(--gold-ink)]">{t("pricing.col_pro")}</div>
-            </div>
+        {compact ? (
+          <Link href={localHref(locale, "/pricing")} className="mt-8 inline-flex items-center gap-2 font-semibold text-accent underline-offset-4 hover:underline">
+            {t("pricing.compare_heading")} <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        ) : (
+          <div className="mt-16 md:mt-20">
+            <h3 className="font-display text-2xl md:text-3xl mb-6">{t("pricing.compare_heading")}</h3>
+            <div className="panel overflow-hidden">
+              <div className={`${grid} px-4 sm:px-5 py-2.5 bg-surface-variant text-sm font-semibold`}>
+                <div className="text-muted">{t("pricing.col_feature")}</div>
+                <div className="text-center text-muted">{t("pricing.col_free")}</div>
+                <div className="text-center text-[var(--gold-ink)]">{t("pricing.col_pro")}</div>
+              </div>
 
-            {expanded
-              ? groups.map((g) => (
-                  <div key={g.labelKey}>
-                    <div className="border-t border-hairline px-4 sm:px-5 pt-6 pb-2.5">
-                      <span className="st-label">{t(g.labelKey)}</span>
+              {expanded
+                ? groups.map((g) => (
+                    <div key={g.labelKey}>
+                      <div className="border-t border-hairline px-4 sm:px-5 pt-6 pb-2.5">
+                        <span className="st-label">{t(g.labelKey)}</span>
+                      </div>
+                      {g.rows.map((f) => renderRow(f))}
                     </div>
-                    {g.rows.map((f) => renderRow(f))}
-                  </div>
-                ))
-              : highlightRows.map((f) => renderRow(f))}
+                  ))
+                : highlightRows.map((f) => renderRow(f))}
 
-            <button
-              onClick={() => setExpanded((e) => !e)}
-              className="press w-full flex items-center justify-center gap-2 px-4 py-3.5 text-sm font-semibold text-foreground hover:bg-surface-variant border-t border-hairline"
-              aria-expanded={expanded}
-            >
-              {expanded ? t("pricing.show_less") : t("pricing.show_all").replace("{count}", String(totalCount))}
-              <ChevronDown size={16} className={`transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
-            </button>
+              <button
+                onClick={() => setExpanded((e) => !e)}
+                className="press w-full flex items-center justify-center gap-2 px-4 py-3.5 text-sm font-semibold text-foreground hover:bg-surface-variant border-t border-hairline"
+                aria-expanded={expanded}
+              >
+                {expanded ? t("pricing.show_less") : t("pricing.show_all").replace("{count}", String(totalCount))}
+                <ChevronDown size={16} className={`transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

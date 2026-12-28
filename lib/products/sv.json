@@ -17,7 +17,7 @@
     "openFindLogAndChoose": "Öppna *Fyndlogg* och välj myntet. Kontrollera fotot och markeringen på kartan. Tryck på *Återvänd hit*, följ pilen och se hur avståndet minskar.",
     "whenYouReachTheGps": "När du är inom GPS-positionens felmarginal sveper du med spolen runt markeringen. Minns du bara vilken åker det var? [Sök efter besöket på datum].",
     "toPickUpWhereYou": "Öppna sessionen och välj ”Tillbaka till sista punkten” för att fortsätta där du slutade gå.",
-    "aFinishedSessionInThe": "En registrerad rutt med parallella banor över ett fält. Varje föremål är märkt där det hittades.",
+    "aFinishedSessionInThe": "GPS-spår längs kanten av en äng med sex fynd markerade i SweepTrack Pro",
     "compareSeparateGpsTracks": "Jämför GPS-spår som spelats in separat",
     "continueSessionLinksVisitsAs": "När du fortsätter en session länkas besöken automatiskt. Med Pro kan du även jämföra sessioner som spelats in separat.",
     "tracks": "Spår",

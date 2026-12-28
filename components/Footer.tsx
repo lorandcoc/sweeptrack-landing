@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { localHref } from "@/lib/productPaths";
 import { useI18n } from "@/lib/i18n";
+import FounderNote from "./FounderNote";
 import BackToTop from "./BackToTop";
 
 function scrollToHash(e: React.MouseEvent<HTMLAnchorElement>) {
@@ -45,9 +46,9 @@ export default function Footer() {
     <>
     <footer className="border-t border-hairline pt-14 pb-24 sm:pb-8 overflow-hidden">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="grid md:grid-cols-3 gap-6 md:gap-10 mb-12">
+        <div className="grid md:grid-cols-2 gap-10 mb-12">
           {/* Brand + Description */}
-          <div className="md:col-span-2">
+          <div id="community">
             <div className="flex items-center mb-4">
               <Image
                 src="/logo.svg"
@@ -70,18 +71,19 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="w-9 h-9 rounded-lg border border-hairline flex items-center justify-center text-muted hover:text-foreground hover:border-white/25 transition-colors"
+                  className="w-9 h-9 rounded-lg border border-hairline flex items-center justify-center text-muted hover:text-foreground hover:border-outline transition-colors"
                 >
                   {s.icon}
                 </a>
               ))}
             </div>
+            <FounderNote />
           </div>
 
           {/* Links */}
           <div>
             <h4 className="text-sm font-semibold mb-4 text-foreground">{t("footer.product")}</h4>
-            <div className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-muted md:grid-cols-1">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-muted">
               <Link prefetch={false} href={localHref(locale, "/features")} className="hover:text-foreground transition-colors">{t("footer.features")}</Link>
               <Link prefetch={false} href={localHref(locale, "/coverage")} className="hover:text-foreground transition-colors">{t("footer.coverage")}</Link>
               <Link prefetch={false} href={localHref(locale, "/overlays")} className="hover:text-foreground transition-colors">{t("footer.overlays")}</Link>

@@ -17,7 +17,7 @@
     "openFindLogAndChoose": "Åbn *Fund-log*, og vælg mønten. Tjek billedet og markeringen på kortet. Tryk på *Vend tilbage hertil*, følg pilen, og se afstanden blive mindre.",
     "whenYouReachTheGps": "Når du er inden for GPS’ens fejlmargin, så før spolen hen over området omkring markeringen. Husker du kun marken? [Find besøget efter dato].",
     "toPickUpWhereYou": "Åbn sessionen, og vælg “Tilbage til sidste punkt” for at fortsætte der, hvor du stoppede.",
-    "aFinishedSessionInThe": "En registreret rute med parallelle stier på tværs af en mark. Hvert objekt er markeret, hvor det blev fundet.",
+    "aFinishedSessionInThe": "GPS-spor langs en eng med seks fund markeret i SweepTrack Pro",
     "compareSeparateGpsTracks": "Sammenlign GPS-spor, der er registreret separat",
     "continueSessionLinksVisitsAs": "Når du fortsætter en session, sammenkædes besøgene automatisk. Med Pro kan du også sammenligne sessioner, der blev optaget separat.",
     "tracks": "Spor",

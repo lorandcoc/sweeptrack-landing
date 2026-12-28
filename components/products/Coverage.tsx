@@ -1,3 +1,4 @@
+import meadow from "@/public/screenshots/session-map.webp";
 import GooglePlayButton from "@/components/GooglePlayButton";
 import InfoCard from "@/components/InfoCard";
 import { FeatureShot, ItemGrid, PageClosing, PageHero, PageSection, TextLink } from "@/components/PageSection";
@@ -42,7 +43,9 @@ export default function Coverage({ copy, dict, link }: ProductProps<"coverage">)
           title={dict["spotlight.engine_title"]}
           desc={dict["spotlight.engine_desc"]}
           bullets={["b1", "b2", "b3", "b4"].map((b) => dict[`spotlight.engine_${b}`])}
-          src="/screenshots/session-map.webp"
+          src={meadow.src}
+          width={meadow.width}
+          height={meadow.height}
           alt={copy.aFinishedSessionInThe}
         />
       </PageSection>

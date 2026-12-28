@@ -1,3 +1,4 @@
+import summary from "@/public/demos/visit-summary.webp";
 import Image from "next/image";
 import GooglePlayButton from "@/components/GooglePlayButton";
 import MapCompareSlider from "@/components/MapCompareSlider";
@@ -54,9 +55,9 @@ export default function Overlays({ copy, dict, link }: ProductProps<"overlays">)
             copy.useReturnHereOnA,
             copy.checkTheSummaryForThe,
           ]}
-          src="/demos/visit-summary.webp"
-          width={760}
-          height={1520}
+          src={summary.src}
+          width={summary.width}
+          height={summary.height}
           alt={copy.threeVisitsAtWestField}
         />
         <div className="mt-7 flex flex-wrap gap-x-7 gap-y-3">
