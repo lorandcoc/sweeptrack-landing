@@ -358,7 +358,7 @@
   "faq.q15": "Kan jag se hela min detekteringsgrupp på en live-karta?",
   "faq.a15": "Ja, det är Radar, inbyggt i SweepTrack Pro. Tryck på Radar-knappen på kartan: en person startar en grupp och delar en kod på 8 tecken eller en QR-kod, och alla som går med syns på samma live-karta med namn, avstånd och bäring, uppdaterat ungefär var 30:e sekund. Gruppen kan dela nålar (Gräv här, Fynd, Mötesplats, Fara), sätta en bas där bilarna står, skicka snabbmeddelanden som ”Jag är på väg” eller ”Har hittat något!”, följa en riktningspil till vem som helst och skicka ett SOS som larmar alla med din position. En dagsljusindikator säger när du ska gå för att nå basen före mörkret. Att gå med är gratis; att starta en grupp kräver Pro. Bara personer med din kod kan se gruppen, och den upphör efter 12 timmar om inte värden förlänger den.",
   "faq.q16": "Vad är SweepTrack Radar?",
-  "faq.a16": "SweepTrack Radar är en separat gratisapp för dem i din grupp som inte använder SweepTrack Pro, så att de kan gå med på samma live-karta med din kod. Den finns inte på Google Play än. Tills den gör det behöver alla i gruppen SweepTrack Pro, där det är gratis att gå med i en grupp. När den kommer ut får ägare av SweepTrack Pro dess premiumfunktioner utan extra kostnad.",
+  "faq.a16": "SweepTrack Radar är en fristående Android-app för grupputflykter. En person skapar gruppen och resten går med gratis via Radar eller SweepTrack Pro. Tryck på en deltagare för att se avståndet eller markera en mötesplats för alla.",
   "featuretag.languages": "14 språk",
   "featuretag.heatmap": "Värmekarta över täckning",
   "featuretag.measure": "Mät",
@@ -503,5 +503,9 @@
   "product.alt.continue-session": "Din aktuella GPS-rutt är grön. Blå och orange streckade linjer visar dina två tidigare besök.",
   "product.alt.return-here": "Foto på silvermyntet på tio cent från 1853, fyndplatsen på kartan och knappen för att återvända dit.",
   "product.alt.field-history": "Västra fältet i september, oktober och november, grupperade efter datum.",
-  "product.alt.unsorted-review": "Det andra av tre fynd med foto av en klädesknapp, fyndplatsen, sex kategorier och möjlighet att hoppa över."
+  "product.alt.unsorted-review": "Det andra av tre fynd med foto av en klädesknapp, fyndplatsen, sex kategorier och möjlighet att hoppa över.",
+  "radar.launch": "SweepTrack Radar finns nu på Google Play",
+  "radar.standalone": "Dina vänner kan gå med i gruppen gratis med SweepTrack Radar, en fristående app för Android. Alla ser samma livekarta som i SweepTrack Pro.",
+  "radar.download": "Hämta Radar på Google Play",
+  "radar.explore": "Utforska Radar"
 }

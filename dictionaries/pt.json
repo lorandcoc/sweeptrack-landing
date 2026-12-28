@@ -358,7 +358,7 @@
   "faq.q15": "Posso ver todo o meu grupo de deteção num mapa ao vivo?",
   "faq.a15": "Sim, é o Radar, integrado no SweepTrack Pro. Toque no botão Radar no mapa: uma pessoa cria um grupo e partilha um código de 8 caracteres ou um código QR, e todos os que se juntam aparecem no mesmo mapa ao vivo com o nome, a distância e o rumo, atualizados mais ou menos a cada 30 segundos. O grupo pode partilhar pinos (Escavar, Achado, Ponto de encontro, Perigo), marcar uma base onde estão os carros, enviar mensagens rápidas como Estou a caminho ou Encontrei algo!, seguir uma seta de orientação até qualquer pessoa e lançar um SOS que alerta todos com a sua localização. Um indicador de luz do dia diz-lhe quando sair para chegar à base antes de escurecer. Juntar-se é grátis; criar um grupo precisa do Pro. Só quem tem o seu código pode ver o grupo, que expira ao fim de 12 horas, a menos que quem o criou o prolongue.",
   "faq.q16": "O que é o SweepTrack Radar?",
-  "faq.a16": "O SweepTrack Radar é uma app gratuita à parte para as pessoas do seu grupo que não usam o SweepTrack Pro, para que se possam juntar ao mesmo mapa ao vivo com o seu código. Ainda não está no Google Play. Até lá, todos no grupo precisam do SweepTrack Pro, onde juntar-se a um grupo é grátis. Quando sair, quem tem o SweepTrack Pro recebe as funcionalidades premium sem custo adicional.",
+  "faq.a16": "O SweepTrack Radar é uma app independente para Android para saídas em grupo. Uma pessoa cria o grupo e as outras participam gratuitamente pelo Radar ou pelo SweepTrack Pro. Toca num membro para ver a que distância está ou marca um ponto de encontro para todos.",
   "featuretag.languages": "14 idiomas",
   "featuretag.heatmap": "Mapa de calor de cobertura",
   "featuretag.measure": "Medir",
@@ -503,5 +503,9 @@
   "product.alt.continue-session": "Seu caminho GPS atual é verde. Linhas pontilhadas azuis e laranja mostram suas duas visitas anteriores.",
   "product.alt.return-here": "Fotografia da moeda de prata de dez cêntimos de dólar de 1853, localização no mapa e botão para voltar ao local.",
   "product.alt.field-history": "Campo Oeste em setembro, outubro e novembro, agrupados por data.",
-  "product.alt.unsorted-review": "Segundo de três achados, com fotografia de um botão de roupa, localização no mapa, seis categorias e a opção de passar à frente."
+  "product.alt.unsorted-review": "Segundo de três achados, com fotografia de um botão de roupa, localização no mapa, seis categorias e a opção de passar à frente.",
+  "radar.launch": "O SweepTrack Radar já está no Google Play",
+  "radar.standalone": "Os teus amigos podem agora juntar-se ao grupo gratuitamente com o SweepTrack Radar, a app independente para Android. Todos veem o mesmo mapa em tempo real que no SweepTrack Pro.",
+  "radar.download": "Obtém o Radar no Google Play",
+  "radar.explore": "Explora o Radar"
 }

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { RADAR_SITE_URL } from "@/lib/playStore";
 import { localHref } from "@/lib/productPaths";
 import { useI18n } from "@/lib/i18n";
 import FounderNote from "./FounderNote";
@@ -90,6 +91,7 @@ export default function Footer() {
               <Link prefetch={false} href={localHref(locale, "/finds-intelligence")} className="hover:text-foreground transition-colors">{t("footer.finds")}</Link>
               <Link prefetch={false} href={localHref(locale, "/permissions")} className="hover:text-foreground transition-colors">{t("footer.permissions")}</Link>
               <Link prefetch={false} href={localHref(locale, "/radar")} className="hover:text-foreground transition-colors">{t("footer.radar")}</Link>
+              <a href={RADAR_SITE_URL} className="hover:text-foreground transition-colors">SweepTrack Radar ↗</a>
               <Link prefetch={false} href={localHref(locale, "/pricing")} className="hover:text-foreground transition-colors">{t("footer.pricing")}</Link>
               <Link prefetch={false} href={localHref(locale, "/whats-new")} className="hover:text-foreground transition-colors">{t("footer.updates")}</Link>
               <Link prefetch={false} href={localHref(locale, "/iphone")} className="hover:text-foreground transition-colors">{t("footer.iphone")}</Link>

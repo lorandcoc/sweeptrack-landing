@@ -358,7 +358,7 @@
   "faq.q15": "Kann ich meine ganze Sondelgruppe auf einer Live-Karte sehen?",
   "faq.a15": "Ja, das ist Radar, fest in SweepTrack Pro eingebaut. Tippe auf der Karte auf die Radar-Schaltfläche: Eine Person startet eine Gruppe und teilt einen 8-stelligen Code oder einen QR-Code, und alle, die beitreten, erscheinen auf derselben Live-Karte mit Name, Entfernung und Peilung, aktualisiert etwa alle 30 Sekunden. Die Gruppe kann Pins teilen (Hier graben, Fund, Treffpunkt, Gefahr), eine Basis dort setzen, wo die Autos stehen, Schnellnachrichten wie „Bin unterwegs“ oder „Habe etwas gefunden!“ senden, einem Peilpfeil zu jedem Mitglied folgen und einen SOS-Ruf auslösen, der alle mit deinem Standort alarmiert. Eine Tageslicht-Anzeige sagt dir, wann du aufbrechen musst, um die Basis vor Einbruch der Dunkelheit zu erreichen. Der Beitritt ist kostenlos, zum Starten einer Gruppe brauchst du Pro. Nur Leute mit deinem Code sehen die Gruppe, und sie läuft nach 12 Stunden ab, es sei denn, der Host verlängert sie.",
   "faq.q16": "Was ist SweepTrack Radar?",
-  "faq.a16": "SweepTrack Radar ist eine separate, kostenlose App für die Leute in deiner Gruppe, die SweepTrack Pro nicht nutzen, damit sie mit deinem Code derselben Live-Karte beitreten können. Sie ist noch nicht auf Google Play. Bis dahin braucht jeder in der Gruppe SweepTrack Pro, wo der Beitritt zu einer Gruppe kostenlos ist. Sobald sie erscheint, bekommen Besitzer von SweepTrack Pro ihre Premium-Funktionen ohne Aufpreis.",
+  "faq.a16": "SweepTrack Radar ist eine eigenständige Android-App für Gruppenausflüge. Eine Person startet die Gruppe, alle anderen treten über Radar oder SweepTrack Pro kostenlos bei. Tippe auf ein Mitglied, um die Entfernung zu sehen, oder markiere einen Treffpunkt für alle.",
   "featuretag.languages": "14 Sprachen",
   "featuretag.heatmap": "Wärmekarte der Abdeckung",
   "featuretag.measure": "Messen",
@@ -503,5 +503,9 @@
   "product.alt.continue-session": "Ihr aktueller GPS-Pfad ist grün. Blaue und orange gestrichelte Linien zeigen Ihre beiden früheren Besuche an.",
   "product.alt.return-here": "Foto des silbernen Zehn-Cent-Stücks von 1853 mit Fundort auf der Karte und Schaltfläche für den Rückweg.",
   "product.alt.field-history": "West Field im September, Oktober und November, nach Datum gruppiert.",
-  "product.alt.unsorted-review": "Zweiter von drei Funden mit Foto eines Knopfs, Fundort, sechs Kategorien und der Option zum Überspringen."
+  "product.alt.unsorted-review": "Zweiter von drei Funden mit Foto eines Knopfs, Fundort, sechs Kategorien und der Option zum Überspringen.",
+  "radar.launch": "SweepTrack Radar gibt es jetzt bei Google Play",
+  "radar.standalone": "Deine Freunde können deiner Gruppe mit der eigenständigen Android-App SweepTrack Radar kostenlos beitreten. Ihr seht dieselbe Live-Karte wie in SweepTrack Pro.",
+  "radar.download": "Radar bei Google Play",
+  "radar.explore": "Radar entdecken"
 }

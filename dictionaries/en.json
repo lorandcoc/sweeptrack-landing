@@ -358,7 +358,7 @@
   "faq.q15": "Can I see my whole detecting group on a live map?",
   "faq.a15": "Yes, that's Radar, built into SweepTrack Pro. Tap the Radar button on the map: one person starts a group and shares an 8-character code or a QR code, and everyone who joins appears on the same live map with their name, distance and bearing, updating about every 30 seconds. The group can share pins (Dig, Find, Rally point, Hazard), set a base where the cars are, send quick messages such as On my way or Found something!, follow a guide arrow to anyone, and raise an SOS that alerts everyone with your location. A daylight chip tells you when to leave to reach base before dark. Joining is free; starting a group needs Pro. Only people with your code can see the group, and it expires after 12 hours unless the host extends it.",
   "faq.q16": "What is SweepTrack Radar?",
-  "faq.a16": "SweepTrack Radar is a separate free app for the people in your group who don't use SweepTrack Pro, so they can join the same live map with your code. It isn't on Google Play yet. Until it is, everyone in the group needs SweepTrack Pro, where joining a group is free. When it's out, SweepTrack Pro owners get its premium features at no extra cost.",
+  "faq.a16": "SweepTrack Radar is a separate Android app for group trips. One person hosts and everyone else can join free from Radar or SweepTrack Pro. Tap a teammate to see how far away they are, or drop a shared pin to show everyone where to meet.",
   "featuretag.languages": "14 languages",
   "featuretag.heatmap": "Coverage heatmap",
   "featuretag.measure": "Measure",
@@ -503,5 +503,9 @@
   "product.alt.continue-session": "The current GPS path in green between blue and orange dashed lines from two earlier visits",
   "product.alt.return-here": "The photo and map pin of an 1853 Seated Liberty dime with the Return here button below",
   "product.alt.field-history": "Visits here showing the September, October and November sessions at West Field",
-  "product.alt.unsorted-review": "The second of three finds with a photo of a button, its map pin, six categories and Skip"
+  "product.alt.unsorted-review": "The second of three finds with a photo of a button, its map pin, six categories and Skip",
+  "radar.launch": "SweepTrack Radar is live on Google Play",
+  "radar.standalone": "Friends can now join your group for free with the standalone SweepTrack Radar app for Android. It shares the same live map as SweepTrack Pro.",
+  "radar.download": "Get Radar on Google Play",
+  "radar.explore": "Explore Radar"
 }

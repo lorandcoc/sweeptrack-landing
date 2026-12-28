@@ -1,6 +1,7 @@
 import { fieldIds } from "@/lib/fieldFeatures";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import RadarPromo from "@/components/RadarPromo";
 import MapCompareSlider from "@/components/MapCompareSlider";
 import FieldTools from "@/components/FeatureBento";
 import Reveal from "@/components/Reveal";
@@ -162,6 +163,7 @@ export default function LandingPage({ locale = "en" }: { locale?: LocaleCode }) 
         <FieldTools locale={locale} />
         <HowItWorks locale={locale} />
         <MapCompareSlider />
+        <RadarPromo dict={dict} />
         <Reveal>
           <PricingTable compact />
         </Reveal>

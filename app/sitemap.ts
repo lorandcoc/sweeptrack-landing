@@ -13,7 +13,7 @@ function variants(suffix: string, priority: number, changeFrequency: "weekly" | 
   const languages = alternateLanguages(suffix);
   return LOCALES.map((locale) => ({
     url: localeUrl(locale, suffix),
-    lastModified: SITE_LAST_MODIFIED,
+    lastModified: !suffix || suffix === "/radar" || suffix === "/clubs" ? "2026-12-28" : SITE_LAST_MODIFIED,
     changeFrequency,
     priority: !suffix && locale === "en" ? 1 : priority,
     alternates: { languages },

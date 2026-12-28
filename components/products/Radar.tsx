@@ -1,8 +1,9 @@
-import ComingSoonButton from "@/components/ComingSoonButton";
+import RadarPromo from "@/components/RadarPromo";
+import { RADAR_SITE_URL } from "@/lib/playStore";
 import GooglePlayButton from "@/components/GooglePlayButton";
 import Image from "next/image";
 import InfoCard, { StepCard } from "@/components/InfoCard";
-import { FeatureShot, ItemGrid, PageClosing, PageHero, PageSection, PlanCompare } from "@/components/PageSection";
+import { FeatureShot, ItemGrid, PageHero, PageSection, PlanCompare, TextLink } from "@/components/PageSection";
 import Badge from "@/components/Badge";
 import type { ProductProps } from "@/lib/products/copy";
 import Inline from "./Inline";
@@ -11,10 +12,9 @@ export default function Radar({ copy, dict, link }: ProductProps<"radar">) {
   return (
     <>
       <PageHero
-        badges={<><Badge tone="free">{copy.freeToJoin}</Badge><Badge tone="premium">{copy.proToStartAGroup}</Badge></>}
+        badges={<><Badge tone="free">{copy.freeToJoin}</Badge><Badge tone="neutral">Android</Badge></>}
         title={copy.heading}
-        actions={<GooglePlayButton />}
-        note={copy.partOfSweeptrackProOn}
+        actions={<><GooglePlayButton app="radar" /><GooglePlayButton app="pro" /></>}
         aside={
           <div className="flex justify-center md:justify-end">
             <div className="phone-frame w-[220px] sm:w-[250px] md:w-full">
@@ -32,7 +32,10 @@ export default function Radar({ copy, dict, link }: ProductProps<"radar">) {
         }
       >
         <p>{copy.radarIsTheLiveGroup}</p>
-        <p className="text-base">{copy.sweeptrackRadarAFreeStandalone}</p>
+        <p className="text-base">
+          {dict["radar.standalone"]}{" "}
+          <TextLink href={RADAR_SITE_URL}>{dict["radar.explore"]}</TextLink>
+        </p>
       </PageHero>
 
       <PageSection>
@@ -103,15 +106,7 @@ export default function Radar({ copy, dict, link }: ProductProps<"radar">) {
         <p className="mt-10 text-muted"><Inline text={copy.readThePrivacyPolicyAnd} hrefs={[link("/privacy"), link("/privacy-radar"), link("/clubs")]} /></p>
       </PageSection>
 
-      <PageClosing
-        title={copy.radarIsInTheApp}
-        actions={
-          <>
-            <GooglePlayButton size="large" />
-            <ComingSoonButton />
-          </>
-        }
-      >{copy.installSweeptrackProTapThe}</PageClosing>
+      <RadarPromo dict={dict} intro={copy.standaloneTrips} />
     </>
   );
 }

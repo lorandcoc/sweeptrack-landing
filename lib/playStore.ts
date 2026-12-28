@@ -69,7 +69,10 @@ export function sanitizeBandCode(raw: string | undefined | null): string {
 
 /* ────────────────────────── SweepTrack Radar ────────────────────────── */
 
-/** Google Play listing for the free companion app, SweepTrack Radar. */
+// Use the public production alias until radar.sweeptrack.pro resolves.
+export const RADAR_SITE_URL = "https://sweeptrack-radar.vercel.app";
+
+/** Google Play listing for the standalone Android app. */
 export const RADAR_PLAY_URL =
   "https://play.google.com/store/apps/details?id=com.sweeptrack.radar";
 

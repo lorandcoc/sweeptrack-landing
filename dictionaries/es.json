@@ -358,7 +358,7 @@
   "faq.q15": "¿Puedo ver a todo mi grupo de detección en un mapa en vivo?",
   "faq.a15": "Sí, eso es Radar, integrado en SweepTrack Pro. Toca el botón Radar en el mapa: una persona crea un grupo y comparte un código de 8 caracteres o un código QR, y todos los que se unen aparecen en el mismo mapa en vivo con su nombre, distancia y rumbo, que se actualizan cada 30 segundos aproximadamente. El grupo puede compartir pines (Excavar, Hallazgo, Punto de encuentro, Peligro), fijar una base donde están los coches, seguir una flecha guía hasta cualquiera, lanzar un SOS que avisa a todos con tu ubicación y enviar mensajes rápidos como Voy en camino o ¡He encontrado algo! Un indicador de luz diurna te dice cuándo salir para llegar a la base antes de que oscurezca. Unirse es gratis; crear un grupo requiere Pro. Solo quien tiene tu código puede ver el grupo, y caduca a las 12 horas salvo que quien lo creó lo prolongue.",
   "faq.q16": "¿Qué es SweepTrack Radar?",
-  "faq.a16": "SweepTrack Radar es una app gratuita aparte para las personas de tu grupo que no usan SweepTrack Pro, para que puedan unirse al mismo mapa en vivo con tu código. Aún no está en Google Play. Hasta entonces, todos en el grupo necesitan SweepTrack Pro, donde unirse a un grupo es gratis. Cuando salga, quienes tengan SweepTrack Pro obtendrán sus funciones premium sin coste adicional.",
+  "faq.a16": "SweepTrack Radar es una aplicación independiente para Android diseñada para salidas en grupo. Una persona crea el grupo y las demás se unen gratis desde Radar o SweepTrack Pro. Toca a un compañero para ver a qué distancia está o marca un punto de encuentro para todos.",
   "featuretag.languages": "14 idiomas",
   "featuretag.heatmap": "Mapa de calor de cobertura",
   "featuretag.measure": "Medir",
@@ -503,5 +503,9 @@
   "product.alt.continue-session": "Su ruta GPS actual es verde. Las líneas discontinuas azules y naranjas muestran sus dos visitas anteriores.",
   "product.alt.return-here": "Foto de la moneda de plata de diez centavos de 1853, ubicación en el mapa y botón para volver al lugar.",
   "product.alt.field-history": "West Field en septiembre, octubre y noviembre, agrupados por fecha.",
-  "product.alt.unsorted-review": "Segundo de tres hallazgos con la foto de un botón de ropa, su ubicación, seis categorías y la opción de omitirlo."
+  "product.alt.unsorted-review": "Segundo de tres hallazgos con la foto de un botón de ropa, su ubicación, seis categorías y la opción de omitirlo.",
+  "radar.launch": "SweepTrack Radar ya está en Google Play",
+  "radar.standalone": "Tus amigos ya pueden unirse gratis a tu grupo con SweepTrack Radar, la aplicación independiente para Android. Verán el mismo mapa en directo que en SweepTrack Pro.",
+  "radar.download": "Descarga Radar en Google Play",
+  "radar.explore": "Descubre Radar"
 }

@@ -35,7 +35,7 @@ export const POSTS: readonly PostMeta[] = [
   { slug: "how-to-use-old-maps-for-metal-detecting", title: "Old Maps for Metal Detecting: Where to Find Them Free", publishedDate: "2026-02-28", updatedDate: "2026-11-25", category: "guides" },
   { slug: "metal-detecting-permission-letter-template", title: "Metal Detecting Permission Letter: Free Printable Template (PDF)", publishedDate: "2026-03-18", updatedDate: "2026-09-29", category: "guides" },
   { slug: "how-to-track-metal-detecting-sessions-gps", title: "How to Track Your Metal Detecting Sessions with GPS", publishedDate: "2026-02-25", updatedDate: "2026-12-27", category: "guides" },
-  { slug: "detecting-as-a-group-with-radar", title: "Detecting as a Group: Live Positions with Radar", publishedDate: "2026-06-24", updatedDate: "2026-11-25", category: "guides" },
+  { slug: "detecting-as-a-group-with-radar", title: "Detecting as a Group: Live Positions with Radar", publishedDate: "2026-06-24", updatedDate: "2026-12-28", category: "guides" },
 
   // Beginners
   { slug: "metal-detecting-for-beginners", title: "Metal Detecting for Beginners: What You Need to Know", publishedDate: "2026-03-06", category: "beginners" },

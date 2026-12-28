@@ -358,7 +358,7 @@
   "faq.q15": "Tüm tespit grubumu canlı bir haritada görebilir miyim?",
   "faq.a15": "Evet, bu SweepTrack Pro'ya yerleşik Radar'dır. Haritadaki Radar düğmesine dokunun: bir kişi grup başlatır ve 8 karakterlik bir kod veya QR kodu paylaşır; katılan herkes aynı canlı haritada adı, mesafesi ve yönüyle görünür, konumlar yaklaşık 30 saniyede bir güncellenir. Grup pin paylaşabilir (Kazı, Buluntu, Buluşma noktası, Tehlike), arabaların olduğu yere bir üs koyabilir, Yoldayım veya Bir şey buldum! gibi hızlı mesajlar gönderebilir, herhangi birine giden yön okunu izleyebilir ve herkesi konumunuzla uyaran bir SOS gönderebilir. Gün ışığı göstergesi, üsse karanlıktan önce varmak için ne zaman yola çıkmanız gerektiğini söyler. Katılmak ücretsizdir; grup başlatmak Pro gerektirir. Grubu yalnızca kodunuza sahip kişiler görebilir ve grubu başlatan kişi uzatmadıkça grup 12 saat sonra sona erer.",
   "faq.q16": "SweepTrack Radar nedir?",
-  "faq.a16": "SweepTrack Radar, grubunuzda SweepTrack Pro kullanmayan kişiler için ayrı ve ücretsiz bir uygulamadır; böylece onlar da kodunuzla aynı canlı haritaya katılabilir. Henüz Google Play'de değil. O zamana kadar gruptaki herkesin, gruba katılmanın ücretsiz olduğu SweepTrack Pro'ya ihtiyacı var. Çıktığında SweepTrack Pro sahipleri onun premium özelliklerini ek ücret ödemeden alacak.",
+  "faq.a16": "SweepTrack Radar, grup gezileri için bağımsız bir Android uygulamasıdır. Bir kişi grubu kurar, diğerleri Radar veya SweepTrack Pro üzerinden ücretsiz katılır. Mesafeyi görmek için bir arkadaşına dokun ya da herkes için bir buluşma noktası işaretle.",
   "featuretag.languages": "14 dil",
   "featuretag.heatmap": "Kapsama ısı haritası",
   "featuretag.measure": "Ölçüm",
@@ -503,5 +503,9 @@
   "product.alt.continue-session": "Şu anki GPS yolu yeşil. Mavi ve turuncu noktalı çizgiler önceki iki ziyaretinizi gösteriyor.",
   "product.alt.return-here": "1853 tarihli 10 sentlik gümüş paranın fotoğrafı, haritadaki yeri ve o noktaya geri dönme düğmesi.",
   "product.alt.field-history": "West Field Eylül, Ekim ve Kasım'da, tarihe göre gruplandırılmış.",
-  "product.alt.unsorted-review": "Üç buluntunun ikincisi. Bir giysi düğmesinin fotoğrafı, haritadaki konumu, altı kategori ve atlama seçeneği."
+  "product.alt.unsorted-review": "Üç buluntunun ikincisi. Bir giysi düğmesinin fotoğrafı, haritadaki konumu, altı kategori ve atlama seçeneği.",
+  "radar.launch": "SweepTrack Radar artık Google Play’de",
+  "radar.standalone": "Arkadaşların artık bağımsız Android uygulaması SweepTrack Radar ile grubuna ücretsiz katılabilir. Hepiniz SweepTrack Pro’daki canlı haritanın aynısını görürsünüz.",
+  "radar.download": "Radar’ı Google Play’den indir",
+  "radar.explore": "Radar’ı keşfet"
 }
