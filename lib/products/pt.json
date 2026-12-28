@@ -198,7 +198,7 @@
   },
   "radar": {
     "title": "Radar para grupos de deteção de metais | SweepTrack Pro",
-    "description": "Os teus amigos podem agora juntar-se ao grupo gratuitamente com o SweepTrack Radar, a app independente para Android. Todos veem o mesmo mapa em tempo real que no SweepTrack Pro.",
+    "description": "Vê o teu grupo no mapa do SweepTrack Pro. Participa gratuitamente, partilha um ponto de encontro e vê a distância e a direção até cada pessoa.",
     "freeToJoin": "Adesão gratuita",
     "heading": "Veja o seu grupo num mapa em tempo real",
     "radarIsTheLiveGroup": "Abra o Radar no mapa no SweepTrack Pro. Crie um grupo ou junte-se com um código de oito caracteres ou código QR. O mapa mostra nomes, distâncias e direções. Ele é atualizado aproximadamente a cada 30 segundos. Nenhum registro é necessário.",
@@ -213,7 +213,7 @@
     "startAGroup": "Iniciar um grupo",
     "aSweeptrackProOwnerTaps": "Um organizador com Pro cria um grupo no Radar. O aplicativo gera um código de oito caracteres, um código QR e um link que pode ser compartilhado.",
     "shareTheCode": "Compartilhe o código",
-    "yourDetectingBuddiesTypeThe": "Abre o link do convite, lê o código QR ou introduz o código de oito caracteres em qualquer uma das apps. A participação é gratuita.",
+    "yourDetectingBuddiesTypeThe": "Abre o link do convite, lê o código QR ou introduz o código de oito caracteres. A participação é gratuita.",
     "everyonesOnTheMap": "Veja todos no mapa",
     "eachPersonShowsUpWith": "Cada membro aparece no mapa com seu nome e um marcador escolhido entre 11 ícones e 12 cores. A posição é atualizada aproximadamente a cada 30 segundos.",
     "whatItDoesOnA": "Ferramentas para passeios em grupo",
@@ -239,7 +239,6 @@
     "setTheGroupsBase": "Definir a base do grupo",
     "extendAGroupBy12": "Estender um grupo por 12 horas",
     "everythingElseInSweeptrackPro": "Tudo o resto no SweepTrack Pro",
-    "isAOneTimePurchase": "A app Radar oferece três horas de teste na primeira saída que organizares. Já tens o SweepTrack Pro Premium? Abre o Pro no mesmo telemóvel e volta ao Radar para criar grupos sem custos adicionais.",
     "whoCanSeeYourLocation": "Quem pode ver a sua localização",
     "noAccount": "Não tem conta?",
     "radarSignsYouInAnonymously": "O Radar faz o login anonimamente. O grupo só vê o nome que você inseriu.",
@@ -250,7 +249,9 @@
     "youDecideWhen": "Controlar o compartilhamento de localização",
     "whileYoureInAGroup": "Enquanto estiver em um grupo, sua posição também é compartilhada quando a tela estiver desligada. Uma notificação lembra-o. Você pode pausar o compartilhamento ou sair a qualquer momento.",
     "readThePrivacyPolicyAnd": "[Política de Privacidade] · [Radar · Política de Privacidade] · [Para clubes]",
-    "standaloneTrips": "Usa a app Radar ou abre o Radar no SweepTrack Pro. Partilha um ponto de encontro, vê a distância até aos outros e encontra o caminho de volta aos carros."
+    "standaloneTitle": "O SweepTrack Radar é uma app independente para Android",
+    "standaloneTrips": "Os teus amigos podem instalar o Radar e abrir o teu convite para verem gratuitamente o mesmo mapa em tempo real. Não precisam do SweepTrack Pro.",
+    "standaloneHosting": "A app Radar oferece três horas de teste na primeira saída que organizares. Já tens o SweepTrack Pro Premium? Abre o Pro no mesmo telemóvel e volta ao Radar para criar grupos sem custos adicionais."
   },
   "pricing": {
     "title": "Preços e funções gratuitas | SweepTrack Pro",

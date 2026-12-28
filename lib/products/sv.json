@@ -198,7 +198,7 @@
   },
   "radar": {
     "title": "Radar för detektorgrupper | SweepTrack Pro",
-    "description": "Dina vänner kan gå med i gruppen gratis med SweepTrack Radar, en fristående app för Android. Alla ser samma livekarta som i SweepTrack Pro.",
+    "description": "Se din grupp på kartan i SweepTrack Pro. Gå med gratis, dela en mötesplats och se avstånd och riktning till varje person.",
     "freeToJoin": "Gå med gratis",
     "heading": "Se hela gruppen på en livekarta",
     "radarIsTheLiveGroup": "Öppna Radar på kartan i SweepTrack Pro. Skapa en grupp eller gå med med en åtta tecken kod eller QR-kod. Kartan visar namn, avstånd och vägbeskrivning. Den uppdateras ungefär var 30:e sekund. Ingen registrering krävs.",
@@ -213,7 +213,7 @@
     "startAGroup": "Starta en grupp",
     "aSweeptrackProOwnerTaps": "En organisatör med Pro skapar en grupp i Radar. Appen genererar en åtta tecken lång kod, en QR-kod och en länk som kan delas.",
     "shareTheCode": "Dela koden",
-    "yourDetectingBuddiesTypeThe": "Öppna inbjudningslänken, skanna QR-koden eller ange koden på åtta tecken i någon av apparna. Det är gratis att gå med.",
+    "yourDetectingBuddiesTypeThe": "Öppna inbjudningslänken, skanna QR-koden eller ange koden på åtta tecken. Det är gratis att gå med.",
     "everyonesOnTheMap": "Se alla på kartan",
     "eachPersonShowsUpWith": "Varje medlem visas på kartan med sitt namn och en markör som väljs från 11 ikoner och 12 färger. Positionen uppdateras ungefär var 30:e sekund.",
     "whatItDoesOnA": "Verktyg för grupputflykter",
@@ -239,7 +239,6 @@
     "setTheGroupsBase": "Ställ in gruppens bas",
     "extendAGroupBy12": "Förlänga en grupp med 12 timmar",
     "everythingElseInSweeptrackPro": "Allt annat i SweepTrack Pro",
-    "isAOneTimePurchase": "I den fristående Radar-appen är de första tre timmarna som värd gratis. Har du redan SweepTrack Pro Premium? Öppna Pro på samma telefon och gå sedan tillbaka till Radar för att skapa grupper utan extra kostnad.",
     "whoCanSeeYourLocation": "Vem kan se din plats",
     "noAccount": "Inget konto ännu",
     "radarSignsYouInAnonymously": "Radar loggar in dig anonymt. Gruppen ser bara det namn du anger.",
@@ -250,7 +249,9 @@
     "youDecideWhen": "Kontrollera platsdelning",
     "whileYoureInAGroup": "När du är i en grupp delas din position även när skärmen är avstängd. En anmälan påminner dig. Du kan pausa delning eller lämna när som helst.",
     "readThePrivacyPolicyAnd": "[Integritetspolicy] · [Radar · Integritetspolicy] · [För klubbar]",
-    "standaloneTrips": "Använd Radar som fristående app eller öppna Radar i SweepTrack Pro. Dela en mötesplats, se hur långt bort de andra är och hitta tillbaka till bilarna."
+    "standaloneTitle": "SweepTrack Radar är en fristående Android-app",
+    "standaloneTrips": "Dina vänner kan installera Radar och öppna din inbjudan för att se samma livekarta gratis. De behöver inte SweepTrack Pro.",
+    "standaloneHosting": "I den fristående Radar-appen är de första tre timmarna som värd gratis. Har du redan SweepTrack Pro Premium? Öppna Pro på samma telefon och gå sedan tillbaka till Radar för att skapa grupper utan extra kostnad."
   },
   "pricing": {
     "title": "Pris och gratisfunktioner | SweepTrack Pro",

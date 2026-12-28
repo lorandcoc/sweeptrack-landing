@@ -198,7 +198,7 @@
   },
   "radar": {
     "title": "Radar fémkereső csoportoknak | SweepTrack Pro",
-    "description": "Barátaid ingyen csatlakozhatnak a csoportodhoz a különálló SweepTrack Radar Android-alkalmazással. Ugyanazt az élő térképet látjátok, mint a SweepTrack Próban.",
+    "description": "Nézd meg a csoportodat a SweepTrack Pro térképén. Csatlakozz ingyen, jelölj ki találkozóhelyet, és nézd meg, merre és milyen messze vannak a többiek.",
     "freeToJoin": "Ingyen csatlakozhatsz",
     "heading": "Kövesd a csoportod élő térképen",
     "radarIsTheLiveGroup": "Nyitott radar a térképen SweepTrack Pro. Hozzon létre csoportot, vagy csatlakozzon egy nyolc karakterből álló kóddal vagy QR-kóddal. A térkép megjeleníti a neveket, távolságokat és irányokat. Körülbelül 30 másodpercenként frissül. Regisztráció nem szükséges.",
@@ -213,7 +213,7 @@
     "startAGroup": "Csoport indítása",
     "aSweeptrackProOwnerTaps": "A Pro szervező létrehoz egy csoportot a Radarban. Az alkalmazás egy nyolc karakterből álló kódot, egy QR-kódot és egy megosztható linket generál.",
     "shareTheCode": "Oszd meg a kódot",
-    "yourDetectingBuddiesTypeThe": "Nyisd meg a meghívó linket, olvasd be a QR-kódot vagy írd be a nyolc karakterből álló kódot bármelyik alkalmazásban. A csatlakozás ingyenes.",
+    "yourDetectingBuddiesTypeThe": "Nyisd meg a meghívó linket, olvasd be a QR-kódot vagy írd be a nyolc karakterből álló kódot. A csatlakozás ingyenes.",
     "everyonesOnTheMap": "Mindenki megtekintése a térképen",
     "eachPersonShowsUpWith": "Minden tag megjelenik a térképen a nevével és egy jelölővel, amelyet 11 ikon és 12 szín közül választhat. A pozíció körülbelül 30 másodpercenként frissül.",
     "whatItDoesOnA": "Eszközök csoportos kirándulásokhoz",
@@ -239,7 +239,6 @@
     "setTheGroupsBase": "Állítsa be a csoport bázisát",
     "extendAGroupBy12": "Csoport meghosszabbítása 12 órával",
     "everythingElseInSweeptrackPro": "Minden más SweepTrack Pro",
-    "isAOneTimePurchase": "A különálló Radar alkalmazásban az első általad szervezett túra első három órája ingyenes. Már van SweepTrack Pro Premium hozzáférésed? Nyisd meg a Prót ugyanazon a telefonon, majd térj vissza a Radarhoz, és hozz létre csoportokat felár nélkül.",
     "whoCanSeeYourLocation": "Ki láthatja az Ön tartózkodási helyét?",
     "noAccount": "Nincs fiókja?",
     "radarSignsYouInAnonymously": "A Radar névtelenül jelentkezik be. A csoport csak az Ön által megadott nevet látja.",
@@ -250,7 +249,9 @@
     "youDecideWhen": "Helymegosztás vezérlése",
     "whileYoureInAGroup": "Ha egy csoportban van, akkor is megosztja a tartózkodási helyét, ha a képernyő ki van kapcsolva. Egy értesítés emlékezteti Önt. Bármikor szüneteltetheti a megosztást, vagy kiléphet belőle.",
     "readThePrivacyPolicyAnd": "[Adatvédelmi nyilatkozat] · [Radar · Adatvédelmi nyilatkozat] · [Kluboknak]",
-    "standaloneTrips": "Használd az önálló Radar alkalmazást, vagy nyisd meg a Radart a SweepTrack Próban. Oszd meg a találkozóhelyet, nézd meg, milyen messze vannak a többiek, és találd meg a visszautat az autókhoz."
+    "standaloneTitle": "A SweepTrack Radar különálló Android-alkalmazás",
+    "standaloneTrips": "Barátaid a Radar telepítése után a meghívóddal ingyen csatlakozhatnak ugyanahhoz az élő térképhez. Nincs szükségük a SweepTrack Pro alkalmazásra.",
+    "standaloneHosting": "A különálló Radar alkalmazásban az első általad szervezett túra első három órája ingyenes. Már van SweepTrack Pro Premium hozzáférésed? Nyisd meg a Prót ugyanazon a telefonon, majd térj vissza a Radarhoz, és hozz létre csoportokat felár nélkül."
   },
   "pricing": {
     "title": "Árak és ingyenes funkciók | SweepTrack Pro",

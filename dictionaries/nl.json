@@ -357,8 +357,6 @@
   "faq.a14": "Waypoints zijn je eigen opgeslagen plekken op de kaart. Houd de kaart ergens ingedrukt om er een te plaatsen, of voeg er een toe waar je staat. Geef hem een naam, notities en een van 11 categorieën: historisch gebouw, oude put, brug, slagveld, boerderij, kerk, fundering, pad, toestemmingsreferentie, later onderzoeken of overig. Elke categorie heeft een eigen kleur en symbool op de kaart. Open een waypoint om de afstand en peiling vanaf jou te zien, ernaartoe te navigeren in je kaarten-app of hem te delen. Waypoints zijn te doorzoeken, te filteren op categorie en te exporteren naar GPX, KML of CSV, en Cloud Back-up neemt ze mee. De gratis versie bewaart er 5, Pro is onbeperkt. Ze zijn alleen voor jou, los van de pins die je Radar-groep deelt.",
   "faq.q15": "Kan ik mijn hele detectiegroep op een live kaart zien?",
   "faq.a15": "Ja, dat is Radar, ingebouwd in SweepTrack Pro. Tik op de Radar-knop op de kaart: één persoon start een groep en deelt een code van 8 tekens of een QR-code, en iedereen die meedoet verschijnt op dezelfde live kaart met naam, afstand en peiling, ongeveer elke 30 seconden bijgewerkt. De groep kan pins delen (Hier graven, Vondst, Trefpunt, Gevaar), een basis zetten waar de auto's staan, snelberichten sturen zoals “Ik kom eraan” of “Iets gevonden!”, een richtpijl naar elk groepslid volgen en een SOS sturen die iedereen waarschuwt met je locatie. Een daglichtindicator laat zien wanneer je moet vertrekken om de basis voor het donker te halen. Meedoen is gratis; een groep starten vraagt Pro. Alleen mensen met je code zien de groep, en die verloopt na 12 uur, tenzij de host hem verlengt.",
-  "faq.q16": "Wat is SweepTrack Radar?",
-  "faq.a16": "SweepTrack Radar is een aparte Android-app voor groepsuitjes. Eén persoon start de groep en de rest doet gratis mee via Radar of SweepTrack Pro. Tik op een groepslid om de afstand te zien of markeer een verzamelpunt voor de hele groep.",
   "featuretag.languages": "14 talen",
   "featuretag.heatmap": "Warmtekaart van de dekking",
   "featuretag.measure": "Meten",
@@ -504,8 +502,6 @@
   "product.alt.return-here": "Foto van de zilveren tiencentmunt uit 1853, de vindplaats op de kaart en de knop om terug te gaan.",
   "product.alt.field-history": "West Field in september, oktober en november, gegroepeerd op datum.",
   "product.alt.unsorted-review": "Tweede van drie vondsten met een foto van een kledingknoop, de vindplaats, zes categorieën en de optie om over te slaan.",
-  "radar.launch": "SweepTrack Radar staat nu op Google Play",
-  "radar.standalone": "Je vrienden kunnen gratis meedoen met de aparte Android-app SweepTrack Radar. Jullie zien dezelfde livekaart als in SweepTrack Pro.",
   "radar.download": "Download Radar op Google Play",
   "radar.explore": "Ontdek Radar"
 }

@@ -198,7 +198,7 @@
   },
   "radar": {
     "title": "Radar voor zoekgroepen | SweepTrack Pro",
-    "description": "Je vrienden kunnen gratis meedoen met de aparte Android-app SweepTrack Radar. Jullie zien dezelfde livekaart als in SweepTrack Pro.",
+    "description": "Bekijk je groep op de kaart in SweepTrack Pro. Doe gratis mee, deel een verzamelpunt en bekijk de afstand en richting naar ieder groepslid.",
     "freeToJoin": "Gratis deelnemen",
     "heading": "Zie je groep op één livekaart",
     "radarIsTheLiveGroup": "Open Radar op de kaart in SweepTrack Pro. Maak een groep aan of sluit je aan met een code van acht tekens of QR-code. De kaart toont namen, afstanden en routebeschrijvingen. Het wordt ongeveer elke 30 seconden bijgewerkt. Registratie is niet vereist.",
@@ -213,7 +213,7 @@
     "startAGroup": "Een groep starten",
     "aSweeptrackProOwnerTaps": "Een organisator met Pro maakt een groep aan in Radar. De app genereert een code van acht tekens, een QR-code en een link die kan worden gedeeld.",
     "shareTheCode": "Deel de code",
-    "yourDetectingBuddiesTypeThe": "Open de uitnodigingslink, scan de QR-code of voer de code van acht tekens in een van beide apps in. Meedoen is gratis.",
+    "yourDetectingBuddiesTypeThe": "Open de uitnodigingslink, scan de QR-code of voer de code van acht tekens in. Meedoen is gratis.",
     "everyonesOnTheMap": "Bekijk iedereen op de kaart",
     "eachPersonShowsUpWith": "Elk lid verschijnt op de kaart met hun naam en een markering gekozen uit 11 pictogrammen en 12 kleuren. De positie wordt ongeveer elke 30 seconden bijgewerkt.",
     "whatItDoesOnA": "Hulpmiddelen voor groepsuitstapjes",
@@ -239,7 +239,6 @@
     "setTheGroupsBase": "Stel de basis van de groep in",
     "extendAGroupBy12": "Een groep met 12 uur verlengen",
     "everythingElseInSweeptrackPro": "Al het andere in SweepTrack Pro",
-    "isAOneTimePurchase": "In de losse Radar-app zijn de eerste drie uur als organisator gratis. Heb je al SweepTrack Pro Premium? Open Pro op dezelfde telefoon en ga terug naar Radar om zonder extra kosten groepen te starten.",
     "whoCanSeeYourLocation": "Wie uw locatie kan zien",
     "noAccount": "Nog geen account?",
     "radarSignsYouInAnonymously": "Radar meldt je anoniem aan. De groep ziet alleen de naam die u invoert.",
@@ -250,7 +249,9 @@
     "youDecideWhen": "Locatie delen beheren",
     "whileYoureInAGroup": "Terwijl u in een groep bent, wordt uw locatie ook gedeeld wanneer het scherm is uitgeschakeld. Een melding herinnert u eraan. U kunt het delen op elk gewenst moment onderbreken of verlaten.",
     "readThePrivacyPolicyAnd": "[Privacybeleid] · [Radar · Privacybeleid] · [Voor clubs]",
-    "standaloneTrips": "Gebruik de losse Radar-app of open Radar in SweepTrack Pro. Deel een verzamelpunt, bekijk de afstand tot de anderen en vind de weg terug naar de auto’s."
+    "standaloneTitle": "SweepTrack Radar is een aparte Android-app",
+    "standaloneTrips": "Je vrienden kunnen Radar installeren en je uitnodiging openen om gratis dezelfde livekaart te zien. Ze hebben geen SweepTrack Pro nodig.",
+    "standaloneHosting": "In de losse Radar-app zijn de eerste drie uur als organisator gratis. Heb je al SweepTrack Pro Premium? Open Pro op dezelfde telefoon en ga terug naar Radar om zonder extra kosten groepen te starten."
   },
   "pricing": {
     "title": "Prijzen en gratis functies | SweepTrack Pro",

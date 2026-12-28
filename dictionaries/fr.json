@@ -357,8 +357,6 @@
   "faq.a14": "Les points de repère sont vos propres lieux enregistrés sur la carte. Appuyez longuement n'importe où pour en déposer un, ou ajoutez-en un là où vous êtes. Donnez-lui un nom, des notes et l'une des 11 catégories : bâtiment historique, vieux puits, pont, champ de bataille, ferme, église, fondations, sentier, référence d'autorisation, à explorer plus tard ou autre. Chaque catégorie a sa propre couleur et son propre symbole sur la carte. Ouvrez un point de repère pour voir sa distance et son cap depuis votre position, vous y rendre avec votre application de cartographie ou le partager. Les points de repère peuvent être recherchés, filtrés par catégorie et exportés en GPX, KML ou CSV, et la Sauvegarde Cloud les inclut. La version gratuite en garde 5 ; Pro est illimité. Ils vous sont réservés, distincts des repères que partage votre groupe Radar.",
   "faq.q15": "Puis-je voir tout mon groupe de détection sur une carte en direct ?",
   "faq.a15": "Oui, c'est Radar, intégré à SweepTrack Pro. Touchez le bouton Radar sur la carte : une personne crée un groupe et partage un code à 8 caractères ou un code QR, et tous ceux qui le rejoignent apparaissent sur la même carte en direct avec leur nom, leur distance et leur cap, mis à jour environ toutes les 30 secondes. Le groupe peut partager des repères (Creuser, Trouvaille, Rendez-vous, Danger), définir une base là où sont les voitures, suivre une flèche de guidage vers n'importe qui, lancer un SOS qui alerte tout le monde avec votre position, et envoyer des messages rapides comme J'arrive ou J'ai trouvé quelque chose ! Une pastille de lumière du jour vous indique quand partir pour rejoindre la base avant la nuit. Rejoindre un groupe est gratuit ; en créer un demande Pro. Seules les personnes qui ont votre code peuvent voir le groupe, et il expire au bout de 12 heures, sauf si la personne qui l'a créé le prolonge.",
-  "faq.q16": "Qu'est-ce que SweepTrack Radar ?",
-  "faq.a16": "SweepTrack Radar est une application Android autonome pour les sorties en groupe. Une personne crée le groupe, les autres le rejoignent gratuitement depuis Radar ou SweepTrack Pro. Touchez un membre pour voir à quelle distance il se trouve ou indiquez un lieu de rendez-vous à tous.",
   "featuretag.languages": "14 langues",
   "featuretag.heatmap": "Carte de chaleur de couverture",
   "featuretag.measure": "Mesurer",
@@ -504,8 +502,6 @@
   "product.alt.return-here": "Photo de la pièce de dix cents en argent de 1853, emplacement sur la carte et bouton pour y retourner.",
   "product.alt.field-history": "West Field en septembre, octobre et novembre, regroupés par date.",
   "product.alt.unsorted-review": "Deuxième trouvaille sur trois, avec la photo d’un bouton de vêtement, son emplacement, six catégories et la possibilité de passer.",
-  "radar.launch": "SweepTrack Radar est disponible sur Google Play",
-  "radar.standalone": "Vos amis peuvent rejoindre votre groupe gratuitement avec SweepTrack Radar, l’application Android autonome. Vous partagez la même carte en direct que dans SweepTrack Pro.",
   "radar.download": "Obtenir Radar sur Google Play",
   "radar.explore": "Découvrir Radar"
 }

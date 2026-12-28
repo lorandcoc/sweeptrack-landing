@@ -357,8 +357,6 @@
   "faq.a14": "I waypoint sono i tuoi luoghi salvati sulla mappa. Tieni premuto un punto qualsiasi della mappa per inserirne uno, o aggiungine uno dove ti trovi. Dagli un nome, delle note e una delle 11 categorie: edificio storico, vecchio pozzo, ponte, campo di battaglia, cascina, chiesa, fondamenta, sentiero, riferimento permesso, da esplorare più tardi o altro. Ogni categoria ha il suo colore e il suo simbolo sulla mappa. Apri un waypoint per vederne distanza e rilevamento da te, raggiungerlo con la tua app di mappe o condividerlo. I waypoint si possono cercare, filtrare per categoria ed esportare in GPX, KML o CSV, e il Backup Cloud li include. La versione gratuita ne conserva 5; Pro è illimitato. Sono solo tuoi, separati dai segnaposto che condivide il tuo gruppo Radar.",
   "faq.q15": "Posso vedere tutto il mio gruppo di ricerca su una mappa in tempo reale?",
   "faq.a15": "Sì, è Radar, integrato in SweepTrack Pro. Tocca il pulsante Radar sulla mappa: una persona crea un gruppo e condivide un codice di 8 caratteri o un codice QR, e tutti quelli che entrano compaiono sulla stessa mappa live con nome, distanza e direzione, aggiornati circa ogni 30 secondi. Il gruppo può condividere segnaposto (Scavare, Ritrovamento, Punto d'incontro, Pericolo), impostare una base dove sono le auto, seguire una freccia guida verso chiunque, lanciare un SOS che avvisa tutti con la tua posizione e inviare messaggi rapidi come Sto arrivando o Ho trovato qualcosa! Un indicatore di luce diurna ti dice quando partire per raggiungere la base prima del buio. Entrare è gratis; per creare un gruppo serve Pro. Solo chi ha il tuo codice può vedere il gruppo, che scade dopo 12 ore a meno che chi l'ha creato non lo prolunghi.",
-  "faq.q16": "Cos'è SweepTrack Radar?",
-  "faq.a16": "SweepTrack Radar è un’app indipendente per Android per le uscite in gruppo. Una persona crea il gruppo e gli altri si uniscono gratis da Radar o SweepTrack Pro. Tocca un compagno per vedere quanto è lontano o indica a tutti un punto di ritrovo.",
   "featuretag.languages": "14 lingue",
   "featuretag.heatmap": "Mappa di calore della copertura",
   "featuretag.measure": "Misura",
@@ -504,8 +502,6 @@
   "product.alt.return-here": "Foto della moneta d’argento da dieci centesimi del 1853, posizione sulla mappa e comando per tornare sul posto.",
   "product.alt.field-history": "West Field a settembre, ottobre e novembre, raggruppati per data.",
   "product.alt.unsorted-review": "Secondo di tre ritrovamenti con foto di un bottone, posizione sulla mappa, sei categorie e possibilità di saltarlo.",
-  "radar.launch": "SweepTrack Radar è su Google Play",
-  "radar.standalone": "Ora i tuoi amici possono unirsi gratis al gruppo con SweepTrack Radar, l’app indipendente per Android. Vedrete la stessa mappa in tempo reale di SweepTrack Pro.",
   "radar.download": "Scarica Radar su Google Play",
   "radar.explore": "Scopri Radar"
 }

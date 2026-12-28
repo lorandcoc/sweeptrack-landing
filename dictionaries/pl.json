@@ -357,8 +357,6 @@
   "faq.a14": "Punkty (waypointy) to Twoje własne zapisane miejsca na mapie. Przytrzymaj palec w dowolnym miejscu, aby postawić punkt, albo dodaj go tam, gdzie stoisz. Nadaj mu nazwę, notatki i jedną z 11 kategorii: zabytkowy budynek, stara studnia, most, pole bitwy, zagroda, kościół, fundament, ścieżka, odniesienie zezwolenia, do sprawdzenia później lub inne. Każda kategoria ma na mapie własny kolor i symbol. Otwórz punkt, aby zobaczyć jego odległość i kierunek od Ciebie, nawigować do niego w aplikacji map lub go udostępnić. Punkty można wyszukiwać, filtrować według kategorii i eksportować do GPX, KML lub CSV, a Kopia w chmurze je obejmuje. Wersja darmowa przechowuje 5; w Pro bez limitu. Są tylko Twoje, oddzielne od pinezek, które udostępnia Twoja grupa Radar.",
   "faq.q15": "Czy mogę zobaczyć całą moją grupę detektorystów na mapie na żywo?",
   "faq.a15": "Tak, to Radar, wbudowany w SweepTrack Pro. Dotknij przycisku Radar na mapie: jedna osoba zakłada grupę i udostępnia 8-znakowy kod lub kod QR, a każdy, kto dołączy, pojawia się na tej samej mapie na żywo z imieniem, odległością i namiarem, odświeżanymi mniej więcej co 30 sekund. Grupa może udostępniać pinezki (Kopać, Znalezisko, Punkt zbiórki, Zagrożenie), ustawić bazę tam, gdzie stoją samochody, wysyłać szybkie wiadomości, takie jak Już idę albo Jest znalezisko!, iść za strzałką kierunku do dowolnej osoby i wysłać SOS, które alarmuje wszystkich i podaje Twoją lokalizację. Wskaźnik światła dziennego mówi, kiedy wyruszyć, aby dotrzeć do bazy przed zmrokiem. Dołączenie jest bezpłatne; założenie grupy wymaga Pro. Grupę widzą tylko osoby z Twoim kodem, a wygasa ona po 12 godzinach, chyba że jej twórca ją przedłuży.",
-  "faq.q16": "Czym jest SweepTrack Radar?",
-  "faq.a16": "SweepTrack Radar to osobna aplikacja na Androida do wspólnych wypraw. Jedna osoba tworzy grupę, a pozostali dołączają bezpłatnie w aplikacji Radar lub SweepTrack Pro. Dotknij znacznika uczestnika, aby sprawdzić odległość, lub zaznacz miejsce spotkania dla wszystkich.",
   "featuretag.languages": "14 języków",
   "featuretag.heatmap": "Mapa ciepła pokrycia",
   "featuretag.measure": "Mierz",
@@ -504,8 +502,6 @@
   "product.alt.return-here": "Zdjęcie srebrnej dziesięciocentówki z 1853 roku, miejsce znalezienia na mapie i przycisk powrotu do tego miejsca.",
   "product.alt.field-history": "Pogoda w West Field we wrześniu, październiku i listopadzie, pogrupowana według daty.",
   "product.alt.unsorted-review": "Drugie z trzech znalezisk ze zdjęciem guzika, lokalizacją na mapie, sześcioma kategoriami i opcją pominięcia.",
-  "radar.launch": "SweepTrack Radar jest już w Google Play",
-  "radar.standalone": "Znajomi mogą bezpłatnie dołączyć do grupy w osobnej aplikacji SweepTrack Radar na Androida. Wszyscy widzicie tę samą mapę na żywo co w SweepTrack Pro.",
   "radar.download": "Pobierz Radar z Google Play",
   "radar.explore": "Poznaj Radar"
 }

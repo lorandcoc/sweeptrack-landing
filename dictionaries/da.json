@@ -357,8 +357,6 @@
   "faq.a14": "Waypoints er dine egne gemte steder på kortet. Tryk længe hvor som helst for at lægge et, eller tilføj et, hvor du står. Giv det et navn, noter og en af 11 kategorier: historisk bygning, gammel brønd, bro, slagmark, husmandssted, kirke, fundament, sti, tilladelsesreference, undersøg senere eller andet. Hver kategori har sin egen farve og sit eget symbol på kortet. Åbn et waypoint for at se afstand og pejling fra dig, navigere dertil i din kortapp eller dele det. Waypoints kan søges, filtreres efter kategori og eksporteres til GPX, KML eller CSV, og Cloud-backup tager dem med. Gratisversionen gemmer 5; Pro er ubegrænset. De er kun dine og adskilt fra de pins, din Radar-gruppe deler.",
   "faq.q15": "Kan jeg se hele min detekteringsgruppe på et live-kort?",
   "faq.a15": "Ja, det er Radar, som er bygget ind i SweepTrack Pro. Tryk på Radar-knappen på kortet: én person starter en gruppe og deler en 8-tegns kode eller en QR-kode, og alle, der deltager, vises på det samme live-kort med navn, afstand og pejling, opdateret cirka hvert 30. sekund. Gruppen kan dele pins (Grav her, Fund, Mødested, Fare), sætte en base, hvor bilerne holder, sende hurtigbeskeder som »Jeg er på vej« eller »Har fundet noget!«, følge en retningspil til hvem som helst og udløse en SOS, der advarer alle med din position. En dagslysindikator fortæller dig, hvornår du skal gå for at nå basen før mørket. Det er gratis at deltage; at starte en gruppe kræver Pro. Kun folk med din kode kan se gruppen, og den udløber efter 12 timer, medmindre værten forlænger den.",
-  "faq.q16": "Hvad er SweepTrack Radar?",
-  "faq.a16": "SweepTrack Radar er en selvstændig Android-app til gruppeture. Én person opretter gruppen, og resten deltager gratis via Radar eller SweepTrack Pro. Tryk på et medlem for at se afstanden, eller markér et mødested for alle.",
   "featuretag.languages": "14 sprog",
   "featuretag.heatmap": "Varmekort over dækning",
   "featuretag.measure": "Mål",
@@ -504,8 +502,6 @@
   "product.alt.return-here": "Foto af den amerikanske sølvmønt på ti cent fra 1853, fundstedet på kortet og knappen til at finde tilbage.",
   "product.alt.field-history": "West Field i september, oktober og november, grupperet efter dato.",
   "product.alt.unsorted-review": "Det andet af tre fund med et foto af en tøjknap, fundstedet, seks kategorier og mulighed for at springe over.",
-  "radar.launch": "SweepTrack Radar er nu på Google Play",
-  "radar.standalone": "Dine venner kan nu være med gratis via SweepTrack Radar, en selvstændig app til Android. I ser det samme livekort som i SweepTrack Pro.",
   "radar.download": "Hent Radar i Google Play",
   "radar.explore": "Udforsk Radar"
 }

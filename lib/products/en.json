@@ -198,7 +198,7 @@
   },
   "radar": {
     "title": "Radar: Your Detecting Group on One Live Map | SweepTrack Pro",
-    "description": "See your detecting group on one live map. Join free on Android with the standalone SweepTrack Radar app or use Radar in SweepTrack Pro.",
+    "description": "See your detecting group on the map in SweepTrack Pro. Join for free, share a meeting point and check the distance and direction to each person.",
     "freeToJoin": "Free to join",
     "heading": "See your whole group on one live map",
     "radarIsTheLiveGroup": "Tap Radar on the map in SweepTrack Pro to start or join a group. See each person’s name, distance and direction, with positions updated about every 30 seconds.",
@@ -213,7 +213,7 @@
     "startAGroup": "Start a group",
     "aSweeptrackProOwnerTaps": "In SweepTrack Pro, a Premium member can start a group from Radar. The host gets a link, a QR code and an eight-character code.",
     "shareTheCode": "Share the code",
-    "yourDetectingBuddiesTypeThe": "Open the invite link, scan the QR code or enter the eight-character code in either app. Joining is free.",
+    "yourDetectingBuddiesTypeThe": "Open the invite link, scan the QR code or enter the eight-character code. Joining is free.",
     "everyonesOnTheMap": "Everyone's on the map",
     "eachPersonShowsUpWith": "Each person shows up with their name and the marker they picked (11 icons, 12 colors), updating about every 30 seconds.",
     "whatItDoesOnA": "What it does on a dig",
@@ -239,7 +239,6 @@
     "setTheGroupsBase": "Set the group's base",
     "extendAGroupBy12": "Extend a group by 12 hours",
     "everythingElseInSweeptrackPro": "Everything else in SweepTrack Pro",
-    "isAOneTimePurchase": "The standalone Radar app includes a three-hour trial for your first trip as host. Already have SweepTrack Pro Premium? Open Pro on the same phone, then return to Radar to host at no extra cost.",
     "whoCanSeeYourLocation": "Who can see your location",
     "noAccount": "No account",
     "radarSignsYouInAnonymously": "Radar signs you in anonymously. The only name the group sees is the one you type.",
@@ -250,7 +249,9 @@
     "youDecideWhen": "You decide when",
     "whileYoureInAGroup": "While you're in a group, SweepTrack keeps sharing your position with the screen off, and a notification says so. Pause sharing at any time, or leave the group.",
     "readThePrivacyPolicyAnd": "Read the [privacy policy] and the [Radar privacy policy], or see how it works [for detecting clubs].",
-    "standaloneTrips": "Use Radar on its own or tap Radar in SweepTrack Pro. Share a meeting point, see how far away everyone is and find your way back to the cars."
+    "standaloneTitle": "SweepTrack Radar is a separate Android app",
+    "standaloneTrips": "Friends can install Radar and open your invite to join the same live map for free. They don’t need SweepTrack Pro.",
+    "standaloneHosting": "The standalone Radar app includes a three-hour trial for your first trip as host. Already have SweepTrack Pro Premium? Open Pro on the same phone, then return to Radar to host at no extra cost."
   },
   "pricing": {
     "title": "Pricing: Free vs Pro | SweepTrack Pro Metal Detecting App",

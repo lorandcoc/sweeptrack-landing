@@ -198,7 +198,7 @@
   },
   "radar": {
     "title": "Radar pentru grupuri de detectoriști | SweepTrack Pro",
-    "description": "Prietenii pot intra gratuit în grupul tău cu aplicația separată SweepTrack Radar pentru Android. Toți vedeți aceeași hartă live ca în SweepTrack Pro.",
+    "description": "Vezi grupul de detectoriști pe harta din SweepTrack Pro. Intră gratuit, marchează locul de întâlnire și verifică distanța și direcția până la fiecare coleg.",
     "freeToJoin": "Intră gratuit în grup",
     "heading": "Vezi tot grupul pe hartă",
     "radarIsTheLiveGroup": "Deschide Radar pe harta din SweepTrack Pro. Creează un grup sau intră într-unul cu un cod din opt caractere sau un cod QR. Vezi pe hartă numele, distanța și direcția fiecărui membru. Pozițiile se actualizează cam la 30 de secunde. Nu ai nevoie de cont.",
@@ -213,7 +213,7 @@
     "startAGroup": "Creează un grup",
     "aSweeptrackProOwnerTaps": "Un organizator cu Pro creează un grup în Radar. Aplicația generează un cod de opt caractere, un cod QR și un link care poate fi partajat.",
     "shareTheCode": "Distribuie codul",
-    "yourDetectingBuddiesTypeThe": "Deschide linkul de invitație, scanează codul QR sau introdu codul de opt caractere în oricare dintre aplicații. Participarea este gratuită.",
+    "yourDetectingBuddiesTypeThe": "Deschide linkul de invitație, scanează codul QR sau introdu codul de opt caractere. Participarea este gratuită.",
     "everyonesOnTheMap": "Vezi pe toată lumea pe hartă",
     "eachPersonShowsUpWith": "Fiecare membru apare pe hartă cu numele său și un marcator ales din 11 pictograme și 12 culori. Poziția este actualizată aproximativ la fiecare 30 de secunde.",
     "whatItDoesOnA": "Instrumente pentru ieșirile în grup",
@@ -239,7 +239,6 @@
     "setTheGroupsBase": "Stabilește baza grupului",
     "extendAGroupBy12": "Prelungește durata grupului cu 12 ore",
     "everythingElseInSweeptrackPro": "Toate celelalte funcții din SweepTrack Pro",
-    "isAOneTimePurchase": "În aplicația separată Radar, primele trei ore ca organizator sunt gratuite. Ai deja SweepTrack Pro Premium? Deschide Pro pe același telefon, apoi revino în Radar ca să creezi grupuri fără costuri suplimentare.",
     "whoCanSeeYourLocation": "Cine îți poate vedea poziția?",
     "noAccount": "Fără cont",
     "radarSignsYouInAnonymously": "Radar te conectează anonim. Grupul vede doar numele pe care îl introduci.",
@@ -250,7 +249,9 @@
     "youDecideWhen": "Tu decizi când partajezi poziția",
     "whileYoureInAGroup": "Cât timp ești în grup, poziția ta se actualizează și când ecranul este stins. O notificare îți amintește că partajarea este activă. O poți întrerupe sau poți ieși oricând din grup.",
     "readThePrivacyPolicyAnd": "[Politica de confidențialitate] · [Radar · Politica de confidențialitate] · [Pentru cluburi]",
-    "standaloneTrips": "Folosește aplicația Radar sau deschide Radar din SweepTrack Pro. Marchează locul de întâlnire, vezi cât de departe sunt ceilalți și găsește drumul înapoi la mașini."
+    "standaloneTitle": "SweepTrack Radar este o aplicație separată pentru Android",
+    "standaloneTrips": "Prietenii tăi pot instala Radar și deschide invitația ta ca să intre gratuit pe aceeași hartă live. Nu au nevoie de SweepTrack Pro.",
+    "standaloneHosting": "În aplicația separată Radar, primele trei ore ca organizator sunt gratuite. Ai deja SweepTrack Pro Premium? Deschide Pro pe același telefon, apoi revino în Radar ca să creezi grupuri fără costuri suplimentare."
   },
   "pricing": {
     "title": "Prețuri și funcții gratuite | SweepTrack Pro",

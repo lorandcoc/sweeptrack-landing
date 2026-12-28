@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { RADAR_SITE_URL } from "@/lib/playStore";
+import type { ReactNode } from "react";
 import { localHref } from "@/lib/productPaths";
 import { useI18n } from "@/lib/i18n";
 import FounderNote from "./FounderNote";
@@ -41,12 +41,13 @@ const socials = [
   },
 ];
 
-export default function Footer() {
+export default function Footer({ children }: { children?: ReactNode }) {
   const { t, locale } = useI18n();
   return (
     <>
-    <footer className="border-t border-hairline pt-14 pb-24 sm:pb-8 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-6">
+    <footer className="border-t border-hairline pb-24 sm:pb-8 overflow-hidden">
+      {children}
+      <div className="max-w-6xl mx-auto px-6 pt-14">
         <div className="grid md:grid-cols-2 gap-10 mb-12">
           {/* Brand + Description */}
           <div id="community">
@@ -91,7 +92,6 @@ export default function Footer() {
               <Link prefetch={false} href={localHref(locale, "/finds-intelligence")} className="hover:text-foreground transition-colors">{t("footer.finds")}</Link>
               <Link prefetch={false} href={localHref(locale, "/permissions")} className="hover:text-foreground transition-colors">{t("footer.permissions")}</Link>
               <Link prefetch={false} href={localHref(locale, "/radar")} className="hover:text-foreground transition-colors">{t("footer.radar")}</Link>
-              <a href={RADAR_SITE_URL} className="hover:text-foreground transition-colors">SweepTrack Radar ↗</a>
               <Link prefetch={false} href={localHref(locale, "/pricing")} className="hover:text-foreground transition-colors">{t("footer.pricing")}</Link>
               <Link prefetch={false} href={localHref(locale, "/whats-new")} className="hover:text-foreground transition-colors">{t("footer.updates")}</Link>
               <Link prefetch={false} href={localHref(locale, "/iphone")} className="hover:text-foreground transition-colors">{t("footer.iphone")}</Link>

@@ -198,7 +198,7 @@
   },
   "radar": {
     "title": "Dedektörcü grupları için Radar | SweepTrack Pro",
-    "description": "Arkadaşların artık bağımsız Android uygulaması SweepTrack Radar ile grubuna ücretsiz katılabilir. Hepiniz SweepTrack Pro’daki canlı haritanın aynısını görürsünüz.",
+    "description": "Grubunu SweepTrack Pro haritasında gör. Ücretsiz katıl, buluşma noktasını paylaş ve her bir arkadaşının hangi yönde ve ne kadar uzakta olduğunu gör.",
     "freeToJoin": "Ücretsiz katılın",
     "heading": "Tüm grubunuzu canlı haritada görün",
     "radarIsTheLiveGroup": "SweepTrack Pro'da haritada Radar'ı açın. Sekiz harfli bir kod veya QR kodu ile bir grup oluşturun veya katılın. Harita isimler, mesafeler ve yönleri gösteriyor. Yaklaşık her 30 saniyede bir güncellenir. Kayıt zorunlu değildir.",
@@ -213,7 +213,7 @@
     "startAGroup": "Bir grup başlat",
     "aSweeptrackProOwnerTaps": "Pro ile bir organizatör Radar'da bir grup oluşturur. Uygulama sekiz harfli bir kod, bir QR kodu ve paylaşılabilen bir bağlantı oluşturuyor.",
     "shareTheCode": "Kodları paylaş",
-    "yourDetectingBuddiesTypeThe": "Davet bağlantısını aç, QR kodunu tara ya da sekiz karakterli kodu iki uygulamadan birine gir. Katılmak ücretsiz.",
+    "yourDetectingBuddiesTypeThe": "Davet bağlantısını aç, QR kodunu tara ya da sekiz karakterli kodu gir. Katılmak ücretsiz.",
     "everyonesOnTheMap": "Haritada herkesi gör.",
     "eachPersonShowsUpWith": "Her üye, haritada adıyla ve 11 ikon ve 12 renkten seçilen bir işaretle görüntülenir. Konum yaklaşık her 30 saniyede bir güncellenir.",
     "whatItDoesOnA": "Grup gezileri için araçlar",
@@ -239,7 +239,6 @@
     "setTheGroupsBase": "Grubun tabanını ayarla",
     "extendAGroupBy12": "Bir grubu 12 saatle uzat",
     "everythingElseInSweeptrackPro": "SweepTrack Pro'daki diğer her şey",
-    "isAOneTimePurchase": "Bağımsız Radar uygulamasında ev sahibi olarak düzenlediğin ilk gezinin ilk üç saati ücretsiz. SweepTrack Pro Premium’un var mı? Aynı telefonda Pro’yu aç, ardından Radar’a dönerek ek ücret ödemeden grup kur.",
     "whoCanSeeYourLocation": "Konumunuzu kim görebilir?",
     "noAccount": "Hesap yok",
     "radarSignsYouInAnonymously": "Radar sizi anonim olarak kayıt etti. Grup sadece girdiğiniz ismi görür.",
@@ -250,7 +249,9 @@
     "youDecideWhen": "Konum paylaşımı kontrol et",
     "whileYoureInAGroup": "Bir grupta olduğunuz sürece, ekran kapalı olduğunda da konumunuz paylaşılır. Bir bildirim size hatırlatıyor. Paylaşımı durdurabilir veya herhangi bir zamanda ayrılabilirsiniz.",
     "readThePrivacyPolicyAnd": "[Gizlilik Politikası] · [Radar · Gizlilik Politikası] · [Kulüpler için]",
-    "standaloneTrips": "Radar’ı tek başına kullan veya SweepTrack Pro içinden aç. Buluşma noktasını paylaş, diğerlerinin ne kadar uzakta olduğunu gör ve araçlara dönüş yolunu bul."
+    "standaloneTitle": "SweepTrack Radar ayrı bir Android uygulamasıdır",
+    "standaloneTrips": "Arkadaşların Radar’ı yükleyip davetini açarak aynı canlı haritayı ücretsiz görebilir. SweepTrack Pro’ya ihtiyaçları yok.",
+    "standaloneHosting": "Bağımsız Radar uygulamasında ev sahibi olarak düzenlediğin ilk gezinin ilk üç saati ücretsiz. SweepTrack Pro Premium’un var mı? Aynı telefonda Pro’yu aç, ardından Radar’a dönerek ek ücret ödemeden grup kur."
   },
   "pricing": {
     "title": "Fiyat ve ücretsiz özellikler | SweepTrack Pro",

@@ -1,6 +1,7 @@
 import { createElement, type ComponentType, type ReactNode } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import RadarPromo from "@/components/RadarPromo";
 import { I18nProvider, type LocaleCode } from "@/lib/i18n";
 import { getDictionary } from "@/lib/getDictionary";
 import type { Product } from "@/lib/productPaths";
@@ -33,12 +34,12 @@ const views: { [K in Product]: ComponentType<ProductProps<K>> } = {
   "clubs": Clubs,
 };
 
-function Frame({ locale, children }: { locale: LocaleCode; children: ReactNode }) {
+function Frame({ locale, children, footer }: { locale: LocaleCode; children: ReactNode; footer?: ReactNode }) {
   return (
     <I18nProvider initialLocale={locale} initialDict={getDictionary(locale)}>
       <Header />
       {children}
-      <Footer />
+      <Footer>{footer}</Footer>
     </I18nProvider>
   );
 }
@@ -51,7 +52,7 @@ function StructuredData({ page, locale }: { page: Product | "gps"; locale: Local
 export default function ProductPage<K extends Product>({ page, locale }: { page: K; locale: LocaleCode }) {
   const content = createElement<ProductProps<K>>(views[page], propsFor(page, locale));
   return (
-    <Frame locale={locale}>
+    <Frame locale={locale} footer={page === "radar" && <RadarPromo locale={locale} />}>
       <StructuredData page={page} locale={locale} />
       <main>{content}</main>
     </Frame>

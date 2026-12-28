@@ -357,8 +357,6 @@
   "faq.a14": "Reperele sunt locurile tale salvate pe hartă. Apasă lung oriunde ca să pui unul sau adaugă unul acolo unde stai. Dă-i un nume, notițe și una dintre cele 11 categorii: clădire istorică, fântână veche, pod, câmp de luptă, gospodărie, biserică, temelie, potecă, reper de autorizație, de investigat mai târziu sau altele. Fiecare categorie are propria culoare și propriul simbol pe hartă. Deschide un reper ca să vezi distanța și direcția față de tine, să navighezi până la el în aplicația ta de hărți sau să-l partajezi. Reperele pot fi căutate, filtrate pe categorii și exportate în GPX, KML sau CSV, iar Backup Cloud le include. Versiunea gratuită păstrează 5; în Pro sunt nelimitate. Sunt private, doar ale tale, separate de pinurile pe care le partajează grupul tău Radar.",
   "faq.q15": "Pot să-mi văd întregul grup de detectoriști pe o hartă live?",
   "faq.a15": "Da, pentru asta există Radar, integrat în SweepTrack Pro. Apasă butonul Radar de pe hartă: o persoană creează un grup și dă un cod de 8 caractere sau un cod QR, iar toți cei care intră apar pe aceeași hartă live, cu numele, distanța și direcția lor, actualizate cam la fiecare 30 de secunde. Grupul poate partaja pinuri (De săpat, Descoperire, Punct de întâlnire, Pericol), poate stabili o bază acolo unde sunt mașinile, poate trimite mesaje rapide precum „Vin acum” sau „Am găsit ceva!”, poate urma o săgeată de ghidare spre oricine și poate trimite un SOS care îi anunță pe toți și le trimite locația ta. Un indicator de lumină de zi îți spune când să pleci ca să ajungi la bază înainte de întuneric. Intrarea în grup e gratuită; ca să creezi un grup îți trebuie Pro. Doar cei care au codul tău pot vedea grupul, iar acesta expiră după 12 ore, dacă gazda nu îl prelungește.",
-  "faq.q16": "Ce este SweepTrack Radar?",
-  "faq.a16": "SweepTrack Radar este o aplicație separată pentru Android, destinată ieșirilor în grup. O persoană creează grupul, iar ceilalți intră gratuit din Radar sau SweepTrack Pro. Atinge un coleg ca să vezi la ce distanță se află sau marchează un loc de întâlnire pentru toți.",
   "featuretag.languages": "14 limbi",
   "featuretag.heatmap": "Hartă termică a acoperirii",
   "featuretag.measure": "Măsoară",
@@ -504,8 +502,6 @@
   "product.alt.return-here": "Fotografia monedei americane de argint de 10 cenți din 1853, locul descoperirii pe hartă și butonul Înapoi aici.",
   "product.alt.field-history": "West Field în septembrie, octombrie și noiembrie, grupate după dată.",
   "product.alt.unsorted-review": "A doua din trei descoperiri, cu fotografia unui nasture, locul de pe hartă, șase categorii și opțiunea de a sări peste.",
-  "radar.launch": "SweepTrack Radar este acum pe Google Play",
-  "radar.standalone": "Prietenii pot intra gratuit în grupul tău cu aplicația separată SweepTrack Radar pentru Android. Toți vedeți aceeași hartă live ca în SweepTrack Pro.",
   "radar.download": "Descarcă Radar de pe Google Play",
   "radar.explore": "Descoperă Radar"
 }

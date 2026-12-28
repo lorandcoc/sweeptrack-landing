@@ -2,7 +2,7 @@ import { getDictionary, type LocaleCode } from "@/lib/getDictionary";
 
 // Keep field questions first. Include any new entries below them automatically.
 const featured = [9, 10, 4, 8, 11, 13];
-const rest = [12, 7, 6, 2, 1, 15, 16, 3, 14, 5];
+const rest = [12, 7, 6, 2, 1, 15, 3, 14, 5];
 const SUPPORT_EMAIL = "support@sweeptrack.pro";
 
 export default function FAQ({ locale }: { locale: LocaleCode }) {

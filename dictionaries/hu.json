@@ -357,8 +357,6 @@
   "faq.a14": "Az útpontok a saját mentett helyeid a térképen. Tartsd nyomva bárhol a térképet, hogy letegyél egyet, vagy adj hozzá egyet ott, ahol állsz. Adj neki nevet, jegyzeteket és a 11 kategória egyikét: történelmi épület, régi kút, híd, csatatér, tanya, templom, alap, ösvény, engedély referencia, később megnézni vagy egyéb. Minden kategóriának saját színe és szimbóluma van a térképen. Nyiss meg egy útpontot, hogy lásd a távolságát és irányát tőled, navigálj oda a térképalkalmazásoddal, vagy oszd meg. Az útpontok kereshetők, kategória szerint szűrhetők és GPX, KML vagy CSV formátumba exportálhatók, és a Felhő mentés is tartalmazza őket. Az ingyenes verzió 5-öt tárol; a Pro-ban korlátlan. Csak a tieid, és elkülönülnek azoktól a pinektől, amelyeket a Radar-csoportod megoszt.",
   "faq.q15": "Láthatom az egész fémkereső csoportomat egy élő térképen?",
   "faq.a15": "Igen, erre való a Radar, a SweepTrack Pro beépített része. Koppints a Radar gombra a térképen: egy ember elindít egy csoportot, és megoszt egy 8 karakteres kódot vagy egy QR-kódot; mindenki, aki csatlakozik, ugyanazon az élő térképen jelenik meg a nevével, távolságával és irányával, nagyjából 30 másodpercenként frissülve. A csoport megoszthat pineket (Ásás, Találat, Találkozási pont, Veszély), kijelölhet egy bázist ott, ahol az autók állnak, küldhet gyorsüzeneteket, például „Úton vagyok” vagy „Találtam valamit!”, követhet egy iránynyilat bárkihez, és SOS-t adhat le, amely a helyzeteddel együtt mindenkit riaszt. A napfényjelző megmutatja, mikor indulj, hogy sötétedés előtt visszaérj a bázisra. A csatlakozás ingyenes; csoport indításához Pro kell. A csoportot csak azok látják, akiknek megvan a kódod, és 12 óra után lejár, hacsak az indítója meg nem hosszabbítja.",
-  "faq.q16": "Mi az a SweepTrack Radar?",
-  "faq.a16": "A SweepTrack Radar önálló Android-alkalmazás csoportos kirándulásokhoz. Egy ember létrehozza a csoportot, a többiek pedig ingyen csatlakozhatnak a Radar vagy a SweepTrack Pro alkalmazásból. Koppints egy társadra a távolság megtekintéséhez, vagy jelölj ki közös találkozóhelyet.",
   "featuretag.languages": "14 nyelv",
   "featuretag.heatmap": "Lefedettségi hőtérkép",
   "featuretag.measure": "Mérés",
@@ -504,8 +502,6 @@
   "product.alt.return-here": "Az 1853-as ezüst tízcentes fényképe, a lelőhely a térképen és a visszatérésre szolgáló gomb.",
   "product.alt.field-history": "Szeptemberben, októberben és novemberben, dátum szerint csoportosítva.",
   "product.alt.unsorted-review": "A három lelet közül a második. Egy ruhagomb fényképe, a lelőhely, hat kategória és a kihagyás lehetősége.",
-  "radar.launch": "A SweepTrack Radar már elérhető a Google Playen",
-  "radar.standalone": "Barátaid ingyen csatlakozhatnak a csoportodhoz a különálló SweepTrack Radar Android-alkalmazással. Ugyanazt az élő térképet látjátok, mint a SweepTrack Próban.",
   "radar.download": "Radar a Google Playen",
   "radar.explore": "A Radar felfedezése"
 }
