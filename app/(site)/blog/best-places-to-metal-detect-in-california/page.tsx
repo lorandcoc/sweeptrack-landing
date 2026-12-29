@@ -1,63 +1,24 @@
-import { blogMeta, articleJsonLd } from "@/lib/blog-meta";
-import BlogPostFrame from "@/components/BlogPostFrame";
+import { locationArticle } from "@/components/field/LocationArticle";
 
-const SLUG = "best-places-to-metal-detect-in-california";
-const TITLE = "Best Places to Metal Detect in California";
-const DESCRIPTION = "Where to metal detect in California: Gold Rush sites and mining towns, 800 miles of beaches, river beds, and desert ghost towns, plus the state's detecting laws.";
-const IMAGE = "/screenshots/session-map.webp";
-const PUBLISHED = "2026-01-20";
+const guide = locationArticle(
+  "best-places-to-metal-detect-in-california",
+  "Check a California beach or inland site, understand Auburn’s detector order and plan a search for a lost ring with the land manager.",
+  "2 min",
+);
+export const metadata = guide.metadata;
 
-export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });
-
-export default function Post() {
+export default function Page() {
+  const Article = guide.Article;
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd({ slug: SLUG, title: TITLE, description: DESCRIPTION, image: IMAGE, publishedDate: PUBLISHED })) }}
-      />
-      <BlogPostFrame
-        title={TITLE}
-        category="location"
-        readTime="5 min"
-        publishedDate={PUBLISHED}
-        relatedGuides={[
-          { href: "/blog/where-to-metal-detect-near-me", title: "Where to Metal Detect Near Me" },
-          { href: "/blog/metal-detecting-for-beginners", title: "Metal Detecting for Beginners" },
-        ]}
-      >
-          <p>California&apos;s history runs from Spanish missions to the Gold Rush to Hollywood, and the detecting opportunities match that range. The challenge isn&apos;t finding interesting places: it&apos;s navigating a patchwork of land management agencies, each with their own rules.</p>
-
-          <h2>Gold Rush Era Sites</h2>
-          <p>The Sierra Nevada foothills are dotted with former mining camps, supply towns, and stagecoach stops from the 1849 Gold Rush and the decades that followed. Many of these sites are on Bureau of Land Management (BLM) land, which generally allows casual metal detecting. Old mining towns produced coins, tokens, buttons, and everyday items that are still in the ground. Research historical mining district maps to find promising areas.</p>
-
-          <h2>Beaches</h2>
-          <p>California has over 800 miles of coastline. Southern California beaches near tourist areas are excellent for modern coins and jewelry, especially after summer weekends. Northern California beaches tend to be less crowded but have their own charm: storms can expose old shipwreck material along the rugged coast. Rules vary by beach: some city and county beaches allow detecting, while state beaches generally prohibit it.</p>
-
-          <h2>Old Mining Towns</h2>
-          <p>Beyond the Gold Rush, California had silver, copper, and borax mining booms that created and abandoned dozens of towns. Many desert mining towns in eastern California are remarkably well-preserved due to the dry climate. Ghost town sites on BLM land are generally accessible, but always verify land status before detecting.</p>
-
-          <h2>River Beds</h2>
-          <p>Metal detecting and gold panning overlap significantly in California. Rivers that carried gold also carried coins, tools, and equipment lost by miners. When water levels drop in late summer, exposed gravel bars and river banks become accessible. Some river areas fall under mining claims: check for active claims before detecting.</p>
-
-          <h2>Desert Ghost Towns</h2>
-          <p>The Mojave and Colorado deserts have ghost towns from mining, railroad, and military eras. The dry desert climate preserves metal objects well. These areas are remote: bring plenty of water, tell someone where you&apos;re going, and carry offline maps. Cell service is often nonexistent.</p>
-
-          <h2>What the Law Says</h2>
-          <ul>
-            <li>State parks and state beaches generally prohibit metal detecting</li>
-            <li>BLM land generally allows casual hobby detecting</li>
-            <li>National parks and national monuments prohibit detecting under ARPA</li>
-            <li>National forests prohibit detecting for archaeological artifacts</li>
-            <li>City and county beaches and parks vary: check local rules</li>
-            <li>Active mining claims are off-limits without the claim holder&apos;s permission</li>
-            <li>Private land requires landowner permission</li>
-          </ul>
-
-          <p className="post-note">
-            <strong>Disclaimer:</strong> Laws and regulations change. This article is for general information only and does not constitute legal advice. Always verify current rules with local authorities before detecting at any location.
-          </p>
-      </BlogPostFrame>
-    </>
+    <Article>
+      <p>For a first outing in California, try a recently used private yard with written permission or ask a local beach manager about a small section of dry sand. Get the name of the managing agency before choosing a spot. A town name on a map can cover several differently managed beaches.</p>
+      <h2>Check where the beach changes hands</h2>
+      <p>Choose two obvious landmarks, such as a ramp and the nearest lifeguard tower. Send the manager a marked photo and ask if both ends are within its boundary. Ask separately about a hand scoop, wet sand, closed habitat and returning lost property. If only the dry sand is confirmed, stop short of the waterline even at low tide.</p>
+      <h2>Read the posted order inland</h2>
+      <p>The <a href="https://www.parks.ca.gov/pages/502/files/690-053-2026%20Metal%20Detectors%20-%20Auburn.pdf#page=1">Auburn State Recreation Area order (PDF)</a> illustrates why a check before driving matters. It restricts possession as well as use and specifies limited exceptions, including transport in a vehicle on a public road. Read the current order for your destination. A transport exception does not authorize a search along a trail.</p>
+      <h2>Helping someone recover a ring</h2>
+      <p>Have the owner retrace the last few minutes before the loss. Mark the towel, the path to the exit and where they handled their keys. Choose the smallest confirmed area and ask who should receive the ring. If the route crosses into another unit, finish the agreed patch and speak to the other manager before continuing.</p>
+      <p>For public lands farther inland, check the <a href="https://www.blm.gov/Learn/Can-I-Keep-This">BLM collecting guide</a> and contact the local field office. Avoid historic workings and leave possible cultural objects in place.</p>
+    </Article>
   );
 }

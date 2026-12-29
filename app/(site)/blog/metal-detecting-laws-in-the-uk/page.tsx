@@ -1,76 +1,28 @@
-import { blogMeta, articleJsonLd } from "@/lib/blog-meta";
-import BlogPostFrame from "@/components/BlogPostFrame";
+import { locationArticle } from "@/components/field/LocationArticle";
 
-const SLUG = "metal-detecting-laws-in-the-uk";
-const TITLE = "Metal Detecting Laws in the UK";
-const DESCRIPTION = "The UK has one of the best legal frameworks for metal detecting. What you need to know about the Treasure Act, PAS, and landowner permissions.";
-const IMAGE = "/screenshots/permission-vault.webp";
-const PUBLISHED = "2026-03-12";
+const guide = locationArticle(
+  "metal-detecting-laws-in-the-uk",
+  "Check metal detecting permissions, protected sites and reporting routes in England, Wales, Scotland and Northern Ireland before your next outing.",
+  "3 min",
+);
+export const metadata = guide.metadata;
 
-export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });
-
-export default function Post() {
+export default function Page() {
+  const Article = guide.Article;
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd({ slug: SLUG, title: TITLE, description: DESCRIPTION, image: IMAGE, publishedDate: PUBLISHED })) }}
-      />
-      <BlogPostFrame
-        title={TITLE}
-        category="location"
-        readTime="6 min"
-        publishedDate={PUBLISHED}
-        relatedGuides={[
-          { href: "/blog/metal-detecting-permission-letter-template", title: "Permission Letter Template" },
-          { href: "/blog/logging-finds-photo-video-audio", title: "Logging Finds with Photo, Video & Audio" },
-        ]}
-      >
-          <p>The United Kingdom is widely considered one of the best countries in the world for metal detecting. The legal framework is clear, the reporting system is well-established, and the hobby is actively encouraged as a way to contribute to archaeological knowledge. But there are rules, and breaking them carries serious consequences.</p>
-
-          <h2>The Treasure Act 1996</h2>
-          <p>The Treasure Act 1996 (which applies to England, Wales, and Northern Ireland) defines what counts as &ldquo;treasure&rdquo; and requires you to report qualifying finds. Under the Act, treasure includes:</p>
-          <ul>
-            <li>Any metallic object other than a coin that is at least 300 years old and has at least 10% precious metal content</li>
-            <li>Any group of two or more metallic objects (coins or otherwise) from the same find that are at least 300 years old</li>
-            <li>Any object found in association with a treasure item</li>
-          </ul>
-          <p>If you find something that qualifies, you are legally required to report it to your local coroner within 14 days. Failure to report is a criminal offense. If a museum wants the item, you and the landowner share a reward based on the item&apos;s market value.</p>
-
-          <h2>The Portable Antiquities Scheme (PAS)</h2>
-          <p>The PAS is a voluntary recording scheme run by the British Museum. Even if your find doesn&apos;t qualify as treasure, reporting it to your local Finds Liaison Officer (FLO) helps build a national database of archaeological objects. This data is used by researchers, historians, and planners. Reporting to the PAS is encouraged but not legally required for non-treasure finds.</p>
-          <p>The PAS is one of the reasons the UK detecting community has such a positive relationship with archaeologists. The system works because detectorists report finds, and the data contributes to public knowledge.</p>
-
-          <h2>Landowner Permission</h2>
-          <p>You must have the landowner&apos;s permission before detecting on any land in the UK. This is non-negotiable. Most experienced detectorists have written agreements that specify:</p>
-          <ul>
-            <li>Permission to detect on specific fields or areas</li>
-            <li>How finds will be split (typically 50/50 for any treasure reward)</li>
-            <li>Responsibility for reporting treasure finds</li>
-            <li>Agreement to follow the Code of Practice for Responsible Metal Detecting</li>
-          </ul>
-
-          <h2>Scheduled Monuments</h2>
-          <p>It is a criminal offense to metal detect on a Scheduled Monument without consent from Historic England (or the equivalent bodies in Scotland, Wales, and Northern Ireland). Scheduled Monuments include ancient burial sites, Roman forts, medieval castles, and thousands of other protected sites. Penalties are severe. Always check whether a site is scheduled before detecting: the National Heritage List for England has a searchable map.</p>
-
-          <h2>The Code of Practice</h2>
-          <p>The Code of Practice for Responsible Metal Detecting in England and Wales sets out standards that responsible detectorists follow:</p>
-          <ul>
-            <li>Always get landowner permission</li>
-            <li>Record your find locations accurately</li>
-            <li>Report all treasure finds within 14 days</li>
-            <li>Report non-treasure finds to the PAS</li>
-            <li>Leave the land as you found it: fill all holes</li>
-            <li>Do not detect on Scheduled Monuments or protected sites</li>
-          </ul>
-
-          <h2>Scotland</h2>
-          <p>Scotland has a separate legal framework. The Treasure Trove system in Scotland claims all ownerless objects of antiquity for the Crown, regardless of metal content or age. All archaeological finds must be reported to the Treasure Trove Unit. This is broader than the Treasure Act in England and Wales.</p>
-
-          <p className="post-note">
-            <strong>Disclaimer:</strong> Laws and regulations change. This article is for general information only and does not constitute legal advice. Always verify current rules with local authorities before detecting at any location.
-          </p>
-      </BlogPostFrame>
-    </>
+    <Article>
+      <p>First identify the UK nation and the person who can grant access. Before agreeing to a weekend visit, ask the owner or occupier to mark the land you can enter. Write down who can recover objects, which tools are acceptable and how you will share the record of a find.</p>
+      <h2>England and Wales</h2>
+      <p>Check protected status before accepting an invitation. A public footpath through a field is a poor guide to its boundaries. In England, using a detector on a scheduled monument requires <a href="https://historicengland.org.uk/advice/planning/consents/section42-consent">Section 42 consent</a>. For Wales, check <a href="https://cadw.gov.wales/advice-support/historic-assets/scheduled-monuments/metal-detecting">Cadw’s metal detecting guidance</a>. Leave protected ground out of your plan unless the responsible authority has cleared the proposed activity.</p>
+      <p>If a find might qualify as treasure, use the <a href="https://www.gov.uk/treasure">GOV.UK reporting instructions</a> immediately. The guidance sets a 14-day reporting window from discovery or from realising it may qualify. Check the named reporting contact for England or Wales. Keep the findspot private and record the time and ground conditions.</p>
+      <h2>The Portable Antiquities Scheme</h2>
+      <p>Read the <a href="https://beacons-npa.gov.uk/planning/heritage2/metal-detecting-and-archaeology-guidance/">responsible detecting guidance</a> with your permission agreement. For a possible archaeological find, note the precise findspot, depth and surrounding material without disturbing the deposit further. Keep the notes for the appropriate finds contact. Voluntary recording through the Portable Antiquities Scheme and mandatory treasure reporting are separate steps.</p>
+      <h2>Scotland</h2>
+      <p>Read the <a href="https://treasuretrovescotland.co.uk/information/information-for-finders/">Treasure Trove Unit’s instructions for finders</a> before your visit. Obtain landowner permission and keep the Scottish reporting route handy. Report portable antiquities of archaeological, cultural or historical significance to the unit. Ask about possible archaeological objects even when they are made of an ordinary metal.</p>
+      <h2>Northern Ireland</h2>
+      <p>The <a href="https://www.communities-ni.gov.uk/articles/guide-metal-detecting-archaeology-and-law">Department for Communities</a> explains restrictions on possessing detecting devices at scheduled and State Care sites, and the excavation licence needed to search for archaeological objects. Ask the Historic Environment Division about your proposed activity before bringing equipment.</p>
+      <h2>A useful detail for your agreement</h2>
+      <p>If the owner says “the field behind the barn”, ask them to draw the line along the hedge and identify the correct gate. Agree on how to reach them during the visit and how to stop work if you encounter a possible archaeological deposit.</p>
+    </Article>
   );
 }

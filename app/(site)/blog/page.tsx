@@ -1,3 +1,4 @@
+import { ResourceLinks } from "@/components/field/NextStep";
 import GuidesIndex from "./GuidesIndex";
 import FieldNotesList from "./FieldNotesList";
 import { socialImage } from "@/lib/social";
@@ -47,7 +48,7 @@ export default function BlogIndexPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogLd) }}
       />
-      <GuidesIndex fieldNotes={<FieldNotesList />} />
+      <GuidesIndex fieldNotes={<><ResourceLinks /><FieldNotesList /></>} />
     </>
   );
 }

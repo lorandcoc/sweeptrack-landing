@@ -1,65 +1,35 @@
-import { blogMeta, articleJsonLd } from "@/lib/blog-meta";
-import BlogPostFrame from "@/components/BlogPostFrame";
+import { locationArticle } from "@/components/field/LocationArticle";
+import Link from "next/link";
+import StateFinder from "@/components/field/StateFinder";
+import { extendedStates, guideFor } from "@/lib/detectingStates";
 
-const SLUG = "metal-detecting-laws-in-the-us";
-const TITLE = "Metal Detecting Laws in the US";
-const DESCRIPTION = "Metal detecting laws in the US explained: ARPA on federal land, national parks, BLM, state and city parks, beaches, and private land with permission.";
-const IMAGE = "/screenshots/permission-vault.webp";
-const PUBLISHED = "2026-03-15";
+const guide = locationArticle(
+  "metal-detecting-laws-in-the-us",
+  "Search all 50 states for metal detecting rules, park contacts, permits and boundary maps. Check who manages your beach, park or private field before leaving.",
+  "5 min",
+);
+export const metadata = guide.metadata;
 
-export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });
-
-export default function Post() {
+export default function Page() {
+  const Article = guide.Article;
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd({ slug: SLUG, title: TITLE, description: DESCRIPTION, image: IMAGE, publishedDate: PUBLISHED })) }}
-      />
-      <BlogPostFrame
-        title={TITLE}
-        category="location"
-        readTime="6 min"
-        publishedDate={PUBLISHED}
-        relatedGuides={[
-          { href: "/blog/metal-detecting-permission-letter-template", title: "Permission Letter Template" },
-          { href: "/blog/metal-detecting-laws-in-the-uk", title: "Metal Detecting Laws in the UK" },
-        ]}
-      >
-          <p>There is no single federal law that bans metal detecting across the United States. Instead, you&apos;re dealing with a patchwork of federal, state, county, and city regulations that vary wildly depending on where you are. The short version: private land with permission is always safest. Everything else requires research.</p>
-
-          <h2>Federal Land: ARPA</h2>
-          <p>The Archaeological Resources Protection Act (ARPA) of 1979 is the big one. It prohibits the excavation, removal, or damage of archaeological resources on federal or tribal land without a permit. Archaeological resources are defined as items of human origin that are at least 100 years old. Penalties can reach $100,000 in fines and imprisonment for first offenses.</p>
-          <p>In practice, this means detecting for modern items (coins, jewelry) on federal land may be technically allowed in some areas, but recovering anything historical is illegal. The line between &ldquo;modern coin&rdquo; and &ldquo;archaeological resource&rdquo; can be blurry in the field.</p>
-
-          <h2>National Parks</h2>
-          <p>Metal detecting is prohibited in all units of the National Park System. This includes national parks, national monuments, national battlefields, national seashores, and other NPS-managed areas. No exceptions for hobby detecting. Penalties are enforced.</p>
-
-          <h2>National Forests</h2>
-          <p>National forests are managed by the US Forest Service, not the National Park Service. The rules vary by forest and district. Some national forests allow casual hobby metal detecting in non-sensitive areas. Others restrict or prohibit it entirely. Always check with the specific ranger district before detecting in a national forest.</p>
-
-          <h2>BLM Land</h2>
-          <p>Bureau of Land Management (BLM) land generally allows casual hobby metal detecting, as long as you&apos;re not disturbing archaeological resources. BLM manages millions of acres of public land, primarily in western states. This can be excellent detecting territory, especially near old mining sites and ghost towns. Verify with the local BLM office before you go.</p>
-
-          <h2>State Parks</h2>
-          <p>Most state parks prohibit metal detecting. Some states have exceptions or permit systems, but the general rule is: assume state parks are off-limits unless you can confirm otherwise with the specific park&apos;s management.</p>
-
-          <h2>County and City Parks</h2>
-          <p>This is where it gets truly local. Some counties and cities allow detecting in their parks. Others prohibit it. Some require permits. Some have seasonal restrictions. The only way to know is to contact the specific parks department and ask. Many detectorists have had success getting permission by attending city council meetings or working with parks directors directly.</p>
-
-          <h2>Beaches</h2>
-          <p>Public ocean beaches are generally the most detecting-friendly public land in the US. Most coastal communities allow detecting on public beaches, though some have restrictions on digging tools or hours. Freshwater beaches and lakeshores may have different rules. Always check local ordinances.</p>
-
-          <h2>Private Land</h2>
-          <p>Private land with the landowner&apos;s explicit permission is always the safest and most productive place to detect. There are no federal restrictions on detecting on private land (assuming the land doesn&apos;t contain registered archaeological sites). Get permission in writing, agree on how finds will be handled, and you&apos;re good to go. SweepTrack Pro&apos;s Permission Vault keeps a record of the permission on your phone, with the landowner&apos;s details, the permit dates and a signature the landowner draws on the screen (the free version holds one permission). With Pro it also generates a request letter as a PDF with a signature box, and the signed copy is proof you can carry in the field.</p>
-
-          <h2>State-by-State Variation</h2>
-          <p>Beyond federal law, individual states have their own archaeological protection statutes. Some states are quite permissive (Texas has no state-level ban). Others have strict heritage protection laws (Virginia enforces the Virginia Antiquities Act on state land). Always research the specific state&apos;s rules before detecting there.</p>
-
-          <p className="post-note">
-            <strong>Disclaimer:</strong> Laws and regulations change. This article is for general information only and does not constitute legal advice. Always verify current rules with local authorities before detecting at any location.
-          </p>
-      </BlogPostFrame>
-    </>
+    <Article>
+      <p>Start with the exact piece of land you want to search. A state park, a county beach and a federal recreation area can share one stretch of shoreline. Each manager may have a different answer about carrying a detector, digging and keeping a find.</p>
+      <p><a href="#state-guide">Find your state ↓</a> or go to a full field guide.</p>
+      <nav aria-label="State field guides" className="flex flex-wrap gap-x-5 gap-y-2 text-base">
+        {extendedStates.map(name => <Link key={name} href={guideFor(name)}>{name}</Link>)}
+      </nav>
+      <h2>Which office should I call?</h2>
+      <p><strong>City, county or state park.</strong> Look for a name on the entrance sign or permit page. Ask for the current map and check whether the permission covers a scoop or probe. A park pass on its own tells you little about those activities.</p>
+      <p><strong>Private property.</strong> Identify who can authorize entry. Mark the approach, the area to search and any excluded buildings on a sketch. Agree on a return date, a way to restore the surface and what to do if you recover a personal item. Check heritage and environmental restrictions separately.</p>
+      <p><strong>Federal land.</strong> Leave detectors out of national parks. Read the <a href="https://www.nps.gov/subjects/archeology/guidelines-for-visiting.htm">National Park Service guidance</a> before you travel. On land managed by the Bureau of Land Management, check with the field office and review <a href="https://www.blm.gov/Learn/Can-I-Keep-This">what you may collect</a>. Leave archaeological objects in place and tell the manager privately.</p>
+      <h2>What about national forests?</h2>
+      <p>Tell the ranger district what you hope to recover. Looking for a recently dropped wedding band at a developed recreation site raises different questions from mineral prospecting. Use the <a href="https://www.fs.usda.gov/media/239311#page=1">Forest Service detector guidance (PDF)</a> to identify the activity, then check local closures and any existing mineral claims with the district.</p>
+      <p>The <a href="https://www.nps.gov/subjects/archeology/archaeological-resources-protection-act.htm">Archaeological Resources Protection Act</a> protects archaeological resources on public and Indian lands within its scope. Keep possible sites out of a recreational search. For tribal land, contact the tribal authority directly about access and respect its decisions.</p>
+      <h2>How to ask about a small area</h2>
+      <p>“I’m hoping to look for modern coins on the dry sand between the two access ramps on Saturday morning. Can I bring a detector there and use a small hand scoop? Is there a permit, a boundary map or a lost-property procedure?”</p>
+      <p>Keep the answer with the date, office name and a copy of the map. A closed gate, a new sign or an uncertain boundary is a reason to pause and check again.</p>
+      <StateFinder />
+    </Article>
   );
 }

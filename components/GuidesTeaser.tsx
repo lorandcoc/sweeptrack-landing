@@ -17,6 +17,10 @@ export default function GuidesTeaser({ locale }: { locale: LocaleCode }) {
     { href: "/blog/metal-detecting-permission-letter-template", title: d["product.guideLetter"] },
   ];
   if (locale === "en") {
+    guides.unshift(
+      { href: "/blog/metal-detecting-laws-in-the-us", title: "Where to Metal Detect by US State" },
+      { href: "/tools", title: "Free Metal Detecting Tools" },
+    );
     for (const note of FIELD_NOTES.filter(({ slug }) => ["metal-detector-target-id-numbers", "how-to-grid-a-field-metal-detecting"].includes(slug))) {
       guides.push({ href: "/blog/" + note.slug, title: note.title });
     }

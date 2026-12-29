@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { tools, toolsPath, toolAlternates } from "@/lib/fieldTools";
 import { fieldIds } from "@/lib/fieldFeatures";
 import { fieldVideo } from "@/lib/fieldVideos";
 import { POSTS } from "@/lib/posts";
@@ -26,6 +27,11 @@ function variants(suffix: string, priority: number, changeFrequency: "weekly" | 
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    ...[undefined, ...tools].map(tool => ({
+      url: BASE + toolsPath + (tool ? "/" + tool.slug : ""),
+      lastModified: "2026-12-29",
+      alternates: { languages: toolAlternates(tool?.key) },
+    })),
     ...variants("", 0.9),
     ...PRODUCTS.flatMap((page) => {
       if (page === "trust") return variants("/trust", 0.5, "yearly");

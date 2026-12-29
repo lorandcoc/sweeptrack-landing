@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { NextStep } from "@/components/field/NextStep";
 import { localHref } from "@/lib/productPaths";
 import { useI18n } from "@/lib/i18n";
 import GooglePlayButton from "./GooglePlayButton";
@@ -36,6 +38,7 @@ export default function BlogPostFrame({
   romanianUrl?: string;
   children: React.ReactNode;
 }) {
+  const slug = usePathname()?.split("/").pop() ?? "";
   const { t, locale } = useI18n();
   // Format the publish date using whatever locale the chrome is rendering in.
   const shownDate = updatedDate ?? publishedDate;
@@ -70,6 +73,7 @@ export default function BlogPostFrame({
         </header>
 
         <div className="post-body mt-10">{children}</div>
+        <NextStep slug={slug} />
 
         <aside className="mt-16 border-t border-hairline pt-8">
           <p className="text-lg leading-relaxed text-muted">

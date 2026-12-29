@@ -1,64 +1,24 @@
-import { blogMeta, articleJsonLd } from "@/lib/blog-meta";
-import BlogPostFrame from "@/components/BlogPostFrame";
+import { locationArticle } from "@/components/field/LocationArticle";
 
-const SLUG = "best-places-to-metal-detect-in-ohio";
-const TITLE = "Best Places to Metal Detect in Ohio";
-const DESCRIPTION = "Where to metal detect in Ohio: Civil War camps, canal towpaths, old farmsteads, Lake Erie beaches, county fairgrounds, and schoolhouse sites, plus Ohio's detecting laws.";
-const IMAGE = "/screenshots/session-map.webp";
-const PUBLISHED = "2026-01-26";
+const guide = locationArticle(
+  "best-places-to-metal-detect-in-ohio",
+  "Use Ohio’s sand beach and mowed area rules, see the campground exception and learn when a state park manager’s written permission is needed.",
+  "2 min",
+);
+export const metadata = guide.metadata;
 
-export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });
-
-export default function Post() {
+export default function Page() {
+  const Article = guide.Article;
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd({ slug: SLUG, title: TITLE, description: DESCRIPTION, image: IMAGE, publishedDate: PUBLISHED })) }}
-      />
-      <BlogPostFrame
-        title={TITLE}
-        category="location"
-        readTime="5 min"
-        publishedDate={PUBLISHED}
-        relatedGuides={[
-          { href: "/blog/how-to-use-old-maps-for-metal-detecting", title: "How to Use Old Maps for Metal Detecting" },
-          { href: "/blog/metal-detecting-permission-letter-template", title: "Permission Letter Template" },
-        ]}
-      >
-          <p>Ohio sits at a crossroads of American history. Civil War camps, Underground Railroad routes, canal-era commerce, and over two centuries of farming have left artifacts scattered across the state. There&apos;s no state-level ban on metal detecting, making it a solid choice for the hobby: if you know where to look.</p>
-
-          <h2>Civil War Era Sites</h2>
-          <p>Ohio was a major staging area for Union forces, and Morgan&apos;s Raid in 1863 left a trail across the southern part of the state. Old encampment sites, training grounds, and areas along the raid route can produce buttons, bullets, buckles, and camp items. These sites are almost always on private land now: get permission from the landowner and do your historical research first.</p>
-
-          <h2>Old Canal Towpaths</h2>
-          <p>The Ohio &amp; Erie Canal and Miami &amp; Erie Canal were major commercial arteries in the 1800s. Towns along these canals thrived for decades before railroads replaced them. Old towpath routes, lock sites, and former canal towns are excellent detecting territory. Many towpath areas are now public trails: check local rules before detecting.</p>
-
-          <h2>Farmland</h2>
-          <p>Ohio has been continuously farmed since the late 1700s. Old farmsteads, especially those with original homestead cabins or one-room schoolhouse sites, can produce colonial and early American coins, buttons, and household items. After plowing in spring and fall, freshly turned fields bring targets to the surface. Always get the farmer&apos;s permission first.</p>
-
-          <h2>Lake Erie Beaches</h2>
-          <p>Lake Erie&apos;s public beaches see heavy summer traffic. After holiday weekends, the sand is full of dropped coins, jewelry, and sunglasses. Detecting early in the morning before beachgoers arrive is most productive. Some municipal beaches have specific rules: check before you dig.</p>
-
-          <h2>County Fairgrounds and Gathering Spots</h2>
-          <p>Ohio has dozens of county fairs with histories stretching back over 100 years. Old fairground sites, picnic groves, and church gathering areas accumulate lost items over decades. Some fairgrounds allow detecting during the off-season: ask the fair board.</p>
-
-          <h2>Old Schoolhouse Sites</h2>
-          <p>Ohio once had thousands of one-room schoolhouses scattered across rural areas. Most are gone now, but the sites remain: often marked only by a slight clearing or foundation stones. Children dropped coins, pencils, buttons, and toys in these schoolyards for decades. Historical county maps show where these schools stood.</p>
-
-          <h2>What the Law Says</h2>
-          <ul>
-            <li>No state-level law prohibits metal detecting in Ohio</li>
-            <li>Ohio state parks prohibit metal detecting</li>
-            <li>City and county parks vary: check with the local parks department</li>
-            <li>ARPA applies on federal land (national forests, federal property)</li>
-            <li>Private land with landowner permission is always the safest option</li>
-          </ul>
-
-          <p className="post-note">
-            <strong>Disclaimer:</strong> Laws and regulations change. This article is for general information only and does not constitute legal advice. Always verify current rules with local authorities before detecting at any location.
-          </p>
-      </BlogPostFrame>
-    </>
+    <Article>
+      <p>For an Ohio state park outing, a sand beach or qualifying mowed area is a useful starting point. Check who manages the land first. A Lake Erie city beach needs a separate check with the city, even if a nearby state park has similar terrain.</p>
+      <h2>Which lawns count?</h2>
+      <p><a href="https://codes.ohio.gov/ohio-administrative-code/rule-1501%3A46-7-08">Ohio Administrative Code 1501:46-7-08</a> allows detector use in sand beach areas and certain mowed areas. It excludes mowed ground associated with golf courses, rental facilities and campgrounds from that general provision. Other areas on the division’s lands or waters require advance written permission from the area manager.</p>
+      <p>Imagine a lawn running from a day-use car park to the first row of campsites. The grass can look identical throughout. Mark the proposed strip on the park map and ask where the campground starts. If you cannot tell, leave the uncertain section out.</p>
+      <h2>Before recovering a signal</h2>
+      <p>Read the <a href="https://ohiodnr.gov/rules-and-regulations/rules-and-regulations-by-division/state-parks-and-watercraft/ohio-state-park-rules/allowable-activities-state-parks">Ohio DNR activity guidance</a> and check local notices. You must restore disturbed ground immediately as close as possible to its prior condition. If you cannot do that with the permitted tools, leave the signal.</p>
+      <h2>Moving onto a farm</h2>
+      <p>For an invited visit, agree which side of a fence to use, which crops to avoid and where to park. Check whether a lane or towpath along the boundary has a separate manager. Keep that strip off your route until you know.</p>
+    </Article>
   );
 }

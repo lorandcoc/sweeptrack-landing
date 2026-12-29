@@ -1,65 +1,35 @@
-import { blogMeta, articleJsonLd } from "@/lib/blog-meta";
-import BlogPostFrame from "@/components/BlogPostFrame";
+import { locationArticle } from "@/components/field/LocationArticle";
 
-const SLUG = "metal-detecting-laws-in-australia";
-const TITLE = "Metal Detecting Laws in Australia";
-const DESCRIPTION = "Australian metal detecting laws vary by state. What you need to know about heritage acts, Aboriginal heritage protection, and where you can legally detect.";
-const IMAGE = "/screenshots/permission-vault.webp";
-const PUBLISHED = "2026-03-09";
+const guide = locationArticle(
+  "metal-detecting-laws-in-australia",
+  "Compare beach detecting with mineral prospecting. Find land access, fossicking licence and miner’s right guidance for Queensland, Victoria and Western Australia.",
+  "3 min",
+);
+export const metadata = guide.metadata;
 
-export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });
-
-export default function Post() {
+export default function Page() {
+  const Article = guide.Article;
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd({ slug: SLUG, title: TITLE, description: DESCRIPTION, image: IMAGE, publishedDate: PUBLISHED })) }}
-      />
-      <BlogPostFrame
-        title={TITLE}
-        category="location"
-        readTime="5 min"
-        publishedDate={PUBLISHED}
-        relatedGuides={[
-          { href: "/blog/metal-detecting-laws-in-the-us", title: "Metal Detecting Laws in the US" },
-          { href: "/blog/metal-detecting-permission-letter-template", title: "Permission Letter Template" },
-        ]}
-      >
-          <p>Australia has some of the most varied metal detecting laws in the world. What&apos;s perfectly legal in one state can carry severe penalties in another. The overlap between metal detecting and gold prospecting adds another layer of complexity. If you&apos;re detecting in Australia, you absolutely must know the rules for the specific state or territory you&apos;re in.</p>
-
-          <h2>Aboriginal Heritage Protection</h2>
-          <p>This is the most important section of this article. Every state and territory in Australia has legislation protecting Aboriginal and Torres Strait Islander heritage sites and objects. Penalties for disturbing Aboriginal heritage can be severe: including significant fines and imprisonment. These protections apply on all land types, including private land. If you encounter any items or sites that may be of Aboriginal heritage significance, stop immediately and report the find to your state&apos;s heritage authority.</p>
-
-          <h2>Victoria</h2>
-          <p>Victoria is generally considered the most detecting-friendly state in Australia. The Miner&apos;s Right (now called a Fossicking Licence) is available for a small fee and allows you to prospect for gold and other minerals on Crown land and certain other areas. Many detectorists in Victoria focus on goldfield areas from the 1850s gold rush era. State forests and some Crown land are accessible with the appropriate licence. National parks are off-limits.</p>
-
-          <h2>New South Wales</h2>
-          <p>NSW has stricter heritage protection laws. The Heritage Act 1977 protects archaeological relics on all land, and you need an excavation permit to disturb any relic that is 50 years old or older: even on private land. This makes casual relic detecting significantly more restricted than in Victoria. Fossicking for gold is allowed in designated fossicking areas with a fossicking licence.</p>
-
-          <h2>Queensland</h2>
-          <p>Queensland has some of the strictest regulations. The Queensland Heritage Act 1992 protects archaeological artifacts, and the Fossicking Act 1994 governs mineral fossicking. You need a fossicking licence to use a metal detector on most land, and detecting is restricted in many areas. National parks, state forests, and heritage-listed areas are generally off-limits.</p>
-
-          <h2>Western Australia</h2>
-          <p>WA has vast areas of Crown land and a long gold mining history. A Miner&apos;s Right allows fossicking on certain Crown land. The Heritage Act 2018 protects heritage places and objects. Detecting on beaches for modern items is generally accepted, but always check local regulations. The remote outback areas of WA can be productive but require serious preparation for safety.</p>
-
-          <h2>South Australia, Tasmania, and Territories</h2>
-          <p>Each has its own heritage legislation and fossicking rules. South Australia requires a fossicking permit for Crown land. Tasmania has specific rules about detecting in state reserves. The ACT and NT have their own heritage protection frameworks. Research the specific jurisdiction before detecting.</p>
-
-          <h2>General Rules Across Australia</h2>
-          <ul>
-            <li>National parks are off-limits in every state and territory</li>
-            <li>Aboriginal heritage is protected everywhere: severe penalties apply</li>
-            <li>Beaches are generally OK for modern items in most states</li>
-            <li>Private land requires landowner permission</li>
-            <li>Crown land rules vary by state: check for fossicking licences</li>
-            <li>Historical relics (typically 50+ years old) have additional protections in most states</li>
-          </ul>
-
-          <p className="post-note">
-            <strong>Disclaimer:</strong> Laws and regulations change. This article is for general information only and does not constitute legal advice. Always verify current rules with local authorities before detecting at any location.
-          </p>
-      </BlogPostFrame>
-    </>
+    <Article>
+      <p>Tell the land manager whether you want to recover a modern loss or look for minerals. A licence for recreational prospecting answers a different question from a council’s rules for a beach. Start with the state, the purpose of the trip and the exact boundary.</p>
+      <h2>Looking for a ring on a beach</h2>
+      <p>Ask the council or reserve manager which area it controls. Describe the loss and the stretch between two access points. Ask about scoops, sand disturbance, dune closures and the handover of lost property. If a reserve borders the beach, check the access track as well.</p>
+      <h2>Victoria</h2>
+      <p>For mineral prospecting, check the <a href="https://earthresources.vic.gov.au/licensing-approvals?a=450967">Resources Victoria guide to recreational prospecting</a>. Check the miner’s right requirements and the list of permitted areas. Make sure a marked road on your map actually gives you a permitted route to the proposed area. Get the owner’s consent for private land.</p>
+      <h2>New South Wales</h2>
+      <p>For mineral fossicking in a state forest, begin with the <a href="https://www.service.nsw.gov.au/transaction/apply-for-a-permit-to-fossick-in-a-nsw-state-forest">Service NSW map and permit application</a>. Check the exact compartment before applying. A forest name can cover excluded areas, and other land tenures have separate arrangements.</p>
+      <h2>Queensland</h2>
+      <p>Use Queensland’s <a href="https://www.qld.gov.au/recreation/activities/areas-facilities/fossicking/licences-for-fossicking">fossicking licence page</a> and <a href="https://www.qld.gov.au/recreation/activities/areas-facilities/fossicking/designated-areas">area directory</a> together. Read the individual site conditions and the <a href="https://www.qld.gov.au/recreation/activities/areas-facilities/fossicking/rules/responsibilities">rules for equipment and restoration</a>. Confirm access arrangements with the landholder before travelling.</p>
+      <h2>Western Australia</h2>
+      <p>Follow the state’s <a href="https://www.wa.gov.au/service/natural-resources/mineral-resources/where-you-can-prospect-miners-right">land and tenure guide for a Miner’s Right</a>. Check the current tenure of each block. A granted exploration licence raises a separate question about a Section 40E permit. Get the answer before plotting a route across blocks.</p>
+      <h2>South Australia and Tasmania</h2>
+      <p>In <a href="https://energymining.sa.gov.au/industry/minerals-and-mining/exploration/fossicking">South Australia</a>, use the tenement map to identify current claims and leases. Check with the owner and the relevant tenement holder before entering. In <a href="https://www.mrt.tas.gov.au/prospecting_and_fossicking/fossicking_areas">Tasmania</a>, open the individual declared fossicking area record. Check the boundaries, entry route and permitted equipment before deciding whether a detector is appropriate.</p>
+      <h2>Northern Territory and ACT</h2>
+      <p>The <a href="https://fossicking.nt.gov.au/useful-information/information-bulletins/land-access">Northern Territory land access table</a> separates notice and consent requirements by tenure. Check them while there is still time to contact the holder. In the ACT, send <a href="https://www.parks.act.gov.au/contact-us">Parks and Conservation</a> the name of the reserve and ask about possession, use and disturbance before bringing a detector.</p>
+      <h2>Protect Aboriginal cultural heritage</h2>
+      <p>If you encounter a possible Aboriginal cultural place or object, leave it undisturbed. Keep the location private and contact the relevant heritage authority. Victoria’s <a href="https://www.firstpeoplesrelations.vic.gov.au/fact-sheet-aboriginal-quarries">guide to Aboriginal quarries</a> explains how the setting of even a small piece of stone can help tell a wider story.</p>
+      <h2>Before you leave coverage</h2>
+      <p>Save your access directions, permissions and the date of the map. Ask the manager about cultural heritage and restricted ground, and leave possible heritage objects in place. Repeat these checks each time you cross into another state or territory.</p>
+    </Article>
   );
 }

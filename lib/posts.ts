@@ -34,6 +34,7 @@ export interface PostMeta {
 
 export const POSTS: readonly PostMeta[] = [
   ...FIELD_NOTES,
+  { slug: "metal-detecting-laws-in-germany", title: "Metal Detecting in Germany by Federal State", publishedDate: "2026-12-29", category: "location" },
   // Guides
   { slug: "choosing-a-metal-detecting-app", title: "How to Choose a Field Companion App for Metal Detecting", publishedDate: "2026-12-29", category: "guides" },
   { slug: "how-to-use-old-maps-for-metal-detecting", title: "Old Maps for Metal Detecting: Where to Find Them Free", publishedDate: "2026-02-28", updatedDate: "2026-12-29", category: "guides" },
@@ -71,14 +72,14 @@ export const POSTS: readonly PostMeta[] = [
   { slug: "browsing-your-finds-photo-gallery", title: "Browsing Every Find Photo in One Gallery", publishedDate: "2026-06-24", updatedDate: "2026-11-25", category: "tutorials" },
 
   // Location / Laws
-  { slug: "best-places-to-metal-detect-in-texas", title: "Best Places to Metal Detect in Texas", publishedDate: "2026-01-29", category: "location" },
-  { slug: "best-places-to-metal-detect-in-florida", title: "Best Places to Metal Detect in Florida", publishedDate: "2026-01-23", category: "location" },
-  { slug: "best-places-to-metal-detect-in-ohio", title: "Best Places to Metal Detect in Ohio", publishedDate: "2026-01-26", category: "location" },
-  { slug: "best-places-to-metal-detect-in-virginia", title: "Best Places to Metal Detect in Virginia", publishedDate: "2026-02-01", category: "location" },
-  { slug: "best-places-to-metal-detect-in-california", title: "Best Places to Metal Detect in California", publishedDate: "2026-01-20", category: "location" },
-  { slug: "metal-detecting-laws-in-the-uk", title: "Metal Detecting Laws in the UK", publishedDate: "2026-03-12", category: "location" },
-  { slug: "metal-detecting-laws-in-the-us", title: "Metal Detecting Laws in the US", publishedDate: "2026-03-15", category: "location" },
-  { slug: "metal-detecting-laws-in-australia", title: "Metal Detecting Laws in Australia", publishedDate: "2026-03-09", category: "location" },
+  { slug: "best-places-to-metal-detect-in-texas", title: "Best Places to Metal Detect in Texas", publishedDate: "2026-01-29", updatedDate: "2026-12-29", category: "location" },
+  { slug: "best-places-to-metal-detect-in-florida", title: "Best Places to Metal Detect in Florida", publishedDate: "2026-01-23", updatedDate: "2026-12-29", category: "location" },
+  { slug: "best-places-to-metal-detect-in-ohio", title: "Best Places to Metal Detect in Ohio", publishedDate: "2026-01-26", updatedDate: "2026-12-29", category: "location" },
+  { slug: "best-places-to-metal-detect-in-virginia", title: "Best Places to Metal Detect in Virginia", publishedDate: "2026-02-01", updatedDate: "2026-12-29", category: "location" },
+  { slug: "best-places-to-metal-detect-in-california", title: "Best Places to Metal Detect in California", publishedDate: "2026-01-20", updatedDate: "2026-12-29", category: "location" },
+  { slug: "metal-detecting-laws-in-the-uk", title: "Metal Detecting in the UK by Nation", publishedDate: "2026-03-12", updatedDate: "2026-12-29", category: "location" },
+  { slug: "metal-detecting-laws-in-the-us", title: "Metal Detecting Laws in the US by State", publishedDate: "2026-03-15", updatedDate: "2026-12-29", category: "location" },
+  { slug: "metal-detecting-laws-in-australia", title: "Metal Detecting in Australia and Fossicking Rules", publishedDate: "2026-03-09", updatedDate: "2026-12-29", category: "location" },
   { slug: "where-to-metal-detect-near-me", title: "Where to Metal Detect Near Me? Maps and Permission Checks", publishedDate: "2026-04-14", updatedDate: "2026-12-29", category: "location" },
 
   // Gear

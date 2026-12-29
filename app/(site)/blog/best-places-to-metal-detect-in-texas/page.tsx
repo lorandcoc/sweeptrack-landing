@@ -1,65 +1,24 @@
-import { blogMeta, articleJsonLd } from "@/lib/blog-meta";
-import BlogPostFrame from "@/components/BlogPostFrame";
+import { locationArticle } from "@/components/field/LocationArticle";
 
-const SLUG = "best-places-to-metal-detect-in-texas";
-const TITLE = "Best Places to Metal Detect in Texas";
-const DESCRIPTION = "From Gulf Coast beaches to ghost towns and old ranches, here are the best types of locations for metal detecting in Texas, plus what the law says.";
-const IMAGE = "/screenshots/session-map.webp";
-const PUBLISHED = "2026-01-29";
+const guide = locationArticle(
+  "best-places-to-metal-detect-in-texas",
+  "Plan a private field visit in Texas, separate artifact permits from ordinary land access and ask a parks office about a recent loss.",
+  "2 min",
+);
+export const metadata = guide.metadata;
 
-export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });
-
-export default function Post() {
+export default function Page() {
+  const Article = guide.Article;
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd({ slug: SLUG, title: TITLE, description: DESCRIPTION, image: IMAGE, publishedDate: PUBLISHED })) }}
-      />
-      <BlogPostFrame
-        title={TITLE}
-        category="location"
-        readTime="5 min"
-        publishedDate={PUBLISHED}
-        relatedGuides={[
-          { href: "/blog/where-to-metal-detect-near-me", title: "Where to Metal Detect Near Me" },
-          { href: "/blog/metal-detecting-laws-in-the-us", title: "Metal Detecting Laws in the US" },
-        ]}
-      >
-          <p>Texas is massive, historically rich, and has no single state law banning metal detecting. That combination makes it one of the best states in the country for the hobby. But &ldquo;no state ban&rdquo; doesn&apos;t mean anything goes: individual cities, counties, and land agencies each have their own rules.</p>
-
-          <h2>Gulf Coast Beaches</h2>
-          <p>Texas has over 350 miles of coastline, and public beaches are generally fair game. After summer holidays and spring break, beach detecting can be incredibly productive. Look for areas where crowds gather: near piers, volleyball courts, and swimming areas. Wet sand at low tide is where the heavier items (rings, coins) tend to settle.</p>
-
-          <h2>Old Spanish Mission Areas</h2>
-          <p>Texas has a deep Spanish colonial history dating back to the 1600s. While the missions themselves are protected, the surrounding areas (old roads, trade routes and settlement zones) can hold colonial-era coins and artifacts. Research where outposts and supply routes once ran. Private land near historic mission sites (with landowner permission) is your best bet.</p>
-
-          <h2>River Beds and Creek Crossings</h2>
-          <p>Old river crossings were natural gathering points for travelers, traders, and settlers. When water levels drop in late summer, exposed gravel bars and banks become accessible. Look for areas where old roads or trails crossed waterways: historical maps are invaluable here.</p>
-
-          <h2>Ghost Towns</h2>
-          <p>Texas has hundreds of ghost towns, many from the oil boom, railroad expansion, and frontier eras. Some are on public land, but most sit on private ranches. The Texas Historical Commission maintains records of abandoned communities. Always determine land ownership before detecting: trespassing is taken seriously in Texas.</p>
-
-          <h2>Ranches and Private Land</h2>
-          <p>This is the single best option in Texas. The state has a strong tradition of private land ownership, and many ranchers are happy to grant permission if you ask respectfully. Old homestead sites, former camps, and historic gathering spots on ranches can produce coins, buttons, buckles, and relics dating back to the Republic of Texas era.</p>
-
-          <h2>Parks: Check the Rules</h2>
-          <p>City and county parks vary widely. Some allow detecting, others prohibit it. Always check with the parks department before you go. State parks generally prohibit metal detecting. National forests in Texas allow detecting in some areas with restrictions: check the specific forest&apos;s regulations.</p>
-
-          <h2>What the Law Says</h2>
-          <p>Texas has no state-level law against metal detecting. However:</p>
-          <ul>
-            <li>Individual cities and counties can and do restrict detecting in their parks</li>
-            <li>State parks generally prohibit it under Texas Parks &amp; Wildlife regulations</li>
-            <li>National forests allow casual detecting in some areas but not others</li>
-            <li>The Archaeological Resources Protection Act (ARPA) applies on all federal land</li>
-            <li>Private land requires explicit landowner permission</li>
-          </ul>
-
-          <p className="post-note">
-            <strong>Disclaimer:</strong> Laws and regulations change. This article is for general information only and does not constitute legal advice. Always verify current rules with local authorities before detecting at any location.
-          </p>
-      </BlogPostFrame>
-    </>
+    <Article>
+      <p>A private yard or ranch with a clearly marked search area is a practical starting point in Texas. Ask for the route in and out, the working hours of the property and which areas the owner wants left alone. Confirm any restrictions that apply to the parcel itself.</p>
+      <h2>Write down the fence line</h2>
+      <p>For a ranch visit, draw the gate, parking spot and agreed boundary on the same sketch. Have the owner distinguish the home pasture from any leased land. Agree how you will avoid livestock, stock tanks and buried services, and who will receive identifiable recent losses.</p>
+      <h2>What about public property?</h2>
+      <p>The <a href="https://thc.texas.gov/preserve/archeology-texas/archeology-faq">Texas Historical Commission</a> distinguishes permission to detect from the antiquities permit needed to collect artifacts on public property. That permit is for qualified professional archaeologists. Leave possible artifacts in place and tell the manager privately.</p>
+      <p>The <a href="https://tpwd.texas.gov/publications/pwdpubs/media/pwd_bk_p4000_1941.pdf#page=14">Texas Parks and Wildlife host manual (PDF)</a> warns against detecting in state parks. Leave your detector behind on a state park visit. A city park or Gulf beach has its own manager who can answer questions about that particular stretch.</p>
+      <h2>Ask about a specific lost item</h2>
+      <p>Give staff the time of the loss, an approximate area and a contact number. Ask whether staff can help or authorize recovery. Keep identifying details private so the owner can verify a match.</p>
+    </Article>
   );
 }
