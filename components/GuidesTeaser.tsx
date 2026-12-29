@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getDictionary, type LocaleCode } from "@/lib/getDictionary";
 import { GPS_GUIDE, localHref } from "@/lib/productPaths";
+import { FIELD_NOTES } from "@/lib/fieldNotes";
 import { propsFor } from "@/lib/products/copy";
 
 export default function GuidesTeaser({ locale }: { locale: LocaleCode }) {
@@ -15,6 +16,11 @@ export default function GuidesTeaser({ locale }: { locale: LocaleCode }) {
       : { href: "/blog/best-metal-detectors-under-500", title: d["product.guideBest"] },
     { href: "/blog/metal-detecting-permission-letter-template", title: d["product.guideLetter"] },
   ];
+  if (locale === "en") {
+    for (const note of FIELD_NOTES.filter(({ slug }) => ["metal-detector-target-id-numbers", "how-to-grid-a-field-metal-detecting"].includes(slug))) {
+      guides.push({ href: "/blog/" + note.slug, title: note.title });
+    }
+  }
   return (
     <section id="guides" className="st-rule py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 md:gap-16">

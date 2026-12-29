@@ -2,12 +2,15 @@ import { socialImage } from "@/lib/social";
 import type { Metadata } from "next";
 
 const BASE = "https://sweeptrack.pro";
+const defaultAuthor = { "@type": "Person", name: "Lorand", url: "https://lorand.cc" };
 
 /**
  * Generate full SEO metadata for a blog post.
  * Every post gets: canonical URL, Open Graph, Twitter Card.
  */
 export function blogMeta({
+  author = defaultAuthor,
+  languages,
   slug,
   title,
   description,
@@ -19,12 +22,14 @@ export function blogMeta({
   description: string;
   publishedDate?: string;
   updatedDate?: string;
+  author?: typeof defaultAuthor;
+  languages?: Record<string, string>;
 }): Metadata {
   const url = `${BASE}/blog/${slug}`;
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages },
     openGraph: {
       images: [socialImage],
       title,
@@ -35,7 +40,7 @@ export function blogMeta({
       locale: "en_US",
       publishedTime: publishedDate,
       ...(updatedDate ? { modifiedTime: updatedDate } : {}),
-      authors: ["Lorand"],
+      authors: [author.name],
     },
     twitter: {
       card: "summary_large_image",
@@ -50,6 +55,7 @@ export function blogMeta({
  * Inject via <script type="application/ld+json"> in the page component.
  */
 export function articleJsonLd({
+  author = defaultAuthor,
   slug,
   title,
   description,
@@ -61,6 +67,7 @@ export function articleJsonLd({
   title: string;
   description: string;
   image?: string;
+  author?: typeof defaultAuthor;
   publishedDate?: string;
   updatedDate?: string;
 }) {
@@ -73,11 +80,7 @@ export function articleJsonLd({
     datePublished: publishedDate,
     dateModified: updatedDate ?? publishedDate,
     ...(image ? { image: image.startsWith("http") ? image : `${BASE}${image}` } : {}),
-    author: {
-      "@type": "Person",
-      name: "Lorand",
-      url: "https://lorand.cc",
-    },
+    author,
     publisher: {
       "@type": "Organization",
       name: "Loriba",

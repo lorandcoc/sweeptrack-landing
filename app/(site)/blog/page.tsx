@@ -1,11 +1,18 @@
 import GuidesIndex from "./GuidesIndex";
+import FieldNotesList from "./FieldNotesList";
+import { socialImage } from "@/lib/social";
 import { POSTS } from "@/lib/posts";
 
 const BASE = "https://sweeptrack.pro";
 
+const title = "Metal Detecting Field Notes and Guides";
+const description = "Practical answers for detectorists on settings, permissions and gold signals, plus GPS tracking and finds logging with the SweepTrack Pro field companion.";
 export const metadata = {
-  title: "Metal Detecting Guides and GPS Tutorials",
-  alternates: { canonical: "/blog" },
+  title,
+  description,
+  alternates: { canonical: "/blog", types: { "application/rss+xml": BASE + "/blog/feed.xml" } },
+  openGraph: { title, description, url: BASE + "/blog", images: [socialImage], type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image", title, description, images: [socialImage.url] },
 };
 
 // CollectionPage + Blog + ItemList for the guides hub. Built from the canonical
@@ -17,9 +24,9 @@ const blogLd = {
   "@type": ["CollectionPage", "Blog"],
   "@id": `${BASE}/blog#blog`,
   url: `${BASE}/blog`,
-  name: "Metal Detecting Guides and Tutorials",
-  description:
-    "Metal detecting guides, location tips, detector comparisons, and SweepTrack Pro tutorials.",
+  name: title,
+  description,
+  inLanguage: "en",
   publisher: { "@type": "Organization", name: "Loriba", url: BASE },
   mainEntity: {
     "@type": "ItemList",
@@ -40,7 +47,7 @@ export default function BlogIndexPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogLd) }}
       />
-      <GuidesIndex />
+      <GuidesIndex fieldNotes={<FieldNotesList />} />
     </>
   );
 }

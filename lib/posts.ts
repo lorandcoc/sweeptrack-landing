@@ -12,6 +12,8 @@
  * with what the post page actually renders.
  */
 
+import { FIELD_NOTES } from "./fieldNotes";
+
 export type BlogCategory =
   | "tutorials"
   | "guides"
@@ -31,6 +33,7 @@ export interface PostMeta {
 }
 
 export const POSTS: readonly PostMeta[] = [
+  ...FIELD_NOTES,
   // Guides
   { slug: "choosing-a-metal-detecting-app", title: "How to Choose a Field Companion App for Metal Detecting", publishedDate: "2026-12-29", category: "guides" },
   { slug: "how-to-use-old-maps-for-metal-detecting", title: "Old Maps for Metal Detecting: Where to Find Them Free", publishedDate: "2026-02-28", updatedDate: "2026-11-25", category: "guides" },

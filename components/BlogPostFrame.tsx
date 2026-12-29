@@ -23,6 +23,7 @@ export default function BlogPostFrame({
   publishedDate,
   updatedDate,
   relatedGuides,
+  romanianUrl,
   children,
 }: {
   title: string;
@@ -32,6 +33,7 @@ export default function BlogPostFrame({
   /** Shown as "Updated <date>" in place of the publish date after a substantial rewrite. */
   updatedDate?: string;
   relatedGuides?: RelatedGuide[];
+  romanianUrl?: string;
   children: React.ReactNode;
 }) {
   const { t, locale } = useI18n();
@@ -51,6 +53,11 @@ export default function BlogPostFrame({
           <Link href="/blog" className="text-sm text-muted hover:text-foreground transition-colors">
             &larr; {t("blog.back_to_guides")}{locale !== "en" && " (EN)"}
           </Link>
+          {romanianUrl && (
+            <a href={romanianUrl} hrefLang="ro" lang="ro" className="ml-5 text-sm text-accent underline underline-offset-4">
+              În română
+            </a>
+          )}
           <h1 className="mt-8 font-display text-[2rem] leading-[1.1] sm:text-[2.6rem] [text-wrap:balance]">{title}</h1>
           <p className="mt-5 text-sm text-muted">
             {t(`blog.cat_${category}`)}

@@ -70,7 +70,7 @@ const categoryKeys: { id: string; labelKey: TranslationKey }[] = [
   { id: "gear", labelKey: "blog.cat_gear" },
 ];
 
-export default function GuidesIndex() {
+export default function GuidesIndex({ fieldNotes }: { fieldNotes: React.ReactNode }) {
   const { t, locale } = useI18n();
   const [filter, setFilter] = useState("all");
 
@@ -97,11 +97,12 @@ export default function GuidesIndex() {
         </h1>
         <p className="mt-4 text-lg text-muted">{t("blog.subtitle").replace("{count}", String(visiblePosts.length))}</p>
 
-        {/* Featured: the first thing to read, set larger */}
+        {fieldNotes}
+        <h2 className="mt-16 font-display text-2xl sm:text-3xl">Guides and tutorials</h2>
         {featured && filter === "all" && (
           <Link
             href={`/blog/${featured.slug}`}
-            className="panel panel-link group mt-12 block max-w-3xl p-7 md:p-9"
+            className="panel panel-link group mt-6 block max-w-3xl p-7 md:p-9"
           >
             <span className="flex flex-wrap gap-2">
               <Badge tone="free">{t("blog.featured")}</Badge>

@@ -37,9 +37,9 @@ export async function GET() {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escapeXml("SweepTrack Pro — Guides & Tips")}</title>
+    <title>${escapeXml("SweepTrack Pro Field Notes and Guides")}</title>
     <link>${BASE}/blog</link>
-    <description>Metal detecting guides, tips, tutorials, and location guides from SweepTrack Pro.</description>
+    <description>Metal detecting field notes, gear advice and GPS tutorials from SweepTrack Pro.</description>
     <language>en</language>
     <lastBuildDate>${buildDate}</lastBuildDate>
     <atom:link href="${BASE}/blog/feed.xml" rel="self" type="application/rss+xml" />
