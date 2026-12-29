@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
+import { legalMetadata } from "@/lib/social";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { I18nProvider } from "@/lib/i18n";
 import { getDictionary } from "@/lib/getDictionary";
 
-export const metadata: Metadata = {
-  title: "Delete your SweepTrack Radar data",
-  description: "Remove your Radar profile and trip data, or request deletion by email even after uninstalling the app.",
-  alternates: { canonical: "/radar/data-deletion" },
-};
+export const metadata = legalMetadata(
+  "/radar/data-deletion",
+  "Delete your SweepTrack Radar data",
+  "Remove your Radar profile and trip data, or request deletion by email even after uninstalling the app.",
+);
 
 export default function RadarDataDeletion() {
   return (

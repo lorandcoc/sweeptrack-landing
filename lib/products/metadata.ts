@@ -16,7 +16,7 @@ export function productMetadata(page: PageId, locale: LocaleCode): Metadata {
   const { url, suffix, title, description } = details(page, locale);
   const card = { title, description, images: [socialImage] };
   return {
-    title: { absolute: page === "gps" ? title + " | SweepTrack Pro" : title },
+    title: { absolute: page === "gps" && title.length + " | SweepTrack Pro".length <= 60 ? title + " | SweepTrack Pro" : title },
     description,
     alternates: { canonical: url, languages: alternateLanguages(suffix) },
     openGraph: {

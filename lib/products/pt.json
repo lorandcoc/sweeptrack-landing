@@ -5,7 +5,7 @@
   },
   "coverage": {
     "title": "Percursos GPS e visitas anteriores | SweepTrack Pro",
-    "description": "Abra a última visita. Os percursos anteriores aparecem a tracejado, cada um com a sua cor, durante a gravação e no resumo. O percurso de hoje é uma linha verde contínua.",
+    "description": "Retome uma saída de deteção. O mapa GPS mostra o percurso de hoje a verde e os trajetos anteriores com linhas tracejadas de várias cores.",
     "free10SessionsAMonth": "Grátis · 10 sessões por mês",
     "heading": "Encontre a faixa de terreno que ficou por explorar",
     "goBackToAFind": "Voltar aqui",
@@ -41,7 +41,7 @@
   },
   "overlays": {
     "title": "Mapas antigos e sobreposições GPS | SweepTrack Pro",
-    "description": "Compare mapas topográficos antigos com imagens de satélite. Alinhe um mapa digitalizado e veja quais partes de uma estrada antiga você já explorou com seu detector de metais.",
+    "description": "Sobreponha mapas antigos à vista de satélite. Compare os trajetos GPS para ver que partes de um caminho já percorreu com o detetor de metais.",
     "baseMaps": "Mapas de base",
     "satelliteNormalAndTerrainPick": "Escolha entre satélite, normal e vistas de terreno.",
     "oldMap": "Mapa Antigo",
@@ -255,7 +255,7 @@
   },
   "pricing": {
     "title": "Preços e funções gratuitas | SweepTrack Pro",
-    "description": "Comece a usar o SweepTrack Pro gratuitamente. Uma única compra dá-lhe sessões ilimitadas, mapas avançados, backups e todos os recursos Pro para a vida. Não há assinatura.",
+    "description": "Comece a usar o SweepTrack Pro gratuitamente. Uma compra única dá acesso vitalício a sessões ilimitadas, mapas avançados e cópias de segurança.",
     "trackingIsFree": "Registo GPS gratuito",
     "heading": "Quanto custa o SweepTrack Pro?",
     "trackingIsFreeForGood": "O rastreamento GPS é gratuito. Um único pagamento dá-lhe acesso permanente a todos os recursos Pro, incluindo camadas de mapa adicionais, registros detalhados, previsões de sete dias e backups. O Google Play mostra o preço em sua moeda local."

@@ -5,7 +5,7 @@
   },
   "coverage": {
     "title": "GPS-spår och tidigare besök | SweepTrack Pro",
-    "description": "Öppna ditt senaste besök. Tidigare spår visas som streckade linjer i olika färger under inspelningen och i sammanfattningen. Dagens spår är en heldragen grön linje.",
+    "description": "Fortsätt din tur med metalldetektorn. På GPS-kartan visas dagens rutt i grönt och tidigare rutter som streckade linjer i olika färger.",
     "free10SessionsAMonth": "Gratis · 10 sessioner per månad",
     "heading": "Hitta remsan du missade förra gången",
     "goBackToAFind": "Återvänd hit",
@@ -41,7 +41,7 @@
   },
   "overlays": {
     "title": "Gamla kartor och GPS-överlägg | SweepTrack Pro",
-    "description": "Jämför gamla topografiska kartor med satellitbilder. Justera en skannad karta och se vilka delar av en gammal väg du redan har utforskat med din metalldetektor.",
+    "description": "Lägg en gammal karta över satellitbilden och jämför dina GPS-spår. Se vilka delar av en väg som du redan har sökt av med metalldetektorn.",
     "baseMaps": "Baskartor",
     "satelliteNormalAndTerrainPick": "Välj mellan satellit, normal och terräng vyer.",
     "oldMap": "Gammal karta",
@@ -255,7 +255,7 @@
   },
   "pricing": {
     "title": "Pris och gratisfunktioner | SweepTrack Pro",
-    "description": "Börja använda SweepTrack Pro gratis. Ett enda köp ger dig obegränsade sessioner, avancerade kartor, säkerhetskopior och alla Pro funktioner för livet. Inget abonnemang krävs.",
+    "description": "Prova SweepTrack Pro gratis. Ett engångsköp ger dig obegränsade turer, avancerade kartor och säkerhetskopiering för alltid, utan abonnemang.",
     "trackingIsFree": "Gratis GPS-spårning",
     "heading": "Vad kostar SweepTrack Pro?",
     "trackingIsFreeForGood": "GPS-spårning är gratis. En engångsbetalning ger dig permanent tillgång till alla Pro-funktioner, inklusive ytterligare kartlager, detaljerade poster, sjudagarsprognoser och säkerhetskopior. Google Play visar priset i din lokala valuta."

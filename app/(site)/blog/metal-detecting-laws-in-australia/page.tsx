@@ -2,7 +2,7 @@ import { locationArticle } from "@/components/field/LocationArticle";
 
 const guide = locationArticle(
   "metal-detecting-laws-in-australia",
-  "Compare beach detecting with mineral prospecting. Find land access, fossicking licence and miner’s right guidance for Queensland, Victoria and Western Australia.",
+  "Check beach access, fossicking licences and miner’s rights for metal detecting in Queensland, Victoria and Western Australia.",
   "3 min",
 );
 export const metadata = guide.metadata;

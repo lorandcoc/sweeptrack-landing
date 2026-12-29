@@ -5,7 +5,7 @@
   },
   "coverage": {
     "title": "Trasee GPS și reveniri pe același teren | SweepTrack Pro",
-    "description": "Deschide ultima vizită. Traseele anterioare apar cu linii întrerupte de culori diferite, atât în timpul înregistrării, cât și în rezumat. Traseul de azi e verde și continuu.",
+    "description": "Reia o ieșire la detecție și compară traseele GPS pe hartă. Traseul de azi apare în verde, iar vizitele anterioare au linii întrerupte de culori diferite.",
     "free10SessionsAMonth": "Gratuit · 10 sesiuni pe lună",
     "heading": "Găsește fâșia pe care ai omis-o data trecută",
     "goBackToAFind": "Înapoi aici",

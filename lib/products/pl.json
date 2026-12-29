@@ -5,7 +5,7 @@
   },
   "coverage": {
     "title": "Ślady GPS i poprzednie wizyty w terenie | SweepTrack Pro",
-    "description": "Otwórz ostatnią wizytę. Podczas nagrywania i w podsumowaniu zobaczysz wcześniejsze trasy jako przerywane linie w różnych kolorach. Dzisiejsza trasa to ciągła zielona linia.",
+    "description": "Wznów wyprawę z wykrywaczem metali. Na mapie GPS dzisiejsza trasa jest zielona, a poprzednie trasy oznaczono kolorowymi liniami przerywanymi.",
     "free10SessionsAMonth": "Za darmo · 10 sesji miesięcznie",
     "heading": "Znajdź pominięty pas ziemi",
     "goBackToAFind": "Wróć tutaj",
@@ -41,7 +41,7 @@
   },
   "overlays": {
     "title": "Stare mapy i nakładki GPS | SweepTrack Pro",
-    "description": "Porównaj stare mapy topograficzne ze zdjęciami satelitarnymi. Wyrównaj zeskanowaną mapę i zobacz, które części starej drogi zostały już zbadane za pomocą wykrywacza metali.",
+    "description": "Nałóż starą mapę na zdjęcie satelitarne i porównaj ślady GPS. Sprawdź, które odcinki dawnej drogi udało Ci się już przeszukać wykrywaczem metali.",
     "baseMaps": "Mapy bazowe",
     "satelliteNormalAndTerrainPick": "Wybierz pomiędzy widokami satelitarnymi, normalnymi i terenowymi.",
     "oldMap": "Stara mapa",
@@ -255,7 +255,7 @@
   },
   "pricing": {
     "title": "Ceny i bezpłatne funkcje | SweepTrack Pro",
-    "description": "Zacznij korzystać z SweepTrack Pro za darmo. Pojedynczy zakup daje nieograniczone sesje, zaawansowane mapy, kopie zapasowe i wszystkie funkcje Pro na całe życie. Nie ma subskrypcji.",
+    "description": "Zacznij korzystać ze SweepTrack Pro za darmo. Jednorazowy zakup daje stały dostęp do sesji bez limitu, map i kopii zapasowych bez abonamentu.",
     "trackingIsFree": "Bezpłatny zapis GPS",
     "heading": "Ile kosztuje SweepTrack Pro?",
     "trackingIsFreeForGood": "Śledzenie GPS jest bezpłatne. Pojedyncza opłata daje stały dostęp do wszystkich funkcji Pro, w tym dodatkowych warstw map, szczegółowych zapisów, siedmiodniowych prognoz i kopii zapasowych. Google Play pokazuje cenę w lokalnej walucie."

@@ -5,7 +5,7 @@
   },
   "coverage": {
     "title": "GPS-nyomvonalak és korábbi bejárások | SweepTrack Pro",
-    "description": "Nyisd meg a legutóbbi látogatást. A korábbi útvonalakat rögzítés közben és az összesítőben is különböző színű szaggatott vonalak jelölik. A mai útvonalad folytonos zöld vonal.",
+    "description": "Folytasd a legutóbbi keresést. A GPS-térképen a mai útvonalad zöld, a korábbi bejárásokat különböző színű szaggatott vonalak jelölik.",
     "free10SessionsAMonth": "Ingyenes · havi 10 menet",
     "heading": "Találd meg a múltkor kihagyott sávot",
     "goBackToAFind": "Vissza ide",
@@ -41,7 +41,7 @@
   },
   "overlays": {
     "title": "Régi térképek és GPS-térképrétegek | SweepTrack Pro",
-    "description": "Régi topográfiai térképek összehasonlítása műholdképekkel. Igazítson egy beszkennelt térképet, és nézze meg, hogy egy régi út mely részeit már feltárta fémdetektorával.",
+    "description": "Illeszd a régi térképet a műholdképre. A GPS-nyomvonalak alapján láthatod, hogy a régi út mely szakaszait jártad már be fémkeresővel.",
     "baseMaps": "Alap térképek",
     "satelliteNormalAndTerrainPick": "Válasszon a műholdas, normál és terep nézet közül.",
     "oldMap": "Régi térkép",
@@ -120,7 +120,7 @@
   },
   "permissions": {
     "title": "Engedélyek és a terület előzményei | SweepTrack Pro",
-    "description": "Válaszd ki a területet az engedélyeid között, majd koppints a „Korábbi látogatások” sorra. A dátum alapján megnézheted az akkori útvonalat, leleteket és fotókat.",
+    "description": "Válassz egy területet az engedélyeid között. A korábbi látogatásoknál dátum szerint nézheted meg az útvonalat, a leleteket és a fotókat.",
     "item1PermissionFree": "1 ingyenes engedély",
     "drawBoundariesWithPro": "Határrajzolás Pro verzióval",
     "heading": "Melyik alkalommal találtad az ezüstérmét?",
@@ -255,7 +255,7 @@
   },
   "pricing": {
     "title": "Árak és ingyenes funkciók | SweepTrack Pro",
-    "description": "Kezdje el használni SweepTrack Pro ingyen. Egy egyszeri vásárlás korlátlan munkameneteket, fejlett térképeket, biztonsági mentéseket és minden Pro funkciót biztosít az életre. Nincs előfizetés.",
+    "description": "Próbáld ki ingyen a SweepTrack Pro alkalmazást. Egyszeri vásárlással korlátlan keresést, részletes térképeket és biztonsági mentést kapsz előfizetés nélkül.",
     "trackingIsFree": "Ingyenes GPS-követés",
     "heading": "Mennyibe kerül a SweepTrack Pro?",
     "trackingIsFreeForGood": "GPS nyomkövetés ingyenes. Egy egyszeri fizetés állandó hozzáférést biztosít az összes Pro funkcióhoz, beleértve a további térképrétegeket, a részletes rekordokat, a hétnapos előrejelzéseket és a biztonsági mentéseket. A Google Play az árat a helyi pénznemben jeleníti meg."
@@ -470,7 +470,7 @@
   },
   "gps": {
     "title": "A fémkeresés útvonalának rögzítése GPS-szel",
-    "description": "Hasonlítsa össze a GPS nyomvonalakat, amelyeket két alkalommal rögzítettek ugyanazon a területen. Keresse meg a feltáratlan földszalagot, és folytassa a munkamenetet a következő látogatáskor.",
+    "description": "Hasonlítsd össze két keresés GPS-nyomvonalát ugyanazon a területen. Nézd meg, melyik sáv maradt ki, és folytasd ott a következő alkalommal.",
     "howToUseOldMaps": "Történelmi térképek használata fémdetektálási célokra",
     "understandingYourSessionStatistics": "A munkamenet-statisztikák ismertetése",
     "youWorkedTheFenceLine": "Két vasárnapja a kerítés mentén kerestél. Múlt héten a föld másik oldalán kezdtél. Maradt átvizsgálatlan sáv a két útvonal között? Mielőtt bekapcsolnád a fémkeresőt, nyisd meg mindkét GPS-nyomvonalat ugyanazon a térképen.",

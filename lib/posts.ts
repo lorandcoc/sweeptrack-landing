@@ -80,7 +80,7 @@ export const POSTS: readonly PostMeta[] = [
   { slug: "metal-detecting-laws-in-the-uk", title: "Metal Detecting in the UK by Nation", publishedDate: "2026-03-12", updatedDate: "2026-12-29", category: "location" },
   { slug: "metal-detecting-laws-in-the-us", title: "Metal Detecting Laws in the US by State", publishedDate: "2026-03-15", updatedDate: "2026-12-29", category: "location" },
   { slug: "metal-detecting-laws-in-australia", title: "Metal Detecting in Australia and Fossicking Rules", publishedDate: "2026-03-09", updatedDate: "2026-12-29", category: "location" },
-  { slug: "where-to-metal-detect-near-me", title: "Where to Metal Detect Near Me? Maps and Permission Checks", publishedDate: "2026-04-14", updatedDate: "2026-12-29", category: "location" },
+  { slug: "where-to-metal-detect-near-me", title: "Places to Metal Detect Near Me – Park Maps and Permissions", publishedDate: "2026-04-14", updatedDate: "2026-12-29", category: "location" },
 
   // Gear
   { slug: "best-metal-detectors-under-500", title: "Best Metal Detectors Under $500 in 2026: 9 Picks Compared", publishedDate: "2026-01-17", updatedDate: "2026-09-29", category: "gear" },

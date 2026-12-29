@@ -1,8 +1,5 @@
-"use client";
-
-import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { useI18n } from "@/lib/i18n";
+import { getDictionary, type LocaleCode } from "@/lib/getDictionary";
 
 /* ── Locale-keyed dynamic loaders ────────────────────────────── */
 
@@ -42,15 +39,11 @@ const privacyLoaders: Loaders = {
   ru: () => import("@/legal/privacy/ru.md"),
 };
 
-// Data-deletion page is EN-only for launch. The loader fallback in the effect
-// hook below already falls back to .en when a locale-specific loader is
-// missing, so non-English visitors see the EN page until translations land.
+// English is the fallback for documents without a localized file.
 const dataDeletionLoaders: Loaders = {
   en: () => import("@/legal/data-deletion/en.md"),
 };
 
-// Radar privacy is EN-only for launch. The effect-hook fallback below loads .en
-// when a locale-specific loader is missing, so non-English visitors see the EN
 // page until translations land (same pattern as data-deletion above).
 const radarPrivacyLoaders: Loaders = {
   en: () => import("@/legal/privacy-radar/en.md"),
@@ -61,7 +54,7 @@ const radarPrivacyLoaders: Loaders = {
 // RevenueCat under a stable device identifier (Android SSAID) rather than Pro's random
 // anonymous ID, and it keeps a free-tier monthly session counter in Firebase. Pro's
 // /privacy page must therefore NOT be reused for it. Romanian is the app's primary
-// language; Hungarian falls back to EN via the effect-hook fallback below.
+// language; Hungarian falls back to EN via the loader fallback below.
 const privacyRoAppLoaders: Loaders = {
   ro: () => import("@/legal/privacy-ro-app/ro.md"),
   en: () => import("@/legal/privacy-ro-app/en.md"),
@@ -162,36 +155,13 @@ function esc(s: string) {
 
 /* ── Component ───────────────────────────────────────────────── */
 
-export default function LegalPage({ page, initialText }: { page: keyof typeof pageLoaders; initialText?: string }) {
-  const { t, locale } = useI18n();
-  // Render server-supplied policy text even if the browser blocks client scripts.
-  const [raw, setRaw] = useState<string | null>(initialText ?? null);
-
-  useEffect(() => {
-    if (initialText && locale === "en") return;
-    const loaders = pageLoaders[page];
-    const loader = loaders[locale] || loaders.en;
-    loader().then((m) => setRaw(typeof m === "string" ? m : m.default)).catch(() => {
-      // Fallback to English if the locale file doesn't exist
-      loaders.en().then((m) => setRaw(typeof m === "string" ? m : m.default));
-    });
-  }, [locale, page, initialText]);
-
-  const html = useMemo(() => (raw ? md(raw) : ""), [raw]);
-
-  if (!raw) {
-    return (
-      <main className="flex-1 flex justify-center px-4 py-12">
-        <div className="max-w-2xl w-full animate-pulse space-y-4">
-          <div className="h-4 bg-surface-variant rounded w-24" />
-          <div className="h-8 bg-surface-variant rounded w-64" />
-          <div className="h-4 bg-surface-variant rounded w-full" />
-          <div className="h-4 bg-surface-variant rounded w-5/6" />
-          <div className="h-4 bg-surface-variant rounded w-4/6" />
-        </div>
-      </main>
-    );
-  }
+// Render the selected document in the initial response, including its heading.
+export default async function LegalPage({ page, locale }: { page: keyof typeof pageLoaders, locale: LocaleCode }) {
+  const dict = getDictionary(locale);
+  const loaders = pageLoaders[page];
+  const language = Object.hasOwn(loaders, locale) ? locale : "en";
+  const doc = await loaders[language]();
+  const html = md(typeof doc === "string" ? doc : doc.default);
 
   return (
     <main className="flex-1 flex justify-center px-4 py-12">
@@ -200,16 +170,17 @@ export default function LegalPage({ page, initialText }: { page: keyof typeof pa
           href="/"
           className="inline-flex items-center gap-2 text-muted hover:text-accent transition-colors mb-8 text-sm"
         >
-          &larr; {t("legal.back")}
+          &larr; {dict["legal.back"]}
         </Link>
 
         <div
+          lang={language}
           className="space-y-2 text-foreground/90 leading-relaxed text-sm legal-prose"
           dangerouslySetInnerHTML={{ __html: html }}
         />
 
         <div className="mt-12 pt-8 border-t border-surface-variant text-center text-muted text-xs">
-          &copy; {new Date().getFullYear()} Coc Lorand-Adrian P.F.A. {t("legal.rights")}
+          &copy; {new Date().getFullYear()} Coc Lorand-Adrian P.F.A. {dict["legal.rights"]}
         </div>
       </article>
     </main>

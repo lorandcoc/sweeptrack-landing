@@ -3,8 +3,7 @@ import BlogPostFrame from "@/components/BlogPostFrame";
 
 const SLUG = "marking-sites-with-waypoints";
 const TITLE = "Marking Sites with Waypoints You Can Navigate Back To";
-const DESCRIPTION =
-  "Drop, categorize, and navigate back to named map pins for promising sites in SweepTrack Pro, separate from any recorded session, with GPX, KML, and CSV export.";
+const DESCRIPTION = "Save and name GPS waypoints in SweepTrack Pro, return to a map pin and export your metal detecting locations as GPX, KML or CSV.";
 const IMAGE = "/screenshots/waypoints.webp";
 const PUBLISHED = "2026-06-24";
 

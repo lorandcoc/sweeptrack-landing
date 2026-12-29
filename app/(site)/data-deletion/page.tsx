@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { legalMetadata } from "@/lib/social";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import Header from "@/components/Header";
@@ -7,12 +7,11 @@ import LegalPage from "@/components/LegalPage";
 import { I18nProvider } from "@/lib/i18n";
 import { getDictionary, isLocale, type LocaleCode } from "@/lib/getDictionary";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/data-deletion" },
-  title: "Data Deletion Request",
-  description:
-    "How to delete your SweepTrack Pro data: on-device, Google Drive backups, Firebase opt-in telemetry, RevenueCat purchase records, and waitlist email. Self-service steps plus an email-request path to support@sweeptrack.pro.",
-};
+export const metadata = legalMetadata(
+  "/data-deletion",
+  "Data Deletion Request",
+  "Delete SweepTrack Pro data from your phone and Google Drive. Find out how to request removal of purchase, diagnostic or waitlist records.",
+);
 
 async function detectLocale(): Promise<LocaleCode> {
   const store = await cookies();
@@ -30,7 +29,7 @@ export default async function DataDeletion() {
         Using the standalone Radar app?{" "}
         <Link className="text-accent underline" href="/radar/data-deletion">Request SweepTrack Radar data deletion</Link>
       </aside>
-      <LegalPage page="data-deletion" />
+      <LegalPage page="data-deletion" locale={locale} />
       <Footer />
     </I18nProvider>
   );

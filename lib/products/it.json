@@ -5,7 +5,7 @@
   },
   "coverage": {
     "title": "Tracce GPS e uscite precedenti | SweepTrack Pro",
-    "description": "Apri l’ultima uscita. Le tracce precedenti appaiono come linee tratteggiate di colori diversi durante la registrazione e nel riepilogo. La traccia di oggi è una linea verde continua.",
+    "description": "Riprendi un’uscita con il metal detector. La mappa GPS mostra il tragitto di oggi in verde e i percorsi precedenti con linee tratteggiate colorate.",
     "free10SessionsAMonth": "Gratis · 10 sessioni al mese",
     "heading": "Trova la striscia di terreno che hai saltato",
     "goBackToAFind": "Torna qui",
@@ -41,7 +41,7 @@
   },
   "overlays": {
     "title": "Mappe storiche e sovrapposizioni GPS | SweepTrack Pro",
-    "description": "Confronta vecchie mappe topografiche con immagini satellitari. Allineare una mappa scansionata e vedere quali parti di una vecchia strada hai già esplorato con il metal detector.",
+    "description": "Sovrapponi una vecchia mappa alla vista satellitare e confronta le tracce GPS per vedere quali tratti hai già percorso con il metal detector.",
     "baseMaps": "Mappe di base",
     "satelliteNormalAndTerrainPick": "Scegli tra viste satellitari, normali e del terreno.",
     "oldMap": "Mappa Storica",
@@ -255,7 +255,7 @@
   },
   "pricing": {
     "title": "Prezzi e funzioni gratuite | SweepTrack Pro",
-    "description": "Inizia a utilizzare SweepTrack Pro gratuitamente. Un singolo acquisto ti dà sessioni illimitate, mappe avanzate, backup e tutte le funzionalità Pro a vita. Nessun abbonamento richiesto.",
+    "description": "Prova SweepTrack Pro gratis. Un unico acquisto sblocca a vita sessioni illimitate, mappe avanzate e backup, senza abbonamento.",
     "trackingIsFree": "Tracciamento GPS gratuito",
     "heading": "Quanto costa SweepTrack Pro?",
     "trackingIsFreeForGood": "Il tracciamento GPS è gratuito. Un singolo pagamento ti dà accesso permanente a tutte le funzionalità Pro, inclusi livelli di mappa aggiuntivi, record dettagliati, previsioni a sette giorni e backup. Google Play mostra il prezzo nella valuta locale."
@@ -397,7 +397,7 @@
   },
   "clubs": {
     "title": "Mappa GPS per club di metal detecting | SweepTrack Pro",
-    "description": "Vedere il vostro club metal detector sulla mappa con Radar in SweepTrack Pro. I membri si iscrivono gratuitamente. L'organizzatore utilizza Pro per creare un gruppo.",
+    "description": "Segui i soci del tuo club sulla mappa GPS di Radar. L’organizzatore crea il gruppo con Pro e tutti gli altri partecipano gratis.",
     "sweeptrackClubProgramYourClub": "Programma del club SweepTrack: [nome del club]",
     "clubName": "Nome del club:",
     "regionArea": "Regione / area:",

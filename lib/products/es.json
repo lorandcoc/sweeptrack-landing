@@ -5,7 +5,7 @@
   },
   "coverage": {
     "title": "Rutas GPS y visitas anteriores con el detector | SweepTrack Pro",
-    "description": "Abre tu última visita. Verás los recorridos anteriores en líneas discontinuas de distintos colores durante la grabación y en el resumen. El de hoy es una línea verde continua.",
+    "description": "Retoma una salida de detección. El mapa GPS muestra el recorrido de hoy en verde y los anteriores con líneas discontinuas de distintos colores.",
     "free10SessionsAMonth": "Gratis · 10 sesiones al mes",
     "heading": "Encuentra la franja que te dejaste sin revisar",
     "goBackToAFind": "Volver aquí",
@@ -41,7 +41,7 @@
   },
   "overlays": {
     "title": "Mapas antiguos y superposiciones GPS | SweepTrack Pro",
-    "description": "Comparar antiguos mapas topográficos con imágenes satelitales. Alinee un mapa escaneado y vea qué partes de una carretera antigua ya ha explorado con su detector de metales.",
+    "description": "Superpón mapas antiguos a la vista por satélite y compara tus rutas GPS para ver qué tramos de un camino ya recorriste con el detector.",
     "baseMaps": "Mapas básicos",
     "satelliteNormalAndTerrainPick": "Elija entre vistas satelitales, normales y de terreno.",
     "oldMap": "Mapa Antiguo",
@@ -255,7 +255,7 @@
   },
   "pricing": {
     "title": "Precios y funciones gratuitas | SweepTrack Pro",
-    "description": "Comience a usar SweepTrack Pro de forma gratuita. Una sola compra le da sesiones ilimitadas, mapas avanzados, copias de seguridad y todas las funciones Pro de por vida. No hay suscripción.",
+    "description": "Empieza gratis con SweepTrack Pro. Un pago único te da acceso de por vida a sesiones ilimitadas, mapas avanzados y copias de seguridad.",
     "trackingIsFree": "Seguimiento GPS gratuito",
     "heading": "¿Cuánto cuesta SweepTrack Pro?",
     "trackingIsFreeForGood": "El seguimiento GPS es gratuito. Un solo pago le da acceso permanente a todas las funciones Pro, incluyendo capas de mapas adicionales, registros detallados, pronósticos de siete días y copias de seguridad. Google Play muestra el precio en tu moneda local."
@@ -310,7 +310,7 @@
   },
   "iphone": {
     "title": "Lista de espera para iPhone | SweepTrack Pro",
-    "description": "SweepTrack Pro está actualmente disponible solo en Android. Únete a la lista de espera para recibir un correo electrónico si se lanza una versión para iPhone.",
+    "description": "SweepTrack Pro está disponible en Android. Apúntate a la lista de espera y te avisaremos por correo si lanzamos la versión para iPhone.",
     "heading": "¿Te gustaría tener la app en el iPhone?",
     "seeTheApp": "Ver la app",
     "straightAnswerSweeptrackProIs": "SweepTrack Pro está actualmente disponible solo en Android. Estamos considerando una versión para iPhone. No hay fecha de lanzamiento confirmada.",
@@ -397,7 +397,7 @@
   },
   "clubs": {
     "title": "Mapa GPS para clubes de detección de metales | SweepTrack Pro",
-    "description": "Vea su club de detección de metales en el mapa con Radar en SweepTrack Pro. Los miembros se unen de forma gratuita. El organizador utiliza Pro para crear un grupo.",
+    "description": "Sigue a tu club de detección en el mapa de Radar. El organizador crea el grupo con Pro y los demás miembros se unen gratis.",
     "sweeptrackClubProgramYourClub": "Programa del club SweepTrack: [nombre del club]",
     "clubName": "Nombre del club:",
     "regionArea": "Región / área:",

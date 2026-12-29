@@ -27,7 +27,8 @@ export function blogMeta({
 }): Metadata {
   const url = `${BASE}/blog/${slug}`;
   return {
-    title,
+    // Keep a descriptive headline intact when adding the brand would crowd it.
+    title: title.length + " | SweepTrack Pro".length > 60 ? { absolute: title } : title,
     description,
     alternates: { canonical: url, languages },
     openGraph: {

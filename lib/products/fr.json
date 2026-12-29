@@ -5,7 +5,7 @@
   },
   "coverage": {
     "title": "Tracés GPS et sorties de détection précédentes | SweepTrack Pro",
-    "description": "Ouvrez votre dernière sortie. Les anciens tracés apparaissent en pointillés de couleurs différentes pendant l’enregistrement et dans le bilan. Votre trajet du jour reste en vert continu.",
+    "description": "Reprenez une sortie de détection. La carte GPS affiche le trajet du jour en vert et les parcours précédents en pointillés de différentes couleurs.",
     "free10SessionsAMonth": "Gratuit · 10 sessions par mois",
     "heading": "Repérez la bande de terrain que vous avez oubliée",
     "goBackToAFind": "Revenir ici",
@@ -41,7 +41,7 @@
   },
   "overlays": {
     "title": "Cartes anciennes et superpositions GPS | SweepTrack Pro",
-    "description": "Comparez les anciennes cartes topographiques avec les images satellites. Alignez une carte numérisée et voyez quelles parties d'une vieille route vous avez déjà explorées avec votre détecteur de métaux.",
+    "description": "Superposez une carte ancienne à la vue satellite et comparez vos traces GPS pour repérer les portions de chemin qui restent à prospecter.",
     "baseMaps": "Cartes de base",
     "satelliteNormalAndTerrainPick": "Choisissez entre les vues satellite, normale et terrain.",
     "oldMap": "Carte ancienne",
@@ -255,7 +255,7 @@
   },
   "pricing": {
     "title": "Tarifs et fonctions gratuites | SweepTrack Pro",
-    "description": "Commencez à utiliser SweepTrack Pro gratuitement. Un seul achat vous donne des sessions illimitées, des cartes avancées, des sauvegardes et toutes les fonctionnalités Pro à vie. Pas d’abonnement.",
+    "description": "Essayez SweepTrack Pro gratuitement. Un achat unique débloque à vie les sorties illimitées, les cartes avancées et les sauvegardes, sans abonnement.",
     "trackingIsFree": "Suivi GPS gratuit",
     "heading": "Combien coûte SweepTrack Pro ?",
     "trackingIsFreeForGood": "Le suivi GPS est gratuit. Un paiement unique vous donne un accès permanent à toutes les fonctionnalités Pro, y compris des couches de carte supplémentaires, des enregistrements détaillés, des prévisions sur sept jours et des sauvegardes. Google Play affiche le prix dans votre devise locale."
@@ -397,7 +397,7 @@
   },
   "clubs": {
     "title": "Carte GPS pour les clubs de détection | SweepTrack Pro",
-    "description": "Voir votre club de détection de métaux sur la carte avec Radar dans SweepTrack Pro. Les membres rejoignent gratuitement. L'organisateur utilise Pro pour créer un groupe.",
+    "description": "Suivez votre club de détection sur la carte GPS de Radar. L’organisateur crée le groupe avec Pro et les membres le rejoignent gratuitement.",
     "sweeptrackClubProgramYourClub": "Programme de club SweepTrack: [nom de votre club]",
     "clubName": "Nom du club:",
     "regionArea": "Région / zone:",
@@ -470,7 +470,7 @@
   },
   "gps": {
     "title": "Enregistrer ses sorties de détection avec le GPS",
-    "description": "Comparez les traces GPS enregistrées lors de deux visites dans le même champ. Trouvez la bande de terre inexplorée et continuez la session lors de votre prochaine visite.",
+    "description": "Comparez les traces GPS de deux sorties de détection dans le même champ. Repérez les bandes inexplorées et reprenez le parcours à votre retour.",
     "howToUseOldMaps": "Utilisation de cartes historiques pour la détection des métaux",
     "understandingYourSessionStatistics": "Comprendre les statistiques de session",
     "youWorkedTheFenceLine": "Il y a deux dimanches, vous avez prospecté le long de la clôture. La semaine dernière, vous êtes parti de l’autre côté du champ. Reste-t-il une bande à explorer entre les deux parcours ? Affichez les deux traces GPS sur la même carte avant d’allumer votre détecteur.",

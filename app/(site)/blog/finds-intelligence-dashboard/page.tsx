@@ -3,8 +3,7 @@ import BlogPostFrame from "@/components/BlogPostFrame";
 
 const SLUG = "finds-intelligence-dashboard";
 const TITLE = "Finds Intelligence: See What Your Data Is Telling You";
-const DESCRIPTION =
-  "Finds Intelligence is a SweepTrack Pro dashboard that reads your logged finds and sessions to show where, when, and with which detector you do your best work.";
+const DESCRIPTION = "Explore Finds Intelligence in SweepTrack Pro. Compare your recorded finds by detector, time of day and location to plan a return visit.";
 const IMAGE = "/screenshots/finds-intelligence.webp";
 const PUBLISHED = "2026-06-24";
 const UPDATED = "2026-11-25";

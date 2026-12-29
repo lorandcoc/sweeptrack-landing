@@ -36,7 +36,7 @@ export default async function SweepTrackRoPrivacy() {
   const dict = getDictionary(locale);
   return (
     <I18nProvider initialLocale={locale} initialDict={dict}>
-      <LegalPage page="privacy-ro-app" />
+      <LegalPage page="privacy-ro-app" locale={locale} />
     </I18nProvider>
   );
 }

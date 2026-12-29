@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { blogMeta, articleJsonLd } from "@/lib/blog-meta";
 import BlogPostFrame from "@/components/BlogPostFrame";
 
 const SLUG = "logging-finds-photo-video-audio";
 const TITLE = "Logging Finds with Photos, Videos, and Audio Notes";
-const DESCRIPTION = "Log metal detecting finds with GPS location, type, depth, value, weight, notes, photos, videos, and audio in SweepTrack Pro, with a one-tap Quick Drop to classify later.";
+const DESCRIPTION = "Log GPS locations, depths, photos, video and audio for metal detecting finds. Use Quick Drop to mark a find now and classify it later.";
 const IMAGE = "/screenshots/find-detail.webp";
 const PUBLISHED = "2026-03-03";
 const UPDATED = "2026-11-25";
@@ -47,6 +48,10 @@ export default function Post() {
           <p>To log the details on the spot instead, tap Drop pin, the pin button under Quick Drop. It captures your position the moment you tap, then opens the logger so you can pick a type and fill in the rest. With no session running, a Log find button in the same place logs a find on its own and files it under Manual Finds.</p>
 
           <h2>Full Logging</h2>
+          <p>
+            If you have field notes on paper, try the <Link href="/tools/metal-detecting-logbook">free metal detecting logbook</Link>{" "}
+            to match each bag to a photo and print a session sheet or save a CSV.
+          </p>
           <p>In the logger, or later from the find&apos;s detail screen, add the details:</p>
           <ul>
             <li><strong>Name:</strong> what you think it is (e.g. &ldquo;George III halfpenny&rdquo;)</li>

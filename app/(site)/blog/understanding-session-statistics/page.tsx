@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { blogMeta, articleJsonLd } from "@/lib/blog-meta";
 import BlogPostFrame from "@/components/BlogPostFrame";
 
 const SLUG = "understanding-session-statistics";
 const TITLE = "Understanding Your Session Statistics";
-const DESCRIPTION = "Read your metal detecting statistics: weekly, monthly, or yearly totals; sessions, finds per session, active days, treasure rate, top locations, top sessions, and weather insights.";
+const DESCRIPTION = "Compare weekly, monthly and yearly metal detecting statistics. Check finds per session, active days, top locations and weather patterns.";
 const IMAGE = "/screenshots/stats.webp";
 const PUBLISHED = "2026-04-02";
 const UPDATED = "2026-11-25";
@@ -31,6 +32,11 @@ export default function Post() {
           <p>Numbers tell a story that memory forgets. After 50 sessions, can you remember which one had the most finds? Which sites consistently produce? Whether you find more on damp days or dry ones? Your session statistics answer all of these automatically.</p>
 
           <h2>Time Filter</h2>
+          <p>
+            A longer visit can produce more finds even on less productive ground. Use the{" "}
+            <Link href="/tools/compare-detecting-sessions">session comparison calculator</Link>{" "}
+            to check the rate per hour for two visits.
+          </p>
           <p>At the top of the Statistics screen, three tabs switch the entire screen between Weekly, Monthly, and Yearly views, covering the last 7, 30, or 365 days. Everything below recalculates instantly. Use Weekly to spot recent momentum, or Yearly to see your long-term progression.</p>
 
           <h2>Headline Numbers</h2>

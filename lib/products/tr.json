@@ -5,7 +5,7 @@
   },
   "coverage": {
     "title": "GPS izleri ve önceki arazi ziyaretleri | SweepTrack Pro",
-    "description": "Son ziyaretinizi açın. Önceki rotalar hem kayıt sırasında hem de özette farklı renklerde kesikli çizgilerle gösterilir. Bugünkü rotanız düz yeşil çizgiyle işaretlenir.",
+    "description": "Son aramanıza kaldığınız yerden devam edin. GPS haritasında bugünkü rotanız yeşil, önceki rotalarınız ise farklı renklerde kesik çizgilerle gösterilir.",
     "free10SessionsAMonth": "Ücretsiz · ayda 10 oturum",
     "heading": "Geçen sefer atladığınız şeridi bulun",
     "goBackToAFind": "Buraya dön",
@@ -41,7 +41,7 @@
   },
   "overlays": {
     "title": "Eski haritalar ve GPS katmanları | SweepTrack Pro",
-    "description": "Eski topografik haritaları uydu görüntüleriyle karşılaştırın. Taranan bir haritayı düzleştirin ve metal dedektörünüzle daha önce keşfettiğiniz eski bir yolun hangi kısımlarını gördünüz.",
+    "description": "Eski bir haritayı uydu görüntüsünün üzerine yerleştirin. GPS izlerini karşılaştırarak yolun hangi bölümlerini dedektörle taradığınızı görün.",
     "baseMaps": "Temel haritalar",
     "satelliteNormalAndTerrainPick": "Uydu, normal ve arazi görüntüleri arasından seçin.",
     "oldMap": "Eski Harita",
@@ -255,7 +255,7 @@
   },
   "pricing": {
     "title": "Fiyat ve ücretsiz özellikler | SweepTrack Pro",
-    "description": "SweepTrack Pro'yu ücretsiz olarak kullanmaya başla. Tek bir satın alma size sınırsız oturumlar, gelişmiş haritalar, yedeklemeler ve tüm Pro özellikleri hayat boyu verir. Üyelik yok.",
+    "description": "SweepTrack Pro’yu ücretsiz deneyin. Tek seferlik ödemeyle sınırsız oturum, gelişmiş haritalar ve yedekleme özelliklerine ömür boyu erişin.",
     "trackingIsFree": "Ücretsiz GPS takibi",
     "heading": "SweepTrack Pro ne kadar?",
     "trackingIsFreeForGood": "GPS izleme ücretsiz. Tek bir ödeme, ek harita katmanları, detaylı kayıtlar, yedi günlük tahminler ve yedeklemeler de dahil olmak üzere tüm Pro özelliklerine kalıcı erişim sağlar. Google Play fiyatı yerel para biriminde gösterir."

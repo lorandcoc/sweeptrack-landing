@@ -5,7 +5,7 @@
   },
   "coverage": {
     "title": "Gps-sporen en eerdere zoekrondes | SweepTrack Pro",
-    "description": "Open je laatste bezoek. Je eerdere routes verschijnen als gekleurde stippellijnen tijdens het opnemen en in het overzicht. De route van vandaag is een doorgetrokken groene lijn.",
+    "description": "Ga verder met je vorige zoekronde. Op de gps-kaart zie je de route van vandaag in het groen en eerdere routes als gekleurde stippellijnen.",
     "free10SessionsAMonth": "Gratis · 10 sessies per maand",
     "heading": "Vind de strook die je hebt overgeslagen",
     "goBackToAFind": "Hierheen terugkeren",
@@ -41,7 +41,7 @@
   },
   "overlays": {
     "title": "Oude kaarten en gps-overlays | SweepTrack Pro",
-    "description": "Vergelijk oude topografische kaarten met satellietbeelden. Lijn een gescande kaart uit en zie welke delen van een oude weg je al hebt onderzocht met je metaaldetector.",
+    "description": "Leg een oude kaart over de satellietfoto en vergelijk je gps-routes. Zo zie je welke delen van een pad je al met de metaaldetector hebt afgezocht.",
     "baseMaps": "Basiskaarten",
     "satelliteNormalAndTerrainPick": "Kies tussen satelliet-, normale en terreinweergave.",
     "oldMap": "Oude Kaart",
@@ -255,7 +255,7 @@
   },
   "pricing": {
     "title": "Prijzen en gratis functies | SweepTrack Pro",
-    "description": "Begin met het gebruik van SweepTrack Pro gratis. Een enkele aankoop geeft u onbeperkt sessies, geavanceerde kaarten, back-ups en alle Pro functies voor het leven. Geen abonnement nodig.",
+    "description": "Start gratis met SweepTrack Pro. Met één aankoop krijg je levenslang onbeperkte sessies, uitgebreide kaarten en back-ups, zonder abonnement.",
     "trackingIsFree": "Gratis gps-tracking",
     "heading": "Wat kost SweepTrack Pro?",
     "trackingIsFreeForGood": "GPS tracking is gratis. Een eenmalige betaling geeft u permanente toegang tot alle Pro-functies, inclusief extra kaartlagen, gedetailleerde records, zevendaagse voorspellingen en back-ups. Google Play toont de prijs in uw lokale valuta."
@@ -310,7 +310,7 @@
   },
   "iphone": {
     "title": "Wachtlijst voor iPhone | SweepTrack Pro",
-    "description": "SweepTrack Pro is momenteel alleen beschikbaar op Android. Schrijf je in op de wachtlijst om een e-mail te ontvangen als er een iPhone-versie wordt uitgebracht.",
+    "description": "SweepTrack Pro is nu beschikbaar voor Android. Meld je aan voor de wachtlijst en ontvang een e-mail als er een iPhone-versie verschijnt.",
     "heading": "Wil je de app op je iPhone?",
     "seeTheApp": "Bekijk de app",
     "straightAnswerSweeptrackProIs": "SweepTrack Pro is momenteel alleen beschikbaar op Android. We overwegen een iPhone-versie. Er is geen bevestigde release datum.",

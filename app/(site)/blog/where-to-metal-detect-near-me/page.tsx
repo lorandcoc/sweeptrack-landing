@@ -6,7 +6,7 @@ import { POSTS_BY_SLUG } from "@/lib/posts";
 const post = POSTS_BY_SLUG.get("where-to-metal-detect-near-me")!;
 const details = {
   ...post,
-  description: "Find places to metal detect near you. Check official park maps, ask about digging and finds, and mark the part of a beach or field you can search.",
+  description: "Find places to metal detect near you. Check official park maps and beach rules by state, or draft a free permission letter for a private field.",
   author: { "@type": "Organization", name: "Loriba", url: "https://sweeptrack.pro" },
 };
 
@@ -39,6 +39,26 @@ export default function Post() {
           recover a target and keep a find. The answers can differ even within one park.
         </p>
 
+        <h2>Start with your state or country</h2>
+        <p>
+          In the US, <Link href="/blog/metal-detecting-laws-in-the-us">choose your state</Link>{" "}
+          to find the agency that manages state parks. For local examples, start with{" "}
+          <Link href="/blog/best-places-to-metal-detect-in-california">California</Link>,{" "}
+          <Link href="/blog/best-places-to-metal-detect-in-florida">Florida</Link>,{" "}
+          <Link href="/blog/best-places-to-metal-detect-in-ohio">Ohio</Link>,{" "}
+          <Link href="/blog/best-places-to-metal-detect-in-texas">Texas</Link> or{" "}
+          <Link href="/blog/best-places-to-metal-detect-in-virginia">Virginia</Link>.
+          For a city park, check with the city about the particular stretch you want to search.
+        </p>
+        <p>
+          Outside the US, check the guides for{" "}
+          <Link href="/blog/metal-detecting-laws-in-the-uk">the UK</Link>,{" "}
+          <Link href="/blog/metal-detecting-laws-in-germany">Germany</Link> and{" "}
+          <Link href="/blog/metal-detecting-laws-in-australia">Australia</Link>.
+          For Romania, use the{" "}
+          <a href="https://ro.sweeptrack.pro/pot-detecta-aici" hrefLang="ro">county checklist in Romanian</a>.
+        </p>
+
         <h2>Find the right map for a nearby park or beach</h2>
         <ol>
           <li>Pick a park on your street map. Look up its official page to see who manages it.
@@ -69,7 +89,9 @@ export default function Post() {
         </p>
         <p>
           Save the reply, the map and the date together. If the boundary is unclear or you cannot
-          confirm access, pick another spot.
+          confirm access, pick another spot. For a private yard or field,{" "}
+          <Link href="/tools/metal-detecting-permission-letter">draft a permission letter</Link>{" "}
+          with a description of the boundary and the dates you want to visit.
         </p>
 
         <h2>Three places to check on private land</h2>

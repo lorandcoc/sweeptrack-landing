@@ -255,7 +255,7 @@
   },
   "pricing": {
     "title": "Pricing: Free vs Pro | SweepTrack Pro Metal Detecting App",
-    "description": "SweepTrack Pro is free to start. Pro unlocks unlimited sessions, the full find record, Finds Intelligence, map overlays, offline maps for the US, starting Radar groups and every export format. Pro is a $39.99 one-time purchase for lifetime access, with no subscription. Android.",
+    "description": "Start free on Android. Compare SweepTrack Pro features for GPS tracks, find logs, offline US maps and exports before a one-time lifetime upgrade.",
     "trackingIsFree": "Tracking is free",
     "heading": "What SweepTrack Pro costs",
     "trackingIsFreeForGood": "Tracking is free for good. Pro is a one-time purchase for lifetime access, with no subscription: the map layers, the full find record, the 7-day forecast, backups and every other Pro feature. The price in your local currency is shown in Google Play."
@@ -319,7 +319,7 @@
   },
   "trust": {
     "title": "Trust Center: Your Data, in Plain English | SweepTrack Pro",
-    "description": "Exactly what SweepTrack Pro stores, what stays on your phone, what leaves it, and what you control. A plain-English data-flow table covering sessions, finds, Radar, backups, and optional diagnostics.",
+    "description": "See which GPS tracks, finds and photos stay on your phone, what Radar shares and how to manage backups and optional diagnostics in SweepTrack Pro.",
     "sessionsGpsTracks": "Sessions & GPS tracks",
     "yourLocationAndThePath": "Your location and the path you walk",
     "onYourDevicePlusYour": "On your device (plus your Google Drive if you turn on backup)",
@@ -397,7 +397,7 @@
   },
   "clubs": {
     "title": "Live GPS Map for Metal Detecting Clubs | SweepTrack Pro",
-    "description": "Run a metal detecting club? With Radar in SweepTrack Pro, every member sees the whole group live on one map on dig days, with an SOS, a shared base, shared pins and a countdown to dark. Members join free; the organizer starts the group with Pro.",
+    "description": "Plan a club detecting day with a live GPS map, shared pins and a meeting point. One Pro member starts the Radar group and everyone else joins free.",
     "sweeptrackClubProgramYourClub": "SweepTrack club program: [your club name]",
     "clubName": "Club name:",
     "regionArea": "Region / area:",

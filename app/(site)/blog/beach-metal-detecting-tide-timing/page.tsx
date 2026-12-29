@@ -5,7 +5,7 @@ import BlogPostFrame from "@/components/BlogPostFrame";
 
 const SLUG = "beach-metal-detecting-tide-timing";
 const TITLE = "Beach Metal Detecting: The Best Tide Times and Where to Search";
-const DESCRIPTION = "When to go (low tide, minus tides, after storms), how to read a tide table, and where to swing on the beach, plus the settings that keep a detector quiet on wet salt sand.";
+const DESCRIPTION = "Plan a beach metal detecting trip around low tide. Read tide tables, choose where to search and adjust your detector for wet salt sand.";
 const IMAGE = "/screenshots/tides.webp";
 const PUBLISHED = "2026-01-14";
 const UPDATED = "2026-11-25";
@@ -110,7 +110,7 @@ export default function Post() {
           </p>
           <ul>
             <li>Choose the beach mode if your detector has one.</li>
-            <li>Ground balance on clean wet sand, and again when you move between dry and wet sand.</li>
+            <li><Link href="/blog/metal-detector-settings-ground-balance">Ground balance</Link> on clean wet sand, and again when you move between dry and wet sand.</li>
             <li>Lower the sensitivity until the noise settles, rather than chasing faint signals through the chatter.</li>
             <li>Use a sand scoop. A long-handled one saves your back in the wet zone.</li>
           </ul>

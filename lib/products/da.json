@@ -5,7 +5,7 @@
   },
   "coverage": {
     "title": "GPS-spor og tidligere besøg på marken | SweepTrack Pro",
-    "description": "Åbn dit seneste besøg. Tidligere spor vises som stiplede linjer i forskellige farver både under optagelsen og i oversigten. Dagens spor er en ubrudt grøn linje.",
+    "description": "Fortsæt din tur med metaldetektoren. På GPS-kortet er dagens rute grøn, mens tidligere ruter vises som stiplede linjer i forskellige farver.",
     "free10SessionsAMonth": "Gratis · 10 sessioner om måneden",
     "heading": "Find den stribe, du sprang over sidst",
     "goBackToAFind": "Vend tilbage hertil",
@@ -41,7 +41,7 @@
   },
   "overlays": {
     "title": "Gamle kort og GPS-kortlag | SweepTrack Pro",
-    "description": "Sammenlign gamle topografiske kort med satellitbilleder. Juster et scannet kort, og se, hvilke dele af en gammel vej du allerede har udforsket med din metaldetektor.",
+    "description": "Læg et gammelt kort over satellitbilledet, og sammenlign dine GPS-spor for at se, hvilke dele af en vej du allerede har afsøgt med metaldetektoren.",
     "baseMaps": "Basiskort",
     "satelliteNormalAndTerrainPick": "Vælg mellem satellit-, normal- og terrænvisninger.",
     "oldMap": "Gammelt kort",
@@ -255,7 +255,7 @@
   },
   "pricing": {
     "title": "Pris og gratis funktioner | SweepTrack Pro",
-    "description": "Begynd at bruge SweepTrack Pro gratis. Et enkelt køb giver dig ubegrænsede sessioner, avancerede kort, sikkerhedskopier og alle Pro funktioner for livet. Intet abonnement nødvendigt.",
+    "description": "Prøv SweepTrack Pro gratis. Med ét køb får du adgang til ubegrænsede ture, avancerede kort og sikkerhedskopier for livet uden abonnement.",
     "trackingIsFree": "Gratis GPS-sporing",
     "heading": "Hvad koster SweepTrack Pro?",
     "trackingIsFreeForGood": "GPS-sporing er gratis. En enkelt betaling giver dig permanent adgang til alle Pro-funktioner, herunder yderligere kortlag, detaljerede optegnelser, syvdages prognoser og sikkerhedskopier. Google Play viser prisen i din lokale valuta."

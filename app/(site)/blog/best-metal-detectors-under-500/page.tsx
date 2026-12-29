@@ -204,8 +204,15 @@ export default function Post() {
 
           <h2>How to test your new detector on the first outing</h2>
           <p>
+            If you’re <Link href="/blog/choosing-a-beginner-metal-detector">choosing your first detector</Link>,
+            start with the ground you’ll use it on most. Pick a familiar patch where you have permission.
+            The <Link href="/tools/metal-detector-settings">free detector settings guide</Link> gives you a starting
+            point for your first comparison.
+          </p>
+          <p>
             On ground you have permission to search, try two modes on the same undisturbed target.
-            Sweep from the same direction at the same speed. Write down the tone and target ID each
+            Sweep from the same direction at the same speed. Write down the tone and{" "}
+            <Link href="/blog/metal-detector-target-id-numbers">target ID</Link> each
             time, then record what you actually recovered. A note like “Park, steady high tone.
             Field, broken tone. Folded foil.” is useful the next time you hear that signal.
           </p>

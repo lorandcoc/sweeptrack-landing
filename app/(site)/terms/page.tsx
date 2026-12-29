@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { legalMetadata } from "@/lib/social";
 import { cookies } from "next/headers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -6,12 +6,11 @@ import LegalPage from "@/components/LegalPage";
 import { I18nProvider } from "@/lib/i18n";
 import { getDictionary, isLocale, type LocaleCode } from "@/lib/getDictionary";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/terms" },
-  title: "Terms of Service",
-  description:
-    "Terms of Service for SweepTrack Pro, the GPS tracking app for metal detecting.",
-};
+export const metadata = legalMetadata(
+  "/terms",
+  "Terms of Service",
+  "Read the terms for using SweepTrack Pro, including GPS tracking, map access, purchases and your responsibilities when metal detecting.",
+);
 
 async function detectLocale(): Promise<LocaleCode> {
   const store = await cookies();
@@ -25,7 +24,7 @@ export default async function TermsOfService() {
   return (
     <I18nProvider initialLocale={locale} initialDict={dict}>
       <Header />
-      <LegalPage page="terms" />
+      <LegalPage page="terms" locale={locale} />
       <Footer />
     </I18nProvider>
   );

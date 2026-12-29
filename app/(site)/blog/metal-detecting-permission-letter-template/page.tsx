@@ -64,7 +64,9 @@ export default function Post() {
 
           <h2>Free metal detecting permission form</h2>
           <p>
-            Copy it into a document, or <a href={PDF} target="_blank" rel="noopener noreferrer">print the PDF</a> and fill it in by hand. Cross out anything that does not apply, and keep a signed copy each.
+            <Link href="/tools/metal-detecting-permission-letter">Write a request for your landowner</Link>{" "}
+            with the parcel and visit dates filled in. For the agreement itself, copy the form below or{" "}
+            <a href={PDF} target="_blank" rel="noopener noreferrer">print the PDF</a> and fill it in by hand. Cross out anything that does not apply, and keep a signed copy each.
           </p>
           <div className="post-letter">
             <p className="mb-4"><strong>METAL DETECTING PERMISSION AGREEMENT</strong></p>
