@@ -96,6 +96,7 @@ export default function Footer({ children }: { children?: ReactNode }) {
               <Link prefetch={false} href={localHref(locale, "/whats-new")} className="hover:text-foreground transition-colors">{t("footer.updates")}</Link>
               <Link prefetch={false} href={localHref(locale, "/iphone")} className="hover:text-foreground transition-colors">{t("footer.iphone")}</Link>
               <Link prefetch={false} href="/blog" className="hover:text-foreground transition-colors">{t("footer.guides")}{locale !== "en" && " (EN)"}</Link>
+              <Link prefetch={false} href="/how-a-metal-detector-works" className="hover:text-foreground transition-colors" lang="en">3D detector lab{locale !== "en" && " (EN)"}</Link>
               {locale === "en" && <Link prefetch={false} href="/tools" className="hover:text-foreground transition-colors">Free detecting tools</Link>}
               <a href={locale === "en" ? "/#community" : "/" + locale + "#community"} onClick={scrollToHash} className="hover:text-foreground transition-colors">{t("footer.community")}</a>
             </div>

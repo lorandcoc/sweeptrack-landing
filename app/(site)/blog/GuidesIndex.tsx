@@ -98,6 +98,14 @@ export default function GuidesIndex({ fieldNotes }: { fieldNotes: React.ReactNod
         </h1>
         <p className="mt-4 text-lg text-muted">{t("blog.subtitle").replace("{count}", String(visiblePosts.length))}</p>
 
+        <Link href="/how-a-metal-detector-works" className="panel panel-link mt-9 flex flex-wrap items-center justify-between gap-5 p-6">
+          <div>
+            <p className="mb-1 text-sm font-semibold text-accent">Interactive guide</p>
+            <h2 className="font-display text-2xl">How a metal detector works in 3D</h2>
+            <p className="mt-2 text-muted">Explore the MANTICORE and DEUS II, then test a signal over buried metal.</p>
+          </div>
+          <span className="font-semibold text-accent">Open detector lab &rarr;</span>
+        </Link>
         {fieldNotes}
         <h2 className="mt-16 font-display text-2xl sm:text-3xl">Guides and tutorials</h2>
         {featured && filter === "all" && (

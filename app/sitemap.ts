@@ -1,3 +1,4 @@
+import { detectorLanguages } from "@/lib/detectorGuide";
 import type { MetadataRoute } from "next";
 import { tools, toolsPath, toolAlternates } from "@/lib/fieldTools";
 import { fieldIds } from "@/lib/fieldFeatures";
@@ -33,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: toolAlternates(tool?.key) },
     })),
     ...variants("", 0.9),
+    { url: detectorLanguages.en, lastModified: "2026-12-29", changeFrequency: "monthly", priority: 0.9, alternates: { languages: detectorLanguages } },
     ...PRODUCTS.flatMap((page) => {
       if (page === "trust") return variants("/trust", 0.5, "yearly");
       if (page === "whats-new") return variants("/whats-new", 0.6, "monthly");
