@@ -22,6 +22,7 @@ export default function Post() {
         readTime="7 min"
         publishedDate={PUBLISHED}
         relatedGuides={[
+          { href: "/blog/choosing-a-metal-detecting-app", title: "How to Choose a Field Companion App for Metal Detecting" },
           { href: "/blog/best-weather-conditions-for-metal-detecting", title: "Best Weather for Metal Detecting" },
           { href: "/blog/metal-detecting-permission-letter-template", title: "Permission Letter Template" },
           { href: "/blog/how-to-track-metal-detecting-sessions-gps", title: "Track Your Sessions with GPS" },

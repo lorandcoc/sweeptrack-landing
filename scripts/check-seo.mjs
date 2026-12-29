@@ -46,6 +46,50 @@ for (const block of sitemap.split("<url>").slice(1)) {
     assert.ok(choices.some((tag) => attr(tag, "hreflang") === code && attr(tag, "href") === absolute(route(code, entry.suffix))), path + " sitemap " + code);
   }
 }
+const guidePath = "/blog/choosing-a-metal-detecting-app";
+const demoPaths = targets.map((target) => "/videos/" + target.split("#")[1]);
+const xmlBlocks = sitemap.split("<url>").slice(1);
+for (const path of [guidePath, ...demoPaths]) assert.ok(paths.includes(path), "Missing " + path);
+const feed = await get("/blog/feed.xml");
+assert.ok(feed.includes("<link>" + site + guidePath + "</link>"), "Field test missing from RSS");
+const robots = await get("/robots.txt");
+assert.ok(robots.includes("Sitemap: " + site + "/sitemap.xml"), "Sitemap not advertised in robots.txt");
+
+function checkDiscovery(path, page, schemas, anchors) {
+  const hasLink = (href) => anchors.some((tag) => attr(tag, "href") === href);
+  const findSchema = (type) => schemas.find((item) => item["@type"] === type);
+  if (path === "/" || path === "/blog") assert.ok(hasLink(guidePath), "Missing field test link on " + path);
+  if (path === "/") {
+    const app = findSchema("SoftwareApplication");
+    assert.ok(app.alternateName.includes("SweepTrack Metal Detecting App"));
+    assert.equal(app.sameAs, "https://play.google.com/store/apps/details?id=com.sweeptrack.native");
+    assert.match(app.description, /field companion app/i);
+    assert.match(page.match(/<main[\s\S]*?<\/main>/)?.[0] || "", /field companion app/i);
+  }
+  if (path === guidePath) {
+    assert.equal(findSchema("BlogPosting")?.author?.name, "Loriba");
+    assert.ok(hasLink("/field-test.csv") && page.includes('id="field-test"'));
+  }
+  targets.forEach((target, i) => {
+    if (path === target.split("#")[0]) assert.ok(hasLink(demoPaths[i]), "Missing watch link on " + path);
+  });
+  if (!demoPaths.includes(path)) return;
+  const video = findSchema("VideoObject");
+  const player = tags(page, "video")[0];
+  const xml = xmlBlocks.find((entry) => entry.includes("<loc>" + site + path + "</loc>"));
+  assert.equal(video.url, site + path);
+  assert.equal(video.contentUrl, site + attr(player, "src"));
+  assert.equal(video.thumbnailUrl, site + attr(player, "poster"));
+  assert.ok(video.transcript.length > 100 && page.includes("Video transcript"), path + " transcript");
+  assert.ok(xml.includes("<video:content_loc>" + video.contentUrl + "</video:content_loc>"));
+  assert.ok(xml.includes("<video:thumbnail_loc>" + video.thumbnailUrl + "</video:thumbnail_loc>"));
+  const seconds = xml.match(/<video:duration>(\d+)<\/video:duration>/)?.[1];
+  assert.ok(seconds && video.duration === "PT" + seconds + "S", path + " duration");
+  for (const code of languages) {
+    assert.ok(tags(page, "track").some((t) => attr(t, "srclang") === code && attr(t, "src") === attr(player, "src").replace(".mp4", "." + code + ".vtt")), path + " caption " + code);
+  }
+}
+
 const titles = new Set();
 const descriptions = new Set();
 async function check(path) {
@@ -59,12 +103,14 @@ async function check(path) {
   assert.deepEqual(canonicals, [absolute(path)], path + " canonical");
   assert.ok(!metadata.some((tag) => /^(robots|googlebot)$/i.test(attr(tag, "name")) && /noindex/i.test(attr(tag, "content"))), path + " noindex");
   assert.ok(metadata.some((tag) => attr(tag, "property") === "og:image" && attr(tag, "content")?.startsWith(site + "/")), path + " preview image");
+  const schemas = [...source.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+    .flatMap(([, json]) => { const data = JSON.parse(json); return data["@graph"] || [data]; });
+  const anchors = tags(page, "a");
+  checkDiscovery(path, page, schemas, anchors);
   const variant = translated.get(path);
   if (!variant) return;
   const { lang, suffix } = variant;
   assert.equal(tags(page, "h1").length, 1, path + " heading");
-  const schemas = [...source.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
-    .flatMap(([, json]) => { const data = JSON.parse(json); return data["@graph"] || [data]; });
   assert.ok(schemas.some((item) => item.url === absolute(path) && item.inLanguage === lang), path + " schema");
   for (const target of targets) {
     const [url, id] = target.split("#");
@@ -78,7 +124,6 @@ async function check(path) {
   assert.ok(summary && !titles.has(suffix + title) && !descriptions.has(suffix + summary), path + " missing or repeated search copy");
   titles.add(suffix + title);
   descriptions.add(suffix + summary);
-  const anchors = tags(page, "a");
   const alternates = links.filter((tag) => attr(tag, "hreflang"));
   assert.equal(alternates.length, languages.length + 1, path + " alternate count");
   for (const code of [...languages, "x-default"]) {

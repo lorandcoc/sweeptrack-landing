@@ -24,6 +24,7 @@ export default function Post() {
         publishedDate={PUBLISHED}
         updatedDate={UPDATED}
         relatedGuides={[
+          { href: "/videos/field-history", title: "Watch how to find a visit by date" },
           { href: "/blog/metal-detecting-permission-letter-template", title: "Permission Letter Template" },
           { href: "/blog/setting-up-perimeter-guard", title: "Setting Up Perimeter Guard" },
         ]}

@@ -1,3 +1,4 @@
+import { PLAY_URL } from "@/lib/playStore";
 import { fieldIds } from "@/lib/fieldFeatures";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
@@ -20,8 +21,8 @@ const entities = [
     name: "SweepTrack Pro",
     url: "https://sweeptrack.pro",
     publisher: { "@id": "https://sweeptrack.pro/#org" },
-    description:
-      "Metal detecting app for Android: GPS session tracking, find logging, an Old Map layer, your own map overlays, offline USGS maps for the US, Radar live group positioning, the Permission Vault, Perimeter Guard, a detecting forecast and Google Drive backup.",
+    alternateName: "SweepTrack",
+    description: getDictionary("en")["seo.description"],
   },
   {
     "@type": "Organization",
@@ -29,12 +30,13 @@ const entities = [
     name: "Loriba",
     legalName: "Coc Lorand-Adrian P.F.A.",
     url: "https://sweeptrack.pro",
-    logo: "https://sweeptrack.pro/icon.svg",
+    logo: "https://sweeptrack.pro/icon-512.png",
     founder: { "@type": "Person", name: "Lorand", url: "https://lorand.cc" },
     sameAs: [
       "https://www.facebook.com/sweeptrackpro",
       "https://www.youtube.com/@SweepTrackPro",
       "https://www.instagram.com/sweeptrackpro",
+      "https://www.tiktok.com/@sweeptrackpro",
     ],
     contactPoint: {
       "@type": "ContactPoint",
@@ -50,13 +52,9 @@ const entities = [
     applicationCategory: "UtilitiesApplication",
     applicationSubCategory: "Metal Detecting",
     operatingSystem: "Android",
-    alternateName: [
-      "Metal Detecting App",
-      "Metal Detecting App for Android",
-      "Metal Detector GPS App",
-    ],
-    description:
-      "Metal detecting GPS app for Android. Record each session on the satellite map and see the ground you covered, log finds where they came up, read your finds with Finds Intelligence, lay old USGS topo maps or your own scanned maps over the live map, detect as a group with Radar, and keep landowner permissions in the Permission Vault.",
+    alternateName: ["SweepTrack", "SweepTrack Metal Detecting App"],
+    sameAs: PLAY_URL,
+    identifier: "com.sweeptrack.native",
     offers: [
       {
         "@type": "Offer",
@@ -64,7 +62,6 @@ const entities = [
         priceCurrency: "USD",
         name: "Free",
         availability: "https://schema.org/InStock",
-        priceValidUntil: "2027-12-31",
         description:
           "GPS tracking, 10 sessions a month, finds with a type, name, notes and a photo, 5 waypoints, 1 Permission Vault entry, 1 detector preset, joining Radar groups, the forecast for today and tomorrow, 3 color themes",
       },
@@ -106,7 +103,7 @@ const entities = [
       "No ads and no advertising trackers; crash and usage diagnostics are opt-in",
     ],
     url: "https://sweeptrack.pro",
-    downloadUrl: "https://play.google.com/store/apps/details?id=com.sweeptrack.native",
+    downloadUrl: PLAY_URL,
     image: "https://sweeptrack.pro/icon-512.png",
     screenshot: [
       "https://sweeptrack.pro/screenshots/session-map.webp",
@@ -126,12 +123,12 @@ const entities = [
 export default function LandingPage({ locale = "en" }: { locale?: LocaleCode }) {
   const url = localeUrl(locale);
   const dict = getDictionary(locale);
-  const graph = locale === "en" ? entities : entities.map((item) => {
+  const graph = entities.map((item) => {
     if (item["@type"] !== "SoftwareApplication") return item;
     return {
       ...item,
       description: dict["seo.description"],
-      featureList: fieldIds.map((id) => dict["visits." + id + ".body"]),
+      featureList: locale === "en" ? item.featureList : fieldIds.map((id) => dict["visits." + id + ".body"]),
     };
   });
   const jsonLd = {

@@ -32,6 +32,7 @@ export interface PostMeta {
 
 export const POSTS: readonly PostMeta[] = [
   // Guides
+  { slug: "choosing-a-metal-detecting-app", title: "How to Choose a Field Companion App for Metal Detecting", publishedDate: "2026-12-29", category: "guides" },
   { slug: "how-to-use-old-maps-for-metal-detecting", title: "Old Maps for Metal Detecting: Where to Find Them Free", publishedDate: "2026-02-28", updatedDate: "2026-11-25", category: "guides" },
   { slug: "metal-detecting-permission-letter-template", title: "Metal Detecting Permission Letter: Free Printable Template (PDF)", publishedDate: "2026-03-18", updatedDate: "2026-09-29", category: "guides" },
   { slug: "how-to-track-metal-detecting-sessions-gps", title: "How to Track Your Metal Detecting Sessions with GPS", publishedDate: "2026-02-25", updatedDate: "2026-12-27", category: "guides" },
@@ -51,7 +52,7 @@ export const POSTS: readonly PostMeta[] = [
   { slug: "setting-up-perimeter-guard", title: "Setting Up Perimeter Guard: Stay Within Your Permitted Zone", publishedDate: "2026-03-27", updatedDate: "2026-11-25", category: "tutorials" },
   { slug: "using-the-permission-vault", title: "Using the Permission Vault to Manage Landowner Permissions", publishedDate: "2026-04-08", updatedDate: "2026-11-25", category: "tutorials" },
   { slug: "downloading-offline-maps", title: "Downloading Offline Maps for Metal Detecting Without Cell Service", publishedDate: "2026-02-16", updatedDate: "2026-11-25", category: "tutorials" },
-  { slug: "using-track-overlay", title: "Using Track Overlay to See Where You Already Walked", publishedDate: "2026-04-11", updatedDate: "2026-11-25", category: "tutorials" },
+  { slug: "using-track-overlay", title: "Using Track Overlay to See Where You Already Walked", publishedDate: "2026-04-11", updatedDate: "2026-12-29", category: "tutorials" },
   { slug: "cloud-backup-google-drive", title: "Cloud Backup: Never Lose Your Detecting Data", publishedDate: "2026-02-07", updatedDate: "2026-11-25", category: "tutorials" },
   { slug: "night-vision-mode", title: "Night Vision Mode for Dawn and Dusk Detecting", publishedDate: "2026-03-21", updatedDate: "2026-11-25", category: "tutorials" },
   { slug: "logging-finds-photo-video-audio", title: "Logging Finds with Photos, Videos, and Audio Notes", publishedDate: "2026-03-03", updatedDate: "2026-11-25", category: "tutorials" },

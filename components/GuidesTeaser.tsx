@@ -10,7 +10,9 @@ export default function GuidesTeaser({ locale }: { locale: LocaleCode }) {
     { href: GPS_GUIDE, title: propsFor("gps", locale).copy.title },
     { href: "/blog/how-to-use-old-maps-for-metal-detecting", title: d["product.guideOld"] },
     { href: "/blog/where-to-metal-detect-near-me", title: d["product.guideWhere"] },
-    { href: "/blog/best-metal-detectors-under-500", title: d["product.guideBest"] },
+    locale === "en"
+      ? { href: "/blog/choosing-a-metal-detecting-app", title: "How to Choose a Field Companion App for Metal Detecting" }
+      : { href: "/blog/best-metal-detectors-under-500", title: d["product.guideBest"] },
     { href: "/blog/metal-detecting-permission-letter-template", title: d["product.guideLetter"] },
   ];
   return (

@@ -24,6 +24,7 @@ export default function Post() {
         publishedDate={PUBLISHED}
         updatedDate={UPDATED}
         relatedGuides={[
+          { href: "/videos/unsorted-review", title: "Watch how to sort finds after a session" },
           { href: "/blog/metal-detecting-for-beginners", title: "Metal Detecting for Beginners" },
           { href: "/blog/understanding-session-statistics", title: "Understanding Your Session Statistics" },
         ]}

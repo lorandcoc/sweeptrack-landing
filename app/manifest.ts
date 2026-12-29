@@ -1,11 +1,11 @@
+import english from "@/dictionaries/en.json";
 import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "SweepTrack Pro — Metal Detecting GPS App",
     short_name: "SweepTrack Pro",
-    description:
-      "Metal detecting GPS app for Android. Tracking, maps, Waypoints, Radar live group positioning, forecast, permission management, and 45+ field tools.",
+    description: english["seo.description"],
     start_url: "/",
     display: "standalone",
     background_color: "#f6f7f8",

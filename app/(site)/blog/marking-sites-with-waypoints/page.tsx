@@ -23,6 +23,7 @@ export default function Post() {
         readTime="4 min"
         publishedDate={PUBLISHED}
         relatedGuides={[
+          { href: "/videos/return-here", title: "Watch how to get back to a saved find" },
           { href: "/blog/where-to-metal-detect-near-me", title: "Where to Metal Detect Near Me" },
           { href: "/blog/using-the-permission-vault", title: "Using the Permission Vault to Manage Permissions" },
         ]}

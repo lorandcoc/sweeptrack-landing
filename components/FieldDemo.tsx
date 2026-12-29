@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import continued from "@/public/demos/continue-session.webp";
 import returning from "@/public/demos/return-here.webp";
 import historyShot from "@/public/demos/field-history.webp";
@@ -75,7 +76,7 @@ export default function FieldDemo({ id, priority = false }: { id: FieldFeature; 
   }
 
   return (
-    <div className="flex justify-center">
+    <div className="flex flex-col items-center">
       <a href={path + ".mp4"} onClick={watch} aria-haspopup="dialog" aria-controls={"watch-" + id}
         className="group w-[230px] sm:w-[260px] md:w-full max-w-[278px] rounded-[20px] focus-visible:outline-offset-4">
         <div className="phone-frame">
@@ -86,6 +87,11 @@ export default function FieldDemo({ id, priority = false }: { id: FieldFeature; 
           <Label id={id} />
         </span>
       </a>
+      {locale === "en" && (
+        <Link href={"/videos/" + id} className="mt-3 text-sm text-accent underline underline-offset-4">
+          {name} video and transcript
+        </Link>
+      )}
       <dialog id={"watch-" + id} ref={dialog} onClose={stop} aria-label={name}
         onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}
         className="m-auto w-[min(94vw,46dvh,26rem)] max-h-[98dvh] rounded-[10px] border border-hairline bg-surface text-foreground backdrop:bg-black/85">

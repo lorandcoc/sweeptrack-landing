@@ -1,3 +1,4 @@
+import english from "@/dictionaries/en.json";
 import { socialImage } from "@/lib/social";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
@@ -24,11 +25,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://sweeptrack.pro"),
   title: {
-    default: "Metal Detecting App for Android | SweepTrack Pro",
+    default: english["seo.title"],
     template: "%s | SweepTrack Pro",
   },
-  description:
-    "Metal detecting app for Android. GPS tracking, old USGS topo map overlays, offline maps for the US, Permission Vault, Detecting Forecast and Cloud Backup. Free download, no ads.",
+  description: english["seo.description"],
   openGraph: { images: [socialImage] },
   robots: {
     index: true,

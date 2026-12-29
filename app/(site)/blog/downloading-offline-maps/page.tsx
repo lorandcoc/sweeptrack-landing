@@ -24,6 +24,7 @@ export default function Post() {
         publishedDate={PUBLISHED}
         updatedDate={UPDATED}
         relatedGuides={[
+          { href: "/blog/choosing-a-metal-detecting-app", title: "Test GPS and find logging without cell service" },
           { href: "/blog/how-to-use-old-maps-for-metal-detecting", title: "How to Use Old Maps for Metal Detecting" },
           { href: "/blog/how-to-track-metal-detecting-sessions-gps", title: "Track Your Sessions with GPS" },
         ]}
