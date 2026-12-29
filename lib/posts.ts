@@ -36,7 +36,7 @@ export const POSTS: readonly PostMeta[] = [
   ...FIELD_NOTES,
   // Guides
   { slug: "choosing-a-metal-detecting-app", title: "How to Choose a Field Companion App for Metal Detecting", publishedDate: "2026-12-29", category: "guides" },
-  { slug: "how-to-use-old-maps-for-metal-detecting", title: "Old Maps for Metal Detecting: Where to Find Them Free", publishedDate: "2026-02-28", updatedDate: "2026-11-25", category: "guides" },
+  { slug: "how-to-use-old-maps-for-metal-detecting", title: "Old Maps for Metal Detecting: Where to Find Them Free", publishedDate: "2026-02-28", updatedDate: "2026-12-29", category: "guides" },
   { slug: "metal-detecting-permission-letter-template", title: "Metal Detecting Permission Letter: Free Printable Template (PDF)", publishedDate: "2026-03-18", updatedDate: "2026-09-29", category: "guides" },
   { slug: "how-to-track-metal-detecting-sessions-gps", title: "How to Track Your Metal Detecting Sessions with GPS", publishedDate: "2026-02-25", updatedDate: "2026-12-27", category: "guides" },
   { slug: "detecting-as-a-group-with-radar", title: "Detecting as a Group: Live Positions with Radar", publishedDate: "2026-06-24", updatedDate: "2026-12-28", category: "guides" },
@@ -79,7 +79,7 @@ export const POSTS: readonly PostMeta[] = [
   { slug: "metal-detecting-laws-in-the-uk", title: "Metal Detecting Laws in the UK", publishedDate: "2026-03-12", category: "location" },
   { slug: "metal-detecting-laws-in-the-us", title: "Metal Detecting Laws in the US", publishedDate: "2026-03-15", category: "location" },
   { slug: "metal-detecting-laws-in-australia", title: "Metal Detecting Laws in Australia", publishedDate: "2026-03-09", category: "location" },
-  { slug: "where-to-metal-detect-near-me", title: "Where to Metal Detect Near Me: Finding Good Spots Anywhere", publishedDate: "2026-04-14", category: "location" },
+  { slug: "where-to-metal-detect-near-me", title: "Where to Metal Detect Near Me? Maps and Permission Checks", publishedDate: "2026-04-14", updatedDate: "2026-12-29", category: "location" },
 
   // Gear
   { slug: "best-metal-detectors-under-500", title: "Best Metal Detectors Under $500 in 2026: 9 Picks Compared", publishedDate: "2026-01-17", updatedDate: "2026-09-29", category: "gear" },

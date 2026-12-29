@@ -5,10 +5,10 @@ import { MapCompareStage } from "@/components/MapCompareSlider";
 
 const SLUG = "how-to-use-old-maps-for-metal-detecting";
 const TITLE = "Old Maps for Metal Detecting: Where to Find Them Free";
-const DESCRIPTION = "Where to find old topographic maps, fire insurance maps and aerial photos for free, what to look for on them, and how to turn a vanished farmhouse into a detecting plan.";
+const DESCRIPTION = "Find free old maps for metal detecting, compare a USGS map with a satellite view, check a pin against three landmarks and see which maps work offline.";
 const IMAGE = "/screenshots/historical-map.webp";
 const PUBLISHED = "2026-02-28";
-const UPDATED = "2026-11-25";
+const UPDATED = "2026-12-29";
 
 export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED, updatedDate: UPDATED });
 
@@ -82,15 +82,36 @@ export default function Post() {
             <li><strong>Search in a pattern.</strong> Work outward from where the house stood: the yard, the path to the well, the route to the road. Record where you have been so the next visit starts where this one ended.</li>
           </ol>
 
-          <h2>Old maps in SweepTrack Pro</h2>
+          <h2>Which maps can you use offline in SweepTrack?</h2>
           <p>
-            In SweepTrack Pro, choose Old Map as the map type in Layers. In the US it lays old USGS topographic maps, served by Esri&apos;s USA Topo layer, over today&apos;s satellite view, and in Romania it offers three series: Soviet 1:50k, Firing Plans 1:20k and Austrian 1:200k. An opacity slider fades between the old map and the satellite view, so you can see where a vanished building stood relative to the trees and fences in front of you. Old Map loads from the internet and can&apos;t be downloaded for offline use, so do your map work where you have a signal.
+            SweepTrack records your phone’s GPS route without cell service. The map you see behind
+            that line depends on what you saved before you left. Here’s how to plan a trip.
+          </p>
+          <ul>
+            <li><strong>Historical maps in the US and Romania.</strong> In Layers, choose Old Map
+              with Pro while you have a connection. In the US, it shows USGS maps from Esri’s USA
+              Topo layer. In Romania, choose Soviet (1:50,000), Firing Plans (1:20,000) or Austrian
+              (1:200,000). Old Map streams over the internet and cannot be downloaded.</li>
+            <li><strong>Offline maps in the US.</strong> Pro lets you{" "}
+              <Link href="/blog/downloading-offline-maps">download a pack of USGS Imagery or USGS Topo tiles</Link>.
+              Turn on Offline Tiles and check that the area you plan to walk is visible before you travel.</li>
+            <li><strong>Your own scans.</strong> For a local plat, estate plan or aerial photo, you can{" "}
+              <Link href="/blog/import-and-georeference-your-own-maps">import a PNG, JPG or WebP image with Pro</Link>.
+              Align it by hand or use control points.</li>
+          </ul>
+
+          <h2>Check a map pin before you walk to it</h2>
+          <p>
+            Imagine the old map shows a farmhouse between a bridge and a road junction. Fade the{" "}
+            <Link href="/overlays">overlay</Link> in and out to check those two landmarks. Now
+            check a third point near the farmhouse, such as a bend in a stone wall, that you
+            didn’t use to align the map. If it lands on the wrong side of the road, check a
+            second map edition before trusting the farmhouse pin.
           </p>
           <p>
-            Drop a Waypoint on each promising spot as you find it. The categories include homestead, old well, church, foundation and &ldquo;investigate later&rdquo;, and each waypoint shows its distance and bearing when you are out there. For a map that is not in the USGS set, such as a county plat, an estate map or an old aerial, <Link href="/blog/import-and-georeference-your-own-maps">import it and align it over the satellite map</Link> by hand or with control points. The import takes PNG, JPG and WebP images.
-          </p>
-          <p>
-            Old Map and your own map imports are part of Pro, and the free version keeps up to five waypoints. <Link href="/overlays">See how the map overlays work</Link>.
+            Save a waypoint for the likely spot. Add the map year and a nearby landmark to your notes.
+            The free app holds up to five waypoints and shows distance and bearing in the field.
+            Before setting out, <Link href="/blog/where-to-metal-detect-near-me">check access and boundaries</Link>.
           </p>
 
           <h2>Rules to keep in mind</h2>

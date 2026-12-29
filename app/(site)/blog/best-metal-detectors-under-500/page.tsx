@@ -4,7 +4,7 @@ import BlogPostFrame from "@/components/BlogPostFrame";
 
 const SLUG = "best-metal-detectors-under-500";
 const TITLE = "Best Metal Detectors Under $500 in 2026: 9 Picks Compared";
-const DESCRIPTION = "Nine metal detectors under $500 compared on price, frequency and waterproofing, with current US prices and the best pick for parks, beaches and farm fields.";
+const DESCRIPTION = "Compare nine metal detectors under $500 for parks, beaches and fields by frequency, waterproofing and September 2026 US prices. Try a two-mode field test.";
 const IMAGE = "/screenshots/history.webp";
 const PUBLISHED = "2026-01-17";
 const UPDATED = "2026-09-29";
@@ -202,9 +202,23 @@ export default function Post() {
             <li><strong>Tightest budget:</strong> the Vanquish 360.</li>
           </ul>
 
-          <h2>After you buy</h2>
+          <h2>How to test your new detector on the first outing</h2>
           <p>
-            A better detector only finds more on ground you have not already searched. SweepTrack Pro draws your path on the map as you walk, so on the next visit you can see which parts of a field or beach you have covered and which you have missed. <Link href="/coverage">Tracking is free</Link> on Android for up to 10 sessions a month, and it works without a signal. Past sessions stay in History, and with Pro the Tracks layer lays them over the live map while you detect.
+            On ground you have permission to search, try two modes on the same undisturbed target.
+            Sweep from the same direction at the same speed. Write down the tone and target ID each
+            time, then record what you actually recovered. A note like “Park, steady high tone.
+            Field, broken tone. Folded foil.” is useful the next time you hear that signal.
+          </p>
+          <p>
+            SweepTrack is a <Link href="/blog/choosing-a-metal-detecting-app#field-test">field companion app for Android</Link>.
+            It records the route with your phone’s GPS. You enter the readings yourself, so you can
+            use it with any of the nine detectors here. The free version includes one detector preset,
+            a photo per find and up to 10 sessions a month.
+          </p>
+          <p>
+            On a second trip, <Link href="/videos/continue-session">open the first route in Continue Session</Link>{" "}
+            and walk across your earlier passes. Use landmarks to space your lanes.
+            The GPS line follows the phone and can’t tell you the exact strip the coil covered.
           </p>
 
           <p className="post-note">

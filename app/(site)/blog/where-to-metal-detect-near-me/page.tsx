@@ -1,70 +1,106 @@
-import { blogMeta, articleJsonLd } from "@/lib/blog-meta";
+import Link from "next/link";
 import BlogPostFrame from "@/components/BlogPostFrame";
+import { articleJsonLd, blogMeta } from "@/lib/blog-meta";
+import { POSTS_BY_SLUG } from "@/lib/posts";
 
-const SLUG = "where-to-metal-detect-near-me";
-const TITLE = "Where to Metal Detect Near Me: Finding Good Spots Anywhere";
-const DESCRIPTION = "A practical guide to finding productive metal detecting locations in any area using old maps, local research, and common sense to find great spots.";
-const IMAGE = "/screenshots/offline-maps.webp";
-const PUBLISHED = "2026-04-14";
+const post = POSTS_BY_SLUG.get("where-to-metal-detect-near-me")!;
+const details = {
+  ...post,
+  description: "Find places to metal detect near you. Check official park maps, ask about digging and finds, and mark the part of a beach or field you can search.",
+  author: { "@type": "Organization", name: "Loriba", url: "https://sweeptrack.pro" },
+};
 
-export const metadata = blogMeta({ slug: SLUG, title: TITLE, description: DESCRIPTION, publishedDate: PUBLISHED });
+export const metadata = blogMeta(details);
 
 export default function Post() {
+  const schema = {
+    ...articleJsonLd({ ...details, image: "/screenshots/offline-maps.webp" }),
+    inLanguage: "en",
+    isPartOf: { "@id": "https://sweeptrack.pro/blog#blog" },
+    mentions: { "@id": "https://sweeptrack.pro/#app" },
+  };
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd({ slug: SLUG, title: TITLE, description: DESCRIPTION, image: IMAGE, publishedDate: PUBLISHED })) }}
-      />
+      <script type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <BlogPostFrame
-        title={TITLE}
-        category="location"
-        readTime="5 min"
-        publishedDate={PUBLISHED}
+        title={post.title} category={post.category} readTime="3 min"
+        publishedDate={post.publishedDate} updatedDate={post.updatedDate}
         relatedGuides={[
-          { href: "/blog/how-to-use-old-maps-for-metal-detecting", title: "How to Use Old Maps for Metal Detecting" },
-          { href: "/blog/using-the-permission-vault", title: "Using the Permission Vault" },
+          { href: "/blog/metal-detecting-in-public-parks", title: "Check the rules for a public park" },
+          { href: "/blog/how-to-grid-a-field-metal-detecting", title: "Lay out your first search lanes" },
+          { href: "/blog/using-the-permission-vault", title: "Keep permission records with a field map" },
         ]}
       >
-          <p>Every detectorist asks this question eventually. You&apos;ve got the machine, you know how to use it, but where do you actually go? The answer is closer than you think. Every town in every country has spots where people gathered, played, traded, and lost things. You just need to find them.</p>
+        <p>
+          The easiest places to metal detect near you are a yard you have permission to search,
+          a beach with a designated detecting area, or a park that publishes a detecting map.
+          Start with a place close enough to revisit. Check whether you can use a detector,
+          recover a target and keep a find. The answers can differ even within one park.
+        </p>
 
-          <h2>Think Like a Person, Not a Detectorist</h2>
-          <p>The best detecting spots are places where people spent time. Not walked through: spent time. Sitting, eating, playing, swimming, trading. When people relax, things fall out of pockets. When people play, jewelry comes off. When people gather in large numbers over long periods, the accumulation of lost items is substantial.</p>
+        <h2>Find the right map for a nearby park or beach</h2>
+        <ol>
+          <li>Pick a park on your street map. Look up its official page to see who manages it.
+            A city, county and state can run different stretches of the same shoreline.</li>
+          <li>Search for the park’s full name plus “metal detecting” and “permit”.
+            Look for a map that shows the permitted area and a date on the rules.</li>
+          <li>Zoom in on two landmarks you can recognize on foot, such as a boardwalk and a boat ramp.
+            Ask the park office about the stretch between them. Check for closures and signs when you arrive.</li>
+        </ol>
+        <p>
+          In Michigan, Grand Haven State Park appears on the open list, while Brighton Recreation
+          Area has a map showing the sections you can search. Michigan requires staff to check
+          recovered items and asks visitors to leave artifacts in place. See the{" "}
+          <a href="https://www.michigan.gov/dnr/places/state-parks/metal-detecting">Michigan DNR park list and maps</a>.
+        </p>
+        <p>
+          In Washington, register before detecting in a state park. Only parts of approved parks are open.
+          The <a href="https://parks.wa.gov/find-activity/activity-search/metal-detecting">Washington State Parks registration page</a>{" "}
+          links to the list and explains where to find each map. For a city beach in either state,
+          check with the city first.
+        </p>
 
-          <h2>High-Potential Spot Types</h2>
-          <ul>
-            <li><strong>School playgrounds</strong> (after hours, with permission): decades of children dropping coins and toys</li>
-            <li><strong>Church picnic grounds</strong>: congregations gathered here for generations</li>
-            <li><strong>Fairgrounds and carnival sites</strong>: old and current, massive foot traffic</li>
-            <li><strong>Beaches</strong>: consistently productive almost everywhere</li>
-            <li><strong>River access points</strong>: swimming holes, fishing spots, old fords</li>
-            <li><strong>Abandoned homesteads</strong>: look for old foundations, wells, and tree lines that mark property boundaries</li>
-            <li><strong>Construction sites</strong> (with permission): freshly turned soil brings deep targets to the surface</li>
-            <li><strong>Parks</strong> (check rules): especially older parks with mature trees and worn footpaths</li>
-            <li><strong>Old sports fields</strong>: bleacher areas and spectator zones are coin magnets</li>
-            <li><strong>Campgrounds</strong>: people camping lose all kinds of things</li>
-          </ul>
+        <h2>What to ask before you go</h2>
+        <p className="post-note">
+          “Hi, I’d like to use a metal detector on the dry sand between the boardwalk and the boat ramp
+          on Saturday. Is that stretch open? Do I need a permit? Can I use a hand scoop, and where should
+          I take anything I find? Could you send me the current map or written rules?”
+        </p>
+        <p>
+          Save the reply, the map and the date together. If the boundary is unclear or you cannot
+          confirm access, pick another spot.
+        </p>
 
-          <h2>How to Research Spots</h2>
-          <p>Good detecting is 50% research and 50% swinging the coil. Here&apos;s how to find spots systematically:</p>
-          <ul>
-            <li><strong>Old maps</strong>: USGS historical topographic maps show buildings, schools, churches, and roads that no longer exist. Compare old maps to current satellite imagery to find vanished structures.</li>
-            <li><strong>Google Earth historical imagery</strong>: use the time slider to see how an area has changed over the decades</li>
-            <li><strong>County records</strong>: deed records, old plat maps, and county histories often mention gathering spots, mills, post offices, and taverns</li>
-            <li><strong>Talk to locals</strong>: older residents often know where things used to be. Ask about old swimming holes, picnic spots, and gathering places</li>
-            <li><strong>Detecting forums and clubs</strong>: local detecting clubs are invaluable for area knowledge and getting started</li>
-            <li><strong>Aerial photography</strong>: crop marks and soil discoloration visible from above can reveal old foundations and paths</li>
-          </ul>
+        <h2>Three places to check on private land</h2>
+        <ul>
+          <li><strong>A back yard.</strong> Ask where the washing line or swing used to be.
+            Start with a small patch the owner is comfortable letting you search.</li>
+          <li><strong>A former picnic field.</strong> Look for a photograph showing where visitors
+            sat or queued. Ask the owner about the edges of that area and any recent landscaping.</li>
+          <li><strong>A farm lane.</strong> Compare two editions of the same sheet in{" "}
+            <a href="https://ngmdb.usgs.gov/topoview/">USGS topoView</a> to see where a gate or lane moved.
+            Check the <Link href="/blog/how-to-use-old-maps-for-metal-detecting">old map against today’s landmarks</Link>
+            {" "}before asking about a specific strip.</li>
+        </ul>
+        <p>
+          Confirm who can grant access. Agree on dates, boundaries, recovery methods and what to do
+          with finds. Use the <Link href="/blog/metal-detecting-permission-letter-template">printable permission form</Link>{" "}
+          to record the agreement. Check local restrictions and avoid protected sites.
+        </p>
 
-          <h2>Permission Is Everything</h2>
-          <p>The best spot in the world is worthless if you don&apos;t have permission. For private land, approach the owner respectfully, explain the hobby, offer to show them anything you find, and get written permission. For public land, check the rules with the relevant parks department or land manager. Carry proof of permission whenever you detect.</p>
-
-          <h2>Start Close to Home</h2>
-          <p>Your own yard is the single best place to learn your machine. After that, expand outward. The oldest parts of your town, the parks that have been there for 100 years, the beach your family has been going to for decades: these are all detecting spots. You don&apos;t need to travel to find good ground.</p>
-
-          <p className="post-note">
-            <strong>Disclaimer:</strong> Laws and regulations change. This article is for general information only and does not constitute legal advice. Always verify current rules with local authorities before detecting at any location.
-          </p>
+        <h2>Keep a record for the next visit</h2>
+        <p>
+          Say the owner agrees to the west side of a lane up to the oak tree. Write that in the record
+          and mark the oak. In SweepTrack, a <Link href="/blog/choosing-a-metal-detecting-app">field companion app for Android</Link>,
+          you can save a waypoint and record your GPS route without cell service. With Pro, draw the
+          agreed area in Permission Vault and <Link href="/videos/field-history">review past visits to that field</Link>.
+        </p>
+        <p>
+          Phone GPS can drift. Use the landmarks and written agreement to decide where to stop.
+          For a US trip without reception, you can{" "}
+          <Link href="/blog/downloading-offline-maps">download a USGS map with Pro</Link> before leaving home.
+        </p>
       </BlogPostFrame>
     </>
   );

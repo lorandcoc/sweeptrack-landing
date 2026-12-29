@@ -36,7 +36,7 @@ const entities = [
       "https://www.facebook.com/sweeptrackpro",
       "https://www.youtube.com/@SweepTrackPro",
       "https://www.instagram.com/sweeptrackpro",
-      "https://www.tiktok.com/@sweeptrackpro",
+      "https://www.tiktok.com/@sweeptrack_pro",
     ],
     contactPoint: {
       "@type": "ContactPoint",
