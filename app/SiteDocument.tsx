@@ -3,6 +3,7 @@ import { socialImage } from "@/lib/social";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
+import PlayClickAnalytics from "@/components/PlayClickAnalytics";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -72,6 +73,7 @@ export default function SiteDocument({
       <body className="min-h-full overflow-x-clip">
         <div className="relative z-10 flex flex-col min-h-full w-full">{children}</div>
         <Analytics />
+        <PlayClickAnalytics />
         <SpeedInsights />
       </body>
       <Script

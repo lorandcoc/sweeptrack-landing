@@ -8,6 +8,7 @@
 // the bare PLAY_URL. Client components get the current page's URL from
 // useSitePlayUrl() in components/GooglePlayButton.tsx.
 
+export const PLAY_SOURCE = "sweeptrack.pro";
 export const PLAY_URL =
   "https://play.google.com/store/apps/details?id=com.sweeptrack.native";
 
@@ -17,13 +18,19 @@ export const PLAY_URL =
  * (e.g. "home", "pricing", "blog-metal-detecting-permission-letter-template").
  */
 export function sitePlayUrl(campaign: string): string {
-  const referrer = `utm_source=sweeptrack.pro&utm_medium=website&utm_campaign=${campaign}`;
-  return `${PLAY_URL}&referrer=${encodeURIComponent(referrer)}`;
+  // Store listing reports use direct UTM parameters. Keep Install Referrer
+  // in sync for Android without changing the existing campaign identifiers.
+  const tags = new URLSearchParams({
+    utm_source: PLAY_SOURCE,
+    utm_medium: "website",
+    utm_campaign: campaign,
+  }).toString();
+  return `${PLAY_URL}&${tags}&referrer=${encodeURIComponent(tags)}`;
 }
 
 /** Campaign name for a site path: "/" -> "home", "/ro" -> "ro", "/blog/a-post" -> "blog-a-post". */
 export function playCampaignForPath(pathname: string | null | undefined): string {
-  const slug = (pathname ?? "")
+  const slug = (pathname ?? "").split(/[?#]/, 1)[0]
     .toLowerCase()
     .replace(/^\/+|\/+$/g, "")
     .replace(/\//g, "-")
