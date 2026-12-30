@@ -826,13 +826,14 @@ details:focus-visible > summary {
   .field-actions a:first-child { padding: .7rem .65rem; gap: .4rem; }
 }
 
-/* Four illustrated entries into the field tools. */
+/* Homepage field tools. */
 .field-tools { background: var(--surface); border-block: 1px solid var(--hairline); }
 .field-tools > div { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 2.4rem; }
 .field-tool {
   display: flex;
   align-items: center;
   gap: 1rem;
+  text-wrap: balance;
   font-size: .9rem;
   line-height: 1.5;
 }
@@ -842,7 +843,6 @@ details:focus-visible > summary {
   display: flex;
   align-items: baseline;
   hyphens: auto;
-  text-wrap: balance;
   line-height: 1.15;
   font-size: clamp(1.08rem, 1.36vw, 1.3rem);
   font-weight: 600;
@@ -851,17 +851,6 @@ details:focus-visible > summary {
 }
 .field-tool-title > svg { flex: none; }
 .field-tool:hover .field-tool-title { color: var(--accent); }
-.field-sketch {
-  flex: 0 0 min(6.6vw, 94px);
-  aspect-ratio: 1;
-  background: url("/field/sketches.webp") no-repeat;
-  background-size: 400% auto;
-  mix-blend-mode: multiply;
-}
-.sketch-coverage { background-position: .5% 50%; }
-.sketch-finds { background-position: 32% 50%; }
-.sketch-maps { background-position: 65% 50%; }
-.sketch-permissions { background-position: 98.6% 50%; }
 @media (min-width: 1200px) and (max-width: 1300px) {
   .field-tool { gap: .6rem; }
   .field-tool-title { font-size: 1.05rem; }
@@ -869,7 +858,6 @@ details:focus-visible > summary {
 @media (max-width: 1199px) {
   .field-tools > div { padding-block: 2rem; }
   .field-tool { flex-direction: column; align-items: flex-start; gap: .55rem; }
-  .field-sketch { flex-basis: auto; width: 78px; }
 }
 @media (max-width: 760px) {
   .field-tools > div { grid-template-columns: 1fr 1fr; gap: 1.6rem 0; }
