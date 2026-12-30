@@ -47,6 +47,7 @@ import {
   type View,
 } from "./parts";
 import type { Viewer } from "./viewer";
+import PartnerGraphic from "./PartnerGraphic";
 import s from "./Explorer.module.css";
 
 const options = {
@@ -333,7 +334,8 @@ export default function Explorer() {
     const id = target?.dataset.point as Piece | undefined;
     if (event.type === "pointerup" && id && pieces.includes(id)) place(id);
   }
-  return (
+
+  const viewer = (
     <section
       id="anatomy"
       ref={section}
@@ -885,5 +887,12 @@ export default function Explorer() {
         </a>
       </dialog>
     </section>
+  );
+
+  return (
+    <>
+      {viewer}
+      <PartnerGraphic model={model} />
+    </>
   );
 }
