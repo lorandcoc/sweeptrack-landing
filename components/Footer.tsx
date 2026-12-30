@@ -49,7 +49,7 @@ export default function Footer({ children }: { children?: ReactNode }) {
     <footer className="border-t border-hairline pb-24 sm:pb-8 overflow-hidden">
       {children}
       <div className="max-w-6xl mx-auto px-6 pt-14">
-        <div className="grid md:grid-cols-2 gap-10 mb-12">
+        <div className="grid gap-10 mb-12 md:grid-cols-2 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_auto] lg:gap-8">
           {/* Brand + Description */}
           <div id="community">
             <div className="flex items-center mb-4">
@@ -81,9 +81,6 @@ export default function Footer({ children }: { children?: ReactNode }) {
               ))}
             </div>
             <FounderNote />
-            <div className="mt-5">
-              <RetailPartner label={t("footer.retailPartner")} newTab={t("footer.newTab")} />
-            </div>
           </div>
 
           {/* Links */}
@@ -104,6 +101,10 @@ export default function Footer({ children }: { children?: ReactNode }) {
               {locale === "en" && <Link prefetch={false} href="/tools" className="hover:text-foreground transition-colors">Free detecting tools</Link>}
               <a href={locale === "en" ? "/#community" : "/" + locale + "#community"} onClick={scrollToHash} className="hover:text-foreground transition-colors">{t("footer.community")}</a>
             </div>
+          </div>
+
+          <div className="min-w-0 max-w-full justify-self-start md:col-start-2 lg:col-start-auto lg:max-w-[310px]">
+            <RetailPartner label={t("footer.retailPartner")} newTab={t("footer.newTab")} />
           </div>
         </div>
 
