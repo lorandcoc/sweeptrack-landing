@@ -1,3 +1,4 @@
+import CompactFooter from "@/components/CompactFooter";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -100,9 +101,7 @@ export default function InternalTestingPage() {
         </div>
       </section>
 
-      <footer className="px-6 py-8 text-center text-xs text-muted/60 border-t border-hairline">
-        SweepTrack Pro · by Loriba
-      </footer>
+      <CompactFooter />
     </main>
   );
 }

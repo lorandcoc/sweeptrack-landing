@@ -1,3 +1,4 @@
+import CompactFooter from "@/components/CompactFooter";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -15,6 +16,15 @@ export const metadata: Metadata = {
  * language, with an English summary below.
  */
 export default function SitTrackPrivacy() {
+  return (
+    <>
+      <PrivacyNotice />
+      <CompactFooter locale="ro" />
+    </>
+  );
+}
+
+function PrivacyNotice() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-16 text-[15px] leading-7 text-neutral-200">
       <p className="mb-2 text-xs uppercase tracking-widest text-neutral-500">

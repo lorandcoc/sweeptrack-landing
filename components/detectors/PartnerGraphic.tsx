@@ -1,9 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { PartnerMark, partnerStore as shop } from "@/components/RetailPartner";
 import { models, type Model } from "./parts";
 import s from "./PartnerGraphic.module.css";
 
-const shop = "https://modernmetaldetectors.com/";
 const external = { target: "_blank", rel: "noopener nofollow" } as const;
 
 const listings = {
@@ -94,14 +94,7 @@ export default function PartnerGraphic({ model }: { model: Model }) {
           className={s.store}
           aria-label="Modern Metal Detectors, U.S. retail partner (opens in a new tab)"
         >
-          <svg className={s.mark} width="52" height="52" viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="50" r="50" fill="#fff" />
-            <g fill="#0068bb">
-              <circle cx="50" cy="50" r="46.9" fill="none" stroke="#0068bb" strokeWidth="5.6" />
-              <path d="M20 64V27h13l17 25 17-25h13v37H69V38L52 64h-4L31 38v26Z" />
-              <path d="M17 68Q50 73 83 68Q50 79.5 17 68ZM24 74.4Q50 79.7 76 74.4Q50 85.6 24 74.4ZM33 81Q50 85 67 81Q50 88 33 81Z" />
-            </g>
-          </svg>
+          <PartnerMark className={s.mark} />
           <span>
             <span className={s.label}>U.S. retail partner</span>
             <span className={s.name}>Modern Metal Detectors</span>

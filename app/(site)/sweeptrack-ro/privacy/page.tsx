@@ -1,3 +1,4 @@
+import CompactFooter from "@/components/CompactFooter";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import LegalPage from "@/components/LegalPage";
@@ -37,6 +38,7 @@ export default async function SweepTrackRoPrivacy() {
   return (
     <I18nProvider initialLocale={locale} initialDict={dict}>
       <LegalPage page="privacy-ro-app" locale={locale} />
+      <CompactFooter locale={locale} />
     </I18nProvider>
   );
 }

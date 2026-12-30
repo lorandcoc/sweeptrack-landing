@@ -1,3 +1,4 @@
+import CompactFooter from "@/components/CompactFooter";
 import Link from "next/link";
 
 import SiteDocument from "./SiteDocument";
@@ -32,6 +33,7 @@ export default function NotFound() {
           </div>
         </div>
       </main>
+      <CompactFooter />
     </SiteDocument>
   );
 }

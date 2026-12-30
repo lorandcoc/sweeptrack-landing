@@ -7,6 +7,7 @@ import { localHref } from "@/lib/productPaths";
 import { useI18n } from "@/lib/i18n";
 import FounderNote from "./FounderNote";
 import BackToTop from "./BackToTop";
+import RetailPartner from "./RetailPartner";
 
 function scrollToHash(e: React.MouseEvent<HTMLAnchorElement>) {
   const href = e.currentTarget.getAttribute("href") || "";
@@ -80,6 +81,9 @@ export default function Footer({ children }: { children?: ReactNode }) {
               ))}
             </div>
             <FounderNote />
+            <div className="mt-5">
+              <RetailPartner label={t("footer.retailPartner")} newTab={t("footer.newTab")} />
+            </div>
           </div>
 
           {/* Links */}
